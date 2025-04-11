@@ -1,31 +1,5 @@
-/*
- * Copyright (C) 2001-2025 Food and Agriculture Organization of the
- * United Nations (FAO-UN), United Nations World Food Programme (WFP)
- * and United Nations Environment Programme (UNEP)
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
- *
- * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
- *
- * Contact: Jeroen Ticheler - FAO - Viale delle Terme di Caracalla 2,
- * Rome - Italy. email: geonetwork@osgeo.org
- */
-
 package org.fao.geonet.schema;
 
-import com.google.common.collect.Lists;
-import org.fao.geonet.schema.iso19115_3_2018.ISO19115_3_2018Namespaces;
-import org.fao.geonet.util.XslUtil;
 import org.fao.geonet.utils.ResolverWrapper;
 import org.fao.geonet.utils.TransformerFactoryFactory;
 import org.fao.geonet.utils.Xml;
@@ -35,98 +9,73 @@ import org.jdom.Namespace;
 import org.jdom.output.Format;
 import org.jdom.output.XMLOutputter;
 import org.junit.AfterClass;
-import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
+import org.xmlunit.assertj.XmlAssert;
 
 import java.lang.reflect.Field;
-import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.util.ArrayList;
+import java.nio.file.Paths;
 import java.util.Map;
 import java.util.TimeZone;
-import java.util.function.Function;
 
-import static org.fao.geonet.schema.TestSupport.getResource;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
 
 public class IndexationTest {
 
-	private static final ArrayList<Namespace> NAMESPACES =
-			Lists.newArrayList(ISO19115_3_2018Namespaces.MDB, ISO19115_3_2018Namespaces.CIT, ISO19115_3_2018Namespaces.GCO);
+    private static Field resolverMapField;
 
-	private static Field resolverMapField;
-	private static final boolean GENERATE_EXPECTED_FILE = false;
-	private static TimeZone timeZoneToReset;
+    @BeforeClass
+    public static void initOasis() throws NoSuchFieldException, IllegalAccessException {
+        resolverMapField = ResolverWrapper.class.getDeclaredField("resolverMap");
+        resolverMapField.setAccessible(true);
+        ((Map<?, ?>) resolverMapField.get(null)).clear();
+        ResolverWrapper.createResolverForSchema("DEFAULT", Path.of(IndexationTest.class.getClassLoader().getResource("gn-site/WEB-INF/oasis-catalog.xml").getPath()));
+    }
 
-	@BeforeClass
-	public static void initOasis() throws NoSuchFieldException, IllegalAccessException, URISyntaxException {
-		resolverMapField = ResolverWrapper.class.getDeclaredField("resolverMap");
-		resolverMapField.setAccessible(true);
-		((Map<?, ?>) resolverMapField.get(null)).clear();
-		ResolverWrapper.createResolverForSchema("DEFAULT", Path.of(IndexationTest.class.getClassLoader().getResource("gn-site/WEB-INF/oasis-catalog.xml").getPath()));
-	}
+    @BeforeClass
+    public static void initSaxon() {
+        TransformerFactoryFactory.init("net.sf.saxon.TransformerFactoryImpl");
+    }
 
-	@Before
-	public void initSaxon() {
-		TransformerFactoryFactory.init("net.sf.saxon.TransformerFactoryImpl");
-	}
+    @AfterClass
+    public static void clearOasis() throws NoSuchFieldException, IllegalAccessException {
+        ((Map<?,?>) resolverMapField.get(null)).clear();
+    }
 
-	@AfterClass
-	public static void clearOasis() throws IllegalAccessException {
-		((Map<?,?>) resolverMapField.get(null)).clear();
-	}
+    @Test
+    public void index() throws Exception {
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
 
-	@BeforeClass
-	public static void setTimeZoneUtc() {
-		timeZoneToReset = TimeZone.getDefault();
-		TimeZone.setDefault(TimeZone.getTimeZone("GMT"));
-	}
+        String actual = indexAmphibians();
 
-	@BeforeClass
-	public static void resetTimeZone() {
-		TimeZone.setDefault(timeZoneToReset);
-	}
+        String expected = new String(getClass().getClassLoader().getResourceAsStream("amphibians-index.xml").readAllBytes(), StandardCharsets.UTF_8);
+        XmlAssert.assertThat(actual).isEqualTo(expected);
+    }
 
-	@Test
-	public void upperRhineCastles() throws Exception {
-		XslUtil.IS_INSPIRE_ENABLED = false;
-		transformAndCompare("gn-site/WEB-INF/data/config/schema_plugins/iso19115-3.2018/index-fields/index.xsl",  "UpperRhineCastles-iso19115-3.2018.xml", "UpperRhineCastles-index.xml");
-	}
 
-	@Test
-	public void indexXmlCreationDateOrNot() throws Exception {
-		Path xslFile = getResource("gn-site/WEB-INF/data/config/schema_plugins/iso19115-3.2018/index-fields/index.xsl");
-		Path xmlFile = getResource("UpperRhineCastles-iso19115-3.2018.xml");
-		Element md = Xml.loadFile(xmlFile);
-		Element mdRevisionDate = Xml.selectElement(md, "mdb:dateInfo[cit:CI_Date/cit:dateType/cit:CI_DateTypeCode/@codeListValue = 'revision']", NAMESPACES);
-		Element mdCreationDate = (Element)mdRevisionDate.clone();
-		Xml.selectElement(mdCreationDate, "cit:CI_Date/cit:date/gco:DateTime", NAMESPACES).setText("2024-01-01T02:30:00Z");
-		Xml.selectElement(mdCreationDate, "cit:CI_Date/cit:dateType/cit:CI_DateTypeCode", NAMESPACES).setAttribute("codeListValue", "creation").setText("creation");
-		md.addContent(md.indexOf(mdRevisionDate), mdCreationDate);
+    @Test
+    public void useIncorrectTimeZone() throws Exception {
+        TimeZone.setDefault(TimeZone.getTimeZone("GMT+2"));
 
-		XslUtil.READ_CREATE_DATE_FROM_XML = true;
-		Element index = Xml.transform(md, xslFile);
+        String actual = indexAmphibians();
 
-		assertEquals("2024-01-01T02:30:00.000Z", Xml.selectElement(index, "createDate", NAMESPACES).getText());
+        try {
+            XmlAssert.assertThat(actual).valueByXPath("//resourceTemporalDateRange").contains("2024-02-22T22:00:00.000Z");
+        } catch (AssertionError e) {
+            throw new AssertionError("The date is no longer shifted to previous day according to system timezone (there might be no need to force system timezone to utc anymore).", e);
+        }
+    }
 
-		XslUtil.READ_CREATE_DATE_FROM_XML = false;
-		index = Xml.transform(md, xslFile);
+    private String indexAmphibians() throws Exception {
+        Path xslFile = Paths.get(getClass().getClassLoader().getResource("gn-site/WEB-INF/data/config/schema_plugins/iso19115-3.2018.che/index-fields/index.xsl").toURI());
+        Path xmlFile = Paths.get(getClass().getClassLoader().getResource("amphibians-19115-3.che.xml").toURI());
+        Element amphibians = Xml.loadFile(xmlFile);
 
-		assertNull(Xml.selectElement(index, "createDate", NAMESPACES));
-	}
+        Element amphibiansIndex = Xml.transform(amphibians, xslFile);
 
-	private void transformAndCompare(String scriptName, String inputFileName, String expectedFileName) throws Exception {
-		Path xslFile = getResource(scriptName);
-		Path xmlFile = getResource(inputFileName);
-		Element md = Xml.loadFile(xmlFile);
-
-		Element mdIso19115_3 = Xml.transform(md, xslFile);
-
-		XMLOutputter xmlOutputter = new XMLOutputter(Format.getPrettyFormat().setLineSeparator("\n"));
-		String actual = xmlOutputter.outputString(new Document(mdIso19115_3))
-				.replaceAll("<indexingDate>.*</indexingDate>", "<indexingDate>2025-04-11T17:46:21+02:00</indexingDate>");;
-		TestSupport.assertGeneratedDataByteMatchExpected(expectedFileName, actual, GENERATE_EXPECTED_FILE);
-	}
+        return new XMLOutputter(Format.getPrettyFormat().setLineSeparator("\n")) //
+                .outputString(new Document(amphibiansIndex)) //
+                .replaceAll("<indexingDate>.*</indexingDate>", "<indexingDate>2025-04-11T17:46:21+02:00</indexingDate>");
+    }
 }
