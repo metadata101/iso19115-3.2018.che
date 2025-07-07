@@ -39,7 +39,7 @@ public class XslUtil {
     public static Boolean READ_CREATE_DATE_FROM_XML = false;
 
     public static String twoCharLangCode(String iso3code) {
-        return twoCharLangCode(iso3code, iso3code.substring(0, 2));
+        return twoCharLangCode(iso3code, iso3code.length() > 2 ? iso3code.substring(0, 2) : "FR");
     }
 
     public static String threeCharLangCode(String iso2code) {
