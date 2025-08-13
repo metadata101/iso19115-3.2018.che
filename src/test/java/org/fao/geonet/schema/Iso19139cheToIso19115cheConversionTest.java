@@ -28,6 +28,7 @@ import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 
 import org.fao.geonet.utils.TransformerFactoryFactory;
@@ -60,8 +61,7 @@ import javax.xml.validation.Schema;
 import javax.xml.validation.SchemaFactory;
 import javax.xml.validation.Validator;
 
-
-public class XslConversionTest {
+public class Iso19139cheToIso19115cheConversionTest {
 
     private static final boolean GENERATE_EXPECTED_FILE = false;
 
