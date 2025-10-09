@@ -21,6 +21,7 @@
  * Rome - Italy. email: geonetwork@osgeo.org
  */
 
+
 package org.fao.geonet.api.records;
 
 import org.jdom.Document;
@@ -32,11 +33,13 @@ import org.w3c.dom.Node;
 public class MetadataUtils {
     public static Node getAssociatedAsXml(String metadataUuid) {
         Element relations = new Element("relations");
+
         DOMOutputter outputter = new DOMOutputter();
+
         try {
             return outputter.output(new Document(relations));
         } catch (JDOMException e) {
-            return null;
+            throw new RuntimeException(e);
         }
     }
 }
