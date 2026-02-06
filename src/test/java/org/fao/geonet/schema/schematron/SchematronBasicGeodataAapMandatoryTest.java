@@ -74,7 +74,7 @@ public class SchematronBasicGeodataAapMandatoryTest {
 
 	@Test
 	public void amphibiansNoGeodataInformationBadSubtopic() throws Exception {
-		Path xmlFile = getResource("amphibians" + "-19115-3.che.xml");
+		Path xmlFile = getResource("amphibians-19115-3.che.xml");
 		Element md = Xml.loadFile(xmlFile);
 		Xml.selectElement(md, "*//che:basicGeodataInformation").detach();
 		Xml.selectElement(md, "*//che:CHE_MD_SubTopicCategoryCode").setAttribute("codeListValue", "geoscientificInformation_Soils");
