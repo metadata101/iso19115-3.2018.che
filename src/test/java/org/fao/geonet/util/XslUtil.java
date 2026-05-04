@@ -67,6 +67,8 @@ public class XslUtil {
                 return IS_INSPIRE_ENABLED.toString();
             case "system/metadata/recordCreationDateFromXml":
                 return READ_CREATE_DATE_FROM_XML.toString();
+            case "nodeUrl":
+                return "https://www.geocat.ch/geonetwork/";
             default:
                 return "true";
         }
