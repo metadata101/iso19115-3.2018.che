@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svrl:schematron-output xmlns:svrl="http://purl.oclc.org/dsdl/svrl" title="Basic Geodata - AAP obligatorische Regeln" schemaVersion="">
+  <!--
+         
+        
+         
+        
+         
+        -->
+  <svrl:ns-prefix-in-attribute-values uri="http://www.opengis.net/gml/3.2" prefix="gml" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/srv/2.0" prefix="srv" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/cit/2.0" prefix="cit" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/gex/1.0" prefix="gex" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/mco/1.0" prefix="mco" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/mdb/2.0" prefix="mdb" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/mex/1.0" prefix="mex" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/mmi/1.0" prefix="mmi" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/gmw/1.0" prefix="gmw" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/mrc/2.0" prefix="mrc" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/mrd/1.0" prefix="mrd" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/mri/1.0" prefix="mri" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/mrs/1.0" prefix="mrs" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/mcc/1.0" prefix="mcc" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/lan/1.0" prefix="lan" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/gco/1.0" prefix="gco" />
+  <svrl:ns-prefix-in-attribute-values uri="http://standards.iso.org/iso/19115/-3/mrl/2.0" prefix="mrl" />
+  <svrl:ns-prefix-in-attribute-values uri="http://www.fao.org/geonetwork" prefix="geonet" />
+  <svrl:ns-prefix-in-attribute-values uri="http://www.w3.org/1999/xlink" prefix="xlink" />
+  <svrl:ns-prefix-in-attribute-values uri="http://www.w3.org/2001/XMLSchema-instance" prefix="xsi" />
+  <svrl:ns-prefix-in-attribute-values uri="http://geocat.ch/che" prefix="che" />
+  <svrl:active-pattern document="" id="rule.basicgeodata.basicgeodatainformation-mandatory" name_en="Basic Geodata activated (basicGeodata = ‘true’) implies Basic Geodata Information (basicGeodataInformation) is mandatory" name_fr="Géodonnées de base activées (basicGeodata = ‘true’) implique que Informations sur les Géodonnées (basicGeodataInformation) est obligatoire" name_de="Geobasisdaten aktiviert (basicGeodata = ‘true’) impliziert, dass Informationen zu Geobasisdaten (basicGeodataInformation) obligatorisch sind" name="Geobasisdaten aktiviert (basicGeodata = ‘true’) impliziert, dass Informationen zu Geobasisdaten (basicGeodataInformation) obligatorisch sind" />
+  <svrl:active-pattern document="" id="rule.basicgeodata.basicgeodataid-mandatory" name_en="Basic Geodata activated (basicGeodata = ‘true’) implies Basic Geodata ID (basicGeodataID) is mandatory" name_fr="Géodonnées de base activées (basicGeodata = ‘true’) implique que l'identifiant Géodonnées de base (basicGeodataID) est obligatoire" name_de="Geobasisdaten aktiviert (basicGeodata = ‘true’) impliziert, dass Identifikator des Geobasisdatensatzes (basicGeodataID) obligatorisch ist" name="Geobasisdaten aktiviert (basicGeodata = ‘true’) impliziert, dass Identifikator des Geobasisdatensatzes (basicGeodataID) obligatorisch ist" />
+  <svrl:active-pattern document="" id="rule.che.aap-metadatamaintenance-misplaced" name_en="AAP section in metadataMaintenance requires AAP section in identificationInfo" name_fr="Section AAP dans metadataMaintenance implique une section AAP dans identificationInfo" name_de="AAP-Bereich in metadataMaintenance erfordert AAP-Bereich in identificationInfo" name="AAP-Bereich in metadataMaintenance erfordert AAP-Bereich in identificationInfo" />
+  <svrl:fired-rule context="//che:CHE_MD_Metadata[mdb:metadataMaintenance//che:CHE_MD_Appraisal_AAP]" />
+  <svrl:failed-assert ref="#_" test="mdb:identificationInfo//mri:resourceMaintenance//che:CHE_MD_Appraisal_AAP" location="/*[local-name()='CHE_MD_Metadata']">
+    <svrl:text />
+    <svrl:diagnostic-reference ref="#_" diagnostic="rule.che.aap-metadatamaintenance-misplaced-failure-en" xml:lang="en">AAP section (appraisal) found in metadataMaintenance but not in identificationInfo. The AAP section must be declared under identificationInfo/resourceMaintenance.</svrl:diagnostic-reference>
+    <svrl:diagnostic-reference ref="#_" diagnostic="rule.che.aap-metadatamaintenance-misplaced-failure-fr" xml:lang="fr">Section AAP (appraisal) trouvée dans metadataMaintenance mais absente de identificationInfo. La section AAP dans metadataMaintenance doit être déclarée sous identificationInfo/resourceMaintenance.</svrl:diagnostic-reference>
+    <svrl:diagnostic-reference ref="#_" diagnostic="rule.che.aap-metadatamaintenance-misplaced-failure-de" xml:lang="de">AAP-Bereich (appraisal) in metadataMaintenance gefunden, aber nicht in identificationInfo. Der AAP-Bereich in metadataMaintenance muss unter identificationInfo/resourceMaintenance deklariert werden.</svrl:diagnostic-reference>
+  </svrl:failed-assert>
+  <svrl:active-pattern document="" id="rule.che.topic-subtopic-consistency" name_en="Ensure consistency between Topic categories (topicCategory) and Subtopic categories (subTopicCategory) (eCH-0166)" name_fr="Assurer la cohérence entre Les catégories de thème (topicCategory) et les catégories de sous-thème (subTopicCategory) (eCH-0166)" name_de="Sicherstellen der Konsistenz zwischen Themenkategorien (topicCategory) und Thematische Unterkategorien (subTopicCategory) (eCH-0166)" name="Sicherstellen der Konsistenz zwischen Themenkategorien (topicCategory) und Thematische Unterkategorien (subTopicCategory) (eCH-0166)" />
+  <svrl:fired-rule context="//che:CHE_MD_DataIdentification" />
+</svrl:schematron-output>
+
