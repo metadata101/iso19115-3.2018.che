@@ -992,7 +992,7 @@
       </eCH0271:CHE_MD_Legislation>
       <eCH0271:CHE_MD_Legislation ili:tid="legislation_001">
         <eCH0271:country>CHE</eCH0271:country>
-        <eCH0271:legislationType>otherLegalProvision</eCH0271:legislationType>
+        <eCH0271:legislationType>other</eCH0271:legislationType>
         <eCH0271:internalReference>0.700.1</eCH0271:internalReference>
         <eCH0271:legislationCitation ili:ref="legislation_citation_001"/>
       </eCH0271:CHE_MD_Legislation>

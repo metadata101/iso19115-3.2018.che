@@ -253,19 +253,20 @@
           </che:country>
         </xsl:if>
 
-        <!-- legislationType - convert otherLegalProvision to cantonalLaw -->
-        <xsl:if test="normalize-space(eCH0271:legislationType) != ''">
+        <!-- legislationType (CHE_CI_LegislationTypeCode: law, ordinance, other);
+             eCH-0271 otherLegalProvision is the ISO-CHE 'other' code -->
+        <xsl:for-each select="eCH0271:legislationType[normalize-space() != '']">
           <che:legislationType>
-            <xsl:variable name="legType" select="normalize-space(eCH0271:legislationType)"/>
-            <xsl:variable name="mappedType">
-              <xsl:choose>
-                <xsl:when test="$legType = 'otherLegalProvision'">cantonalLaw</xsl:when>
-                <xsl:otherwise><xsl:value-of select="$legType"/></xsl:otherwise>
-              </xsl:choose>
-            </xsl:variable>
-            <che:CHE_CI_LegislationTypeCode codeList="legislationCode" codeListValue="{$mappedType}"/>
+            <che:CHE_CI_LegislationTypeCode codeList="legislationCode" codeListValue="{normalize-space()}"/>
           </che:legislationType>
-        </xsl:if>
+        </xsl:for-each>
+
+        <!-- legislationLevel (CHE_MD_LevelCode: communal, cantonal, federal, other) -->
+        <xsl:for-each select="eCH0271:legislationLevel[normalize-space() != '']">
+          <che:legislationLevel>
+            <che:CHE_MD_LevelCode codeList="{$CL}CHE_MD_LevelCode" codeListValue="{normalize-space()}"/>
+          </che:legislationLevel>
+        </xsl:for-each>
 
         <!-- internalReference (e.g., BLV 740.24) -->
         <xsl:if test="normalize-space(eCH0271:internalReference) != ''">

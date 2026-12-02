@@ -419,6 +419,9 @@
       <che:legislationType>
         <che:CHE_CI_LegislationTypeCode codeList="legislationCode" codeListValue="law" />
       </che:legislationType>
+      <che:legislationLevel>
+        <che:CHE_MD_LevelCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_MD_LevelCode" codeListValue="cantonal" />
+      </che:legislationLevel>
       <che:internalReference>
         <gco:CharacterString>BLV 740.24</gco:CharacterString>
       </che:internalReference>

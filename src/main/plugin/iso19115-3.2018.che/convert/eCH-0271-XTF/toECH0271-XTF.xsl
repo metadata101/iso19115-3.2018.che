@@ -593,25 +593,24 @@
             </xsl:choose>
           </eCH0271_1:country>
         </xsl:if>
-        <!-- Extract legislationType -->
-        <xsl:if test="$elem/che:legislationType/che:CHE_CI_LegislationTypeCode">
+        <!-- Extract legislationType (ISO-CHE 'other' is eCH-0271 otherLegalProvision) -->
+        <xsl:for-each select="$elem/che:legislationType/che:CHE_CI_LegislationTypeCode">
           <eCH0271_1:legislationType>
-            <xsl:choose>
-              <xsl:when test="$elem/che:legislationType/che:CHE_CI_LegislationTypeCode/@codeListValue">
-                <xsl:value-of select="normalize-space($elem/che:legislationType/che:CHE_CI_LegislationTypeCode/@codeListValue)"/>
-              </xsl:when>
-              <xsl:otherwise>
-                <xsl:value-of select="normalize-space($elem/che:legislationType/che:CHE_CI_LegislationTypeCode/text())"/>
-              </xsl:otherwise>
-            </xsl:choose>
+            <xsl:value-of select="normalize-space($elem/che:legislationType/che:CHE_CI_LegislationTypeCode)"/>
           </eCH0271_1:legislationType>
-        </xsl:if>
+        </xsl:for-each>
         <!-- Extract internalReference -->
         <xsl:if test="$elem/che:internalReference/gco:CharacterString">
           <eCH0271_1:internalReference>
             <xsl:value-of select="normalize-space($elem/che:internalReference/gco:CharacterString)"/>
           </eCH0271_1:internalReference>
         </xsl:if>
+        <!-- Extract legislationLevel (CHE_MD_LevelCode) -->
+        <xsl:for-each select="$elem/che:legislationLevel/che:CHE_MD_LevelCode">
+          <eCH0271_1:legislationLevel>
+            <xsl:value-of select="normalize-space(if (@codeListValue) then @codeListValue else text())"/>
+          </eCH0271_1:legislationLevel>
+        </xsl:for-each>
         <!-- Generate legislationCitation reference -->
         <xsl:if test="$elem/che:legislationCitation/cit:CI_Citation">
           <xsl:variable name="citTID" select="generate-id($elem/che:legislationCitation/cit:CI_Citation)"/>
