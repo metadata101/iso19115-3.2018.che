@@ -29,7 +29,8 @@
       <xsl:variable name="dateValue" select="normalize-space($dateObj/eCH0271:date)"/>
       <!-- INTERLIS XMLDateTime: a time at midnight (T00:00:00, T00:00:00.0)
            only pads a date, so output a gco:Date; keep a real time as
-           gco:DateTime. cit:date is mandatory: an empty source date is
+           gco:DateTime, keeping its milliseconds (an all-zero fraction such
+           as .0 is dropped). cit:date is mandatory: an empty source date is
            marked as missing. -->
       <cit:date>
         <xsl:choose>
@@ -39,7 +40,7 @@
           <xsl:when test="contains($dateValue, 'T')
                           and not(matches(substring-after($dateValue, 'T'), '^00:00:00(\.0+)?$'))">
             <gco:DateTime>
-              <xsl:value-of select="substring($dateValue, 1, 19)"/>
+              <xsl:value-of select="replace($dateValue, '\.0+$', '')"/>
             </gco:DateTime>
           </xsl:when>
           <xsl:otherwise>
