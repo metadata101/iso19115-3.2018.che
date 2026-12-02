@@ -413,7 +413,7 @@
         </mri:MD_Keywords>
       </mri:descriptiveKeywords>
       <mri:resourceConstraints>
-        <mco:MD_LegalConstraints>
+        <che:CHE_MD_LegalConstraints gco:isoType="mco:MD_LegalConstraints">
           <mco:otherConstraints xsi:type="lan:PT_FreeText_PropertyType">
             <gco:CharacterString>Opendata OPEN: Freie Nutzung.</gco:CharacterString>
             <lan:PT_FreeText>
@@ -431,7 +431,7 @@
               </lan:textGroup>
             </lan:PT_FreeText>
           </mco:otherConstraints>
-        </mco:MD_LegalConstraints>
+        </che:CHE_MD_LegalConstraints>
       </mri:resourceConstraints>
       <mri:defaultLocale>
         <lan:PT_Locale>

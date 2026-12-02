@@ -270,14 +270,14 @@
         </mri:MD_Keywords>
       </mri:descriptiveKeywords>
       <mri:resourceConstraints>
-        <mco:MD_LegalConstraints>
+        <che:CHE_MD_LegalConstraints gco:isoType="mco:MD_LegalConstraints">
           <mco:useConstraints>
             <mco:MD_RestrictionCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#MD_RestrictionCode" codeListValue="otherRestrictions">otherRestrictions</mco:MD_RestrictionCode>
           </mco:useConstraints>
           <mco:otherConstraints>
             <gco:CharacterString>Les conditions d'utilisation des géodonnées de l'Etat de Vaud sont exposées dans la norme DCG 8401 : https://www.vd.ch/fileadmin/user_upload/dinf/8000/8401.pdf</gco:CharacterString>
           </mco:otherConstraints>
-        </mco:MD_LegalConstraints>
+        </che:CHE_MD_LegalConstraints>
       </mri:resourceConstraints>
       <mri:defaultLocale>
         <lan:PT_Locale>

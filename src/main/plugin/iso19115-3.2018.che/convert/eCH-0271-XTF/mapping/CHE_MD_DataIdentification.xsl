@@ -197,7 +197,7 @@
        CHE_MD_LegalConstraints: useConstraints and otherConstraints
        ================================================================ -->
   <xsl:template match="eCH0271:CHE_MD_LegalConstraints" mode="legal-constraints">
-    <mco:MD_LegalConstraints>
+    <che:CHE_MD_LegalConstraints gco:isoType="mco:MD_LegalConstraints">
       <!-- useConstraints -->
       <xsl:if test="eCH0271:useConstraints">
         <mco:useConstraints>
@@ -212,7 +212,7 @@
           <xsl:apply-templates select="eCH0271:otherConstraints" mode="multilingual-text"/>
         </mco:otherConstraints>
       </xsl:if>
-    </mco:MD_LegalConstraints>
+    </che:CHE_MD_LegalConstraints>
   </xsl:template>
 
 </xsl:stylesheet>

@@ -176,7 +176,7 @@
     </xsl:for-each>
 
     <!-- Generate legal constraints -->
-    <xsl:for-each select="mdb:identificationInfo/*/mri:resourceConstraints/mco:MD_LegalConstraints">
+    <xsl:for-each select="mdb:identificationInfo/*/mri:resourceConstraints/che:CHE_MD_LegalConstraints">
       <xsl:call-template name="generate-legal-constraints">
         <xsl:with-param name="elem" select="."/>
       </xsl:call-template>
