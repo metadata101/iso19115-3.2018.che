@@ -414,6 +414,9 @@
       </mri:descriptiveKeywords>
       <mri:resourceConstraints>
         <che:CHE_MD_LegalConstraints gco:isoType="mco:MD_LegalConstraints">
+          <mco:useLimitation>
+            <gco:CharacterString>Abgabe auf Anfrage.</gco:CharacterString>
+          </mco:useLimitation>
           <mco:otherConstraints xsi:type="lan:PT_FreeText_PropertyType">
             <gco:CharacterString>Opendata OPEN: Freie Nutzung.</gco:CharacterString>
             <lan:PT_FreeText>

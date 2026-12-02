@@ -697,6 +697,9 @@
       </mri:descriptiveKeywords>
       <mri:resourceConstraints>
         <che:CHE_MD_LegalConstraints gco:isoType="mco:MD_LegalConstraints">
+          <mco:accessConstraints>
+            <mco:MD_RestrictionCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#MD_RestrictionCode" codeListValue="otherRestrictions">otherRestrictions</mco:MD_RestrictionCode>
+          </mco:accessConstraints>
           <mco:otherConstraints xsi:type="lan:PT_FreeText_PropertyType">
             <gco:CharacterString>Géodonnées accessibles au public (niveau A selon l'OGéo)</gco:CharacterString>
             <lan:PT_FreeText>

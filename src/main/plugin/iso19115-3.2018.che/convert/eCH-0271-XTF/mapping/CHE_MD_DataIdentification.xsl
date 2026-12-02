@@ -194,10 +194,25 @@
   </xsl:template>
 
   <!-- ================================================================
-       CHE_MD_LegalConstraints: useConstraints and otherConstraints
+       CHE_MD_LegalConstraints: useLimitation, accessConstraints,
+       useConstraints and otherConstraints
        ================================================================ -->
   <xsl:template match="eCH0271:CHE_MD_LegalConstraints" mode="legal-constraints">
     <che:CHE_MD_LegalConstraints gco:isoType="mco:MD_LegalConstraints">
+      <!-- useLimitation (multilingual text) -->
+      <xsl:for-each select="eCH0271:useLimitation">
+        <mco:useLimitation>
+          <xsl:apply-templates select="." mode="multilingual-text"/>
+        </mco:useLimitation>
+      </xsl:for-each>
+      <!-- accessConstraints -->
+      <xsl:for-each select="eCH0271:accessConstraints">
+        <mco:accessConstraints>
+          <mco:MD_RestrictionCode codeList="{$CL}MD_RestrictionCode" codeListValue="{normalize-space(.)}">
+            <xsl:value-of select="normalize-space(.)"/>
+          </mco:MD_RestrictionCode>
+        </mco:accessConstraints>
+      </xsl:for-each>
       <!-- useConstraints -->
       <xsl:if test="eCH0271:useConstraints">
         <mco:useConstraints>

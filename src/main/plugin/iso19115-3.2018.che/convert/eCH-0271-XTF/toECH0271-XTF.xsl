@@ -711,6 +711,23 @@
     <xsl:param name="elem"/>
     <xsl:variable name="rcTID" select="generate-id($elem)"/>
     <eCH0271_1:CHE_MD_LegalConstraints ili:tid="RC_{$rcTID}">
+      <xsl:if test="$elem/mco:useLimitation/gco:CharacterString">
+        <eCH0271_1:useLimitation>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text><xsl:value-of select="normalize-space($elem/mco:useLimitation/gco:CharacterString)"/></Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:useLimitation>
+      </xsl:if>
+      <xsl:if test="$elem/mco:accessConstraints/mco:MD_RestrictionCode">
+        <eCH0271_1:accessConstraints>
+          <xsl:value-of select="normalize-space(($elem/mco:accessConstraints/mco:MD_RestrictionCode/@codeListValue | $elem/mco:accessConstraints/mco:MD_RestrictionCode/text())[1])"/>
+        </eCH0271_1:accessConstraints>
+      </xsl:if>
       <xsl:if test="$elem/mco:useConstraints/mco:MD_RestrictionCode">
         <eCH0271_1:useConstraints>
           <xsl:value-of select="normalize-space(($elem/mco:useConstraints/mco:MD_RestrictionCode/@codeListValue | $elem/mco:useConstraints/mco:MD_RestrictionCode/text())[1])"/>
