@@ -181,6 +181,11 @@
         </xsl:otherwise>
       </xsl:choose>
 
+      <!-- Content info: feature catalogue descriptions -->
+      <xsl:apply-templates
+        select="f271:related(., 'MD_FeatureCatalogueDescription', 'contentInfo', 'MD_Metadata')"
+        mode="feature-catalogue"/>
+
       <!-- Distribution info -->
       <xsl:apply-templates
         select="f271:related(., 'MD_Distribution', 'distributionInfo', 'MD_Metadata')"

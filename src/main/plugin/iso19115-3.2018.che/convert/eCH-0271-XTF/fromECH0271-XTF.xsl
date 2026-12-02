@@ -67,6 +67,8 @@
   <xsl:include href="mapping/CHE_MD_Appraisal_AAP.xsl"/>
   <!-- Descriptive keywords, grouped by thesaurus -->
   <xsl:include href="mapping/MD_Keywords.xsl"/>
+  <!-- Feature catalogue descriptions (content info) -->
+  <xsl:include href="mapping/MD_FeatureCatalogueDescription.xsl"/>
   <!-- Distribution and online resources -->
   <xsl:include href="mapping/MD_Distribution.xsl"/>
   <!-- Geographic and temporal extent -->
