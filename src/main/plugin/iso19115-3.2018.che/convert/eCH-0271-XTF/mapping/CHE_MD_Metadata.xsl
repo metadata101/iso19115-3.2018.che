@@ -90,11 +90,9 @@
           <xsl:variable name="scopeAssoc"
             select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_MetadataMetadataScope
                     [eCH0271:MD_Metadata/@ili:ref = $mdTID]"/>
-          <xsl:if test="$scopeAssoc">
-            <xsl:variable name="scopeRef" select="$scopeAssoc/eCH0271:metadataScope/@ili:ref"/>
-            <xsl:variable name="scopeObj" select="key('byTID', $scopeRef)"/>
-            <xsl:apply-templates select="$scopeObj" mode="metadata-scope"/>
-          </xsl:if>
+          <xsl:variable name="scopeRef" select="$scopeAssoc/eCH0271:metadataScope/@ili:ref"/>
+          <xsl:variable name="scopeObj" select="key('byTID', $scopeRef)"/>
+          <xsl:apply-templates select="$scopeObj" mode="metadata-scope"/>
         </xsl:otherwise>
       </xsl:choose>
 
@@ -106,9 +104,7 @@
       </xsl:for-each>
 
       <!-- Metadata date info (inline CI_Date child) -->
-      <xsl:if test="eCH0271:dateInfo">
-        <xsl:apply-templates select="eCH0271:dateInfo/eCH0271:CI_Date" mode="date-info"/>
-      </xsl:if>
+      <xsl:apply-templates select="eCH0271:dateInfo/eCH0271:CI_Date" mode="date-info"/>
 
       <!-- Metadata standard citation -->
       <xsl:apply-templates
