@@ -278,23 +278,6 @@
   </xsl:template>
 
   <!-- ================================================================
-       distribution: resolve @ili:ref → MD_Distribution via modular mapping
-       ================================================================ -->
-  <xsl:template match="eCH0271:distributionInfo[@ili:ref]" mode="distribution">
-    <xsl:variable name="distId" select="@ili:ref"/>
-    <xsl:variable name="distObj" select="key('byTID', $distId)"/>
-
-    <xsl:if test="$distObj/self::eCH0271:MD_Distribution">
-      <mdb:distributionInfo>
-        <xsl:call-template name="f271:MD_Distribution">
-          <xsl:with-param name="distRecord" select="$distObj"/>
-          <xsl:with-param name="basket" select="/ili:transfer/ili:datasection/eCH0271:eCH0271[1]"/>
-        </xsl:call-template>
-      </mdb:distributionInfo>
-    </xsl:if>
-  </xsl:template>
-
-  <!-- ================================================================
        basic-geodata-info: CHE_MD_BasicGeodataInformation
        ================================================================ -->
   <xsl:template match="eCH0271:basicGeodataInformation" mode="basic-geodata-info">

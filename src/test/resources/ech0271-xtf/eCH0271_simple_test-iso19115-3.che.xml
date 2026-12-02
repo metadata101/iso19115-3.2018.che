@@ -260,6 +260,9 @@
       </mri:defaultLocale>
     </che:CHE_MD_DataIdentification>
   </mdb:identificationInfo>
+  <mdb:distributionInfo>
+    <mrd:MD_Distribution />
+  </mdb:distributionInfo>
   <mdb:resourceLineage>
     <mrl:LI_Lineage>
       <mrl:statement>

@@ -181,27 +181,10 @@
         </xsl:otherwise>
       </xsl:choose>
 
-      <!-- Distribution info (direct ref OR direct MD_Distribution object OR via association) -->
-      <xsl:choose>
-        <xsl:when test="eCH0271:distributionInfo[@ili:ref]">
-          <xsl:apply-templates select="eCH0271:distributionInfo" mode="distribution"/>
-        </xsl:when>
-        <!-- Direct MD_Distribution object (commented reference case) -->
-        <xsl:when test="//eCH0271:MD_Distribution[@ili:tid='distribution-001']">
-          <xsl:variable name="distObj" select="//eCH0271:MD_Distribution[@ili:tid='distribution-001']"/>
-          <xsl:apply-templates select="$distObj" mode="distribution"/>
-        </xsl:when>
-        <xsl:otherwise>
-          <xsl:variable name="distAssoc"
-            select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_MetadataDistributionInfo
-                    [eCH0271:MD_Metadata/@ili:ref = $mdTID]"/>
-          <xsl:if test="$distAssoc">
-            <xsl:variable name="distRef" select="$distAssoc/eCH0271:distributionInfo/@ili:ref"/>
-            <xsl:variable name="distObj" select="key('byTID', $distRef)"/>
-            <xsl:apply-templates select="$distObj" mode="distribution"/>
-          </xsl:if>
-        </xsl:otherwise>
-      </xsl:choose>
+      <!-- Distribution info -->
+      <xsl:apply-templates
+        select="f271:related(., 'MD_Distribution', 'distributionInfo', 'MD_Metadata')"
+        mode="distribution"/>
 
       <!-- Resource lineage -->
       <xsl:apply-templates select="f271:related(., 'LI_Lineage', 'resourceLineage', 'MD_Metadata')" mode="lineage"/>
@@ -243,107 +226,6 @@
         </xsl:if>
       </mrs:MD_ReferenceSystem>
     </mdb:referenceSystemInfo>
-  </xsl:template>
-
-  <!-- ================================================================
-       distribution: Direct MD_Distribution processing (resolved object)
-       ================================================================ -->
-  <xsl:template match="eCH0271:MD_Distribution" mode="distribution">
-    <mdb:distributionInfo>
-      <mrd:MD_Distribution>
-        <!-- Process transferOptions: Priority 1 - associations, Priority 2 - direct TID search -->
-        <xsl:variable name="distTID" select="@ili:tid"/>
-        <xsl:choose>
-          <!-- Direct transferOptions children (if any uncommented) -->
-          <xsl:when test="eCH0271:transferOptions[@ili:ref]">
-            <xsl:for-each select="eCH0271:transferOptions[@ili:ref]">
-              <xsl:variable name="toRef" select="@ili:ref"/>
-              <xsl:variable name="toObj" select="key('byTID', $toRef)"/>
-              <xsl:if test="$toObj/self::eCH0271:MD_DigitalTransferOptions">
-                <mrd:transferOptions>
-                  <xsl:apply-templates select="$toObj" mode="transfer-options"/>
-                </mrd:transferOptions>
-              </xsl:if>
-            </xsl:for-each>
-          </xsl:when>
-          <!-- Association-based (MD_DistributionDistributionTransferOptions) -->
-          <xsl:when test="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_DistributionDistributionTransferOptions
-                          [eCH0271:MD_Distribution/@ili:ref = $distTID]">
-            <xsl:for-each select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_DistributionDistributionTransferOptions
-                                 [eCH0271:MD_Distribution/@ili:ref = $distTID]">
-              <xsl:variable name="toRef" select="eCH0271:distributionTransferOptions/@ili:ref"/>
-              <xsl:variable name="toObj" select="key('byTID', $toRef)"/>
-              <xsl:if test="$toObj/self::eCH0271:MD_DigitalTransferOptions">
-                <mrd:transferOptions>
-                  <xsl:apply-templates select="$toObj" mode="transfer-options"/>
-                </mrd:transferOptions>
-              </xsl:if>
-            </xsl:for-each>
-          </xsl:when>
-          <!-- Direct TID search fallback (commented references case) -->
-          <xsl:otherwise>
-            <xsl:for-each select="//eCH0271:MD_DigitalTransferOptions">
-              <mrd:transferOptions>
-                <xsl:apply-templates select="." mode="transfer-options"/>
-              </mrd:transferOptions>
-            </xsl:for-each>
-          </xsl:otherwise>
-        </xsl:choose>
-      </mrd:MD_Distribution>
-    </mdb:distributionInfo>
-  </xsl:template>
-
-  <!-- ================================================================
-       transfer-options: Process MD_DigitalTransferOptions
-       ================================================================ -->
-  <xsl:template match="eCH0271:MD_DigitalTransferOptions" mode="transfer-options">
-    <mrd:MD_DigitalTransferOptions>
-      <!-- Process onLine resources: Priority 1 - direct refs, Priority 2 - associations, Priority 3 - direct TID search -->
-      <xsl:variable name="toTID" select="@ili:tid"/>
-      
-      <xsl:choose>
-        <!-- Direct onLine children (if any uncommented) -->
-        <xsl:when test="eCH0271:onLine[@ili:ref]">
-          <xsl:for-each select="eCH0271:onLine[@ili:ref]">
-            <xsl:variable name="olRef" select="@ili:ref"/>
-            <xsl:variable name="olObj" select="key('byTID', $olRef)"/>
-            <xsl:if test="$olObj/self::eCH0271:CI_OnlineResource">
-              <mrd:onLine>
-                <xsl:apply-templates select="$olObj" mode="online-resource"/>
-              </mrd:onLine>
-            </xsl:if>
-          </xsl:for-each>
-        </xsl:when>
-        <!-- Association-based (MD_DigitalTransferOptionsOnLine) -->
-        <xsl:when test="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_DigitalTransferOptionsOnLine
-                        [eCH0271:MD_DigitalTransferOptions/@ili:ref = $toTID]">
-          <xsl:for-each select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_DigitalTransferOptionsOnLine
-                               [eCH0271:MD_DigitalTransferOptions/@ili:ref = $toTID]">
-            <xsl:variable name="olRef" select="eCH0271:onLine/@ili:ref"/>
-            <xsl:variable name="olObj" select="key('byTID', $olRef)"/>
-            <xsl:if test="$olObj/self::eCH0271:CI_OnlineResource">
-              <mrd:onLine>
-                <xsl:apply-templates select="$olObj" mode="online-resource"/>
-              </mrd:onLine>
-            </xsl:if>
-          </xsl:for-each>
-        </xsl:when>
-        <!-- Direct TID search fallback (commented references case) -->
-        <xsl:otherwise>
-          <!-- Extract suffix from transfer-options-NNN and search for matching online-resource-NNN -->
-          <xsl:variable name="toSuffix" select="substring-after($toTID, 'transfer-options-')"/>
-          <xsl:if test="$toSuffix != ''">
-            <xsl:variable name="expectedOlTID" select="concat('online-resource-', $toSuffix)"/>
-            <xsl:variable name="matchingOlObj" select="key('byTID', $expectedOlTID)"/>
-            <xsl:if test="$matchingOlObj/self::eCH0271:CI_OnlineResource">
-              <mrd:onLine>
-                <xsl:apply-templates select="$matchingOlObj" mode="online-resource"/>
-              </mrd:onLine>
-            </xsl:if>
-          </xsl:if>
-        </xsl:otherwise>
-      </xsl:choose>
-    </mrd:MD_DigitalTransferOptions>
   </xsl:template>
 
   <!-- ================================================================
@@ -397,57 +279,6 @@
         </xsl:for-each>
       </che:CHE_MD_Legislation>
     </che:legislationInformation>
-  </xsl:template>
-
-  <!-- ================================================================
-       online-resource: Process CI_OnlineResource
-       ================================================================ -->
-  <xsl:template match="eCH0271:CI_OnlineResource" mode="online-resource">
-    <cit:CI_OnlineResource>
-      <!-- linkage (MultilingualUri -> CharacterString, extract first fr text) -->
-      <xsl:if test="eCH0271:linkage">
-        <cit:linkage>
-          <gco:CharacterString>
-            <xsl:value-of select="normalize-space(
-              eCH0271:linkage/Localisation_V2:MultilingualUri/Localisation_V2:LocalisedText[1]/
-              Localisation_V2:LocalisedUri/Localisation_V2:Text[1]
-            )"/>
-          </gco:CharacterString>
-        </cit:linkage>
-      </xsl:if>
-      
-      <!-- protocol (text or code value) -->
-      <xsl:if test="normalize-space(eCH0271:protocol) != ''">
-        <cit:protocol>
-          <gco:CharacterString>
-            <xsl:value-of select="normalize-space(eCH0271:protocol)"/>
-          </gco:CharacterString>
-        </cit:protocol>
-      </xsl:if>
-      
-      <!-- name (optional, MultilingualMText) -->
-      <xsl:if test="eCH0271:name">
-        <cit:name>
-          <xsl:apply-templates select="eCH0271:name" mode="multilingual-text"/>
-        </cit:name>
-      </xsl:if>
-      
-      <!-- description (optional, MultilingualMText) -->
-      <xsl:if test="eCH0271:description">
-        <cit:description>
-          <xsl:apply-templates select="eCH0271:description" mode="multilingual-text"/>
-        </cit:description>
-      </xsl:if>
-      
-      <!-- function (optional, code value) -->
-      <xsl:if test="normalize-space(eCH0271:function) != ''">
-        <cit:function>
-          <cit:CI_OnLineFunctionCode codeList="{$CL}CI_OnLineFunctionCode" codeListValue="{normalize-space(eCH0271:function)}">
-            <xsl:value-of select="normalize-space(eCH0271:function)"/>
-          </cit:CI_OnLineFunctionCode>
-        </cit:function>
-      </xsl:if>
-    </cit:CI_OnlineResource>
   </xsl:template>
 
 </xsl:stylesheet>

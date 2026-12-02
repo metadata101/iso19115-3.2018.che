@@ -26,7 +26,7 @@ import static org.xmlunit.assertj3.XmlAssert.assertThat;
  */
 public class Iso19115cheToEch0271XtfConversionTest {
 
-    private static final boolean GENERATE_EXPECTED_FILE = true;
+    private static final boolean GENERATE_EXPECTED_FILE = false;
 
     @BeforeClass
     public static void initSaxon() {

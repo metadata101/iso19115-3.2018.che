@@ -297,6 +297,113 @@
       </che:basicGeodataInformation>
     </che:CHE_MD_DataIdentification>
   </mdb:identificationInfo>
+  <mdb:distributionInfo>
+    <mrd:MD_Distribution>
+      <mrd:transferOptions>
+        <mrd:MD_DigitalTransferOptions>
+          <mrd:onLine>
+            <cit:CI_OnlineResource>
+              <cit:linkage>
+                <gco:CharacterString>https://viageo.ch/catalogue/donnee/201333</gco:CharacterString>
+              </cit:linkage>
+              <cit:protocol>
+                <gco:CharacterString>WWW:LINK</gco:CharacterString>
+              </cit:protocol>
+              <cit:name>
+                <gco:CharacterString>Fiche détaillée</gco:CharacterString>
+              </cit:name>
+              <cit:description>
+                <gco:CharacterString>Retrouvez toutes les informations sur viageo.ch</gco:CharacterString>
+              </cit:description>
+              <cit:function>
+                <cit:CI_OnLineFunctionCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CI_OnLineFunctionCode" codeListValue="information">information</cit:CI_OnLineFunctionCode>
+              </cit:function>
+            </cit:CI_OnlineResource>
+          </mrd:onLine>
+        </mrd:MD_DigitalTransferOptions>
+      </mrd:transferOptions>
+      <mrd:transferOptions>
+        <mrd:MD_DigitalTransferOptions>
+          <mrd:onLine>
+            <cit:CI_OnlineResource>
+              <cit:linkage>
+                <gco:CharacterString>https://www.geo.vd.ch/?center=2539000,1160000&amp;scale=377953&amp;wkid=2056&amp;theme=asitvd_couleur&amp;mapresources=GEO_THEME_SECURITE&amp;visiblelayers=%7B%22GEO_THEME_SECURITE%22:%5B%22Restrictions%20f%C3%A9d%C3%A9rales%22,%22Restrictions%20permanentes%22,%22Restrictions%20temporaires%22%5D%7D</gco:CharacterString>
+              </cit:linkage>
+              <cit:protocol>
+                <gco:CharacterString>CHTOPO:specialised-geoportal</gco:CharacterString>
+              </cit:protocol>
+              <cit:name>
+                <gco:CharacterString>Guichet en ligne</gco:CharacterString>
+              </cit:name>
+              <cit:description>
+                <gco:CharacterString>Consultation possible sur le guichet en ligne</gco:CharacterString>
+              </cit:description>
+            </cit:CI_OnlineResource>
+          </mrd:onLine>
+        </mrd:MD_DigitalTransferOptions>
+      </mrd:transferOptions>
+      <mrd:transferOptions>
+        <mrd:MD_DigitalTransferOptions>
+          <mrd:onLine>
+            <cit:CI_OnlineResource>
+              <cit:linkage>
+                <gco:CharacterString>https://www.ogc.vd.ch/public/services/OGC/wmsVD/Mapserver/WMSServer?</gco:CharacterString>
+              </cit:linkage>
+              <cit:protocol>
+                <gco:CharacterString>OGC:WMS</gco:CharacterString>
+              </cit:protocol>
+              <cit:name>
+                <gco:CharacterString>vd.restriction_temporaire</gco:CharacterString>
+              </cit:name>
+              <cit:description>
+                <gco:CharacterString>Zones restreintes aux modèles réduits d'aéronefs et aux drones (vd.restriction_temporaire)</gco:CharacterString>
+              </cit:description>
+            </cit:CI_OnlineResource>
+          </mrd:onLine>
+        </mrd:MD_DigitalTransferOptions>
+      </mrd:transferOptions>
+      <mrd:transferOptions>
+        <mrd:MD_DigitalTransferOptions>
+          <mrd:onLine>
+            <cit:CI_OnlineResource>
+              <cit:linkage>
+                <gco:CharacterString>https://www.ogc.vd.ch/public/services/OGC/wmsVD/Mapserver/WMSServer?</gco:CharacterString>
+              </cit:linkage>
+              <cit:protocol>
+                <gco:CharacterString>OGC:WMS</gco:CharacterString>
+              </cit:protocol>
+              <cit:name>
+                <gco:CharacterString>vd.restriction_permanente</gco:CharacterString>
+              </cit:name>
+              <cit:description>
+                <gco:CharacterString>Zones restreintes aux modèles réduits d'aéronefs et aux drones (vd.restriction_permanente)</gco:CharacterString>
+              </cit:description>
+            </cit:CI_OnlineResource>
+          </mrd:onLine>
+        </mrd:MD_DigitalTransferOptions>
+      </mrd:transferOptions>
+      <mrd:transferOptions>
+        <mrd:MD_DigitalTransferOptions>
+          <mrd:onLine>
+            <cit:CI_OnlineResource>
+              <cit:linkage>
+                <gco:CharacterString>https://www.ogc.vd.ch/public/services/OGC/wmsVD/Mapserver/WMSServer?</gco:CharacterString>
+              </cit:linkage>
+              <cit:protocol>
+                <gco:CharacterString>OGC:WMS</gco:CharacterString>
+              </cit:protocol>
+              <cit:name>
+                <gco:CharacterString>vd.restriction_federale</gco:CharacterString>
+              </cit:name>
+              <cit:description>
+                <gco:CharacterString>Zones restreintes aux modèles réduits d'aéronefs et aux drones (vd.restriction_federale)</gco:CharacterString>
+              </cit:description>
+            </cit:CI_OnlineResource>
+          </mrd:onLine>
+        </mrd:MD_DigitalTransferOptions>
+      </mrd:transferOptions>
+    </mrd:MD_Distribution>
+  </mdb:distributionInfo>
   <che:legislationInformation>
     <che:CHE_MD_Legislation>
       <che:country>
