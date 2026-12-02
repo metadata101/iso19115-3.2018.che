@@ -769,6 +769,21 @@
               </cit:dateType>
             </cit:CI_Date>
           </cit:date>
+          <cit:onlineResource>
+            <cit:CI_OnlineResource>
+              <cit:linkage xsi:type="lan:PT_FreeText_PropertyType">
+                <gco:CharacterString>https://www.vs.ch/documents/17311/472431/Catalogue_Objet_Avalanche_Secteur_Danger_DANAT_SDANA</gco:CharacterString>
+                <lan:PT_FreeText>
+                  <lan:textGroup>
+                    <lan:LocalisedCharacterString locale="#FR">https://www.vs.ch/documents/17311/472431/Catalogue_Objet_Avalanche_Secteur_Danger_DANAT_SDANA</lan:LocalisedCharacterString>
+                  </lan:textGroup>
+                  <lan:textGroup>
+                    <lan:LocalisedCharacterString locale="#DE">https://www.vs.ch/documents/17311/472431/Catalogue_Objet_Avalanche_Secteur_Danger_DANAT_SDANA</lan:LocalisedCharacterString>
+                  </lan:textGroup>
+                </lan:PT_FreeText>
+              </cit:linkage>
+            </cit:CI_OnlineResource>
+          </cit:onlineResource>
         </cit:CI_Citation>
       </mrc:featureCatalogueCitation>
     </mrc:MD_FeatureCatalogueDescription>

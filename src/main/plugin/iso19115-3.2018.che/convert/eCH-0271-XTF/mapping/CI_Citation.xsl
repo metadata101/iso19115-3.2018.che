@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- eCH-0271-XTF → ISO 19115-3:2018 CHE: CI_Citation mapping
-     Handles citation (title + alternateTitle + dates + identifiers) transformation
-     XSLT 2.0, Saxon HE 9.1+ compatible -->
+     Handles citation (title + alternateTitle + dates + identifiers + online resources) transformation -->
 <xsl:stylesheet version="2.0"
   xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS"
   xmlns:eCH0271="http://www.interlis.ch/xtf/2.4/eCH0271"
   xmlns:Localisation_V2="http://www.interlis.ch/xtf/2.4/Localisation_V2"
   xmlns:cit="http://standards.iso.org/iso/19115/-3/cit/2.0"
@@ -16,8 +14,6 @@
 
   <!-- ================================================================
        citation: CI_Citation
-       Callers select the citation object with f271:related, so nested
-       structures and ili:ref references are handled the same way.
        ================================================================ -->
   <xsl:template match="eCH0271:CI_Citation" mode="citation">
     <cit:CI_Citation>
@@ -44,6 +40,13 @@
             </mcc:code>
           </mcc:MD_Identifier>
         </cit:identifier>
+      </xsl:for-each>
+      <xsl:for-each select="f271:related(., 'CI_OnlineResource', 'onlineResource', 'CI_Citation')">
+        <cit:onlineResource>
+          <xsl:call-template name="f271:CI_OnlineResource">
+            <xsl:with-param name="orRecord" select="."/>
+          </xsl:call-template>
+        </cit:onlineResource>
       </xsl:for-each>
     </cit:CI_Citation>
   </xsl:template>

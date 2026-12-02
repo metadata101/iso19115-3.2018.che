@@ -135,6 +135,13 @@
               </cit:dateType>
             </cit:CI_Date>
           </cit:date>
+          <cit:onlineResource>
+            <cit:CI_OnlineResource>
+              <cit:linkage>
+                <gco:CharacterString>https://viageo.ch/catalogue/donnee/201333</gco:CharacterString>
+              </cit:linkage>
+            </cit:CI_OnlineResource>
+          </cit:onlineResource>
         </cit:CI_Citation>
       </mri:citation>
       <mri:abstract>
