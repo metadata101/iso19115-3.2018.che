@@ -45,6 +45,14 @@
   <!-- MD_DigitalTransferOptions -->
   <xsl:template match="eCH0271:MD_DigitalTransferOptions" mode="transfer-options">
     <mrd:MD_DigitalTransferOptions>
+      <!-- transferSize (MB) -->
+      <xsl:if test="normalize-space(eCH0271:transferSize) != ''">
+        <mrd:transferSize>
+          <gco:Real>
+            <xsl:value-of select="normalize-space(eCH0271:transferSize)"/>
+          </gco:Real>
+        </mrd:transferSize>
+      </xsl:if>
       <!-- onLine: CI_OnlineResource/MD_DigitalTransferOptions/@ili:ref
            (inverse role), onLine reference or association -->
       <xsl:for-each select="f271:related(., 'CI_OnlineResource', 'onLine', 'MD_DigitalTransferOptions')">
@@ -111,6 +119,13 @@
           <xsl:apply-templates select="." mode="citation"/>
         </mrd:formatSpecificationCitation>
       </xsl:for-each>
+      <xsl:if test="normalize-space(eCH0271:amendmentNumber) != ''">
+        <mrd:amendmentNumber>
+          <gco:CharacterString>
+            <xsl:value-of select="normalize-space(eCH0271:amendmentNumber)"/>
+          </gco:CharacterString>
+        </mrd:amendmentNumber>
+      </xsl:if>
     </mrd:MD_Format>
   </xsl:template>
 

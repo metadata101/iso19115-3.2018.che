@@ -232,6 +232,9 @@
           <mcc:code>
             <gco:CharacterString>CH1903+_LV95</gco:CharacterString>
           </mcc:code>
+          <mcc:codeSpace>
+            <gco:CharacterString>EPSG:2056</gco:CharacterString>
+          </mcc:codeSpace>
         </mcc:MD_Identifier>
       </mrs:referenceSystemIdentifier>
     </mrs:MD_ReferenceSystem>
@@ -401,6 +404,13 @@
       <mri:spatialRepresentationType>
         <mcc:MD_SpatialRepresentationTypeCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#MD_SpatialRepresentationTypeCode" codeListValue="vector">vector</mcc:MD_SpatialRepresentationTypeCode>
       </mri:spatialRepresentationType>
+      <mri:spatialResolution>
+        <mri:MD_Resolution>
+          <mri:distance>
+            <gco:Distance uom="m">0.5</gco:Distance>
+          </mri:distance>
+        </mri:MD_Resolution>
+      </mri:spatialResolution>
       <mri:spatialResolution>
         <mri:MD_Resolution>
           <mri:equivalentScale>
@@ -802,6 +812,9 @@
               </cit:title>
             </cit:CI_Citation>
           </mrd:formatSpecificationCitation>
+          <mrd:amendmentNumber>
+            <gco:CharacterString>1.0</gco:CharacterString>
+          </mrd:amendmentNumber>
         </mrd:MD_Format>
       </mrd:distributionFormat>
       <mrd:distributionFormat>
@@ -811,6 +824,9 @@
               <cit:title>
                 <gco:CharacterString>autres formats sur demande / andere Formate auf Anfrage</gco:CharacterString>
               </cit:title>
+              <cit:edition>
+                <gco:CharacterString>-</gco:CharacterString>
+              </cit:edition>
             </cit:CI_Citation>
           </mrd:formatSpecificationCitation>
         </mrd:MD_Format>

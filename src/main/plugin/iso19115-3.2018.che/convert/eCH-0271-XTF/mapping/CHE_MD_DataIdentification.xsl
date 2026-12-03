@@ -64,10 +64,22 @@
           </mri:spatialRepresentationType>
         </xsl:for-each>
 
-        <!-- Spatial Resolution: equivalent scale (1:denominator) -->
+        <!-- Spatial Resolution: equivalent scale (1:denominator) and/or distance.
+             ISO MD_Resolution is a union: one mri:spatialResolution per value -->
         <xsl:for-each select="f271:related(., 'MD_Resolution', 'spatialResolution', ('MD_DataIdentification', 'MD_Identification'))">
           <xsl:variable name="denominator"
             select="normalize-space(f271:related(., 'MD_RepresentativeFraction', 'equivalentScale')[1]/eCH0271:denominator)"/>
+          <xsl:if test="normalize-space(eCH0271:distance) != ''">
+            <mri:spatialResolution>
+              <mri:MD_Resolution>
+                <mri:distance>
+                  <gco:Distance uom="m">
+                    <xsl:value-of select="normalize-space(eCH0271:distance)"/>
+                  </gco:Distance>
+                </mri:distance>
+              </mri:MD_Resolution>
+            </mri:spatialResolution>
+          </xsl:if>
           <xsl:if test="$denominator != ''">
             <mri:spatialResolution>
               <mri:MD_Resolution>
@@ -176,13 +188,11 @@
           </gco:CharacterString>
         </mcc:fileName>
       </xsl:if>
-      <xsl:if test="eCH0271:fileDescription">
+      <xsl:for-each select="eCH0271:fileDescription">
         <mcc:fileDescription>
-          <gco:CharacterString>
-            <xsl:value-of select="normalize-space(eCH0271:fileDescription)"/>
-          </gco:CharacterString>
+          <xsl:apply-templates select="." mode="multilingual-text"/>
         </mcc:fileDescription>
-      </xsl:if>
+      </xsl:for-each>
       <xsl:if test="eCH0271:fileType">
         <mcc:fileType>
           <gco:CharacterString>

@@ -98,6 +98,11 @@
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:code>
+        <xsl:if test="normalize-space(mdb:metadataIdentifier/*/mcc:codeSpace/gco:CharacterString) != ''">
+          <eCH0271_1:codeSpace>
+            <xsl:value-of select="normalize-space(mdb:metadataIdentifier/*/mcc:codeSpace/gco:CharacterString)"/>
+          </eCH0271_1:codeSpace>
+        </xsl:if>
       </eCH0271_1:MD_Identifier>
     </xsl:if>
 
@@ -116,6 +121,11 @@
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:code>
+        <xsl:if test="normalize-space(mdb:referenceSystemInfo[1]/*/mrs:referenceSystemIdentifier/mcc:MD_Identifier/mcc:codeSpace/gco:CharacterString) != ''">
+          <eCH0271_1:codeSpace>
+            <xsl:value-of select="normalize-space(mdb:referenceSystemInfo[1]/*/mrs:referenceSystemIdentifier/mcc:MD_Identifier/mcc:codeSpace/gco:CharacterString)"/>
+          </eCH0271_1:codeSpace>
+        </xsl:if>
       </eCH0271_1:MD_Identifier>
     </xsl:if>
 
@@ -260,6 +270,11 @@
             <xsl:value-of select="normalize-space((*/mri:status/mcc:MD_ProgressCode/@codeListValue | */mri:status/mcc:MD_ProgressCode/text())[1])"/>
           </eCH0271_1:status>
         </xsl:if>
+        <xsl:for-each select="*/mri:spatialRepresentationType/mcc:MD_SpatialRepresentationTypeCode">
+          <eCH0271_1:spatialRepresentationType>
+            <xsl:value-of select="normalize-space(if (@codeListValue) then @codeListValue else text())"/>
+          </eCH0271_1:spatialRepresentationType>
+        </xsl:for-each>
         <xsl:if test="*/mri:topicCategory">
           <eCH0271_1:topicCategory>
             <xsl:value-of select="normalize-space((*/mri:topicCategory/mri:MD_TopicCategoryCode/text() | */mri:topicCategory/mri:MD_TopicCategoryCode)[1])"/>
@@ -414,6 +429,24 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:title>
       </xsl:if>
+      <xsl:if test="normalize-space($elem/cit:edition/gco:CharacterString) != ''">
+        <eCH0271_1:edition>
+          <xsl:value-of select="normalize-space($elem/cit:edition/gco:CharacterString)"/>
+        </eCH0271_1:edition>
+      </xsl:if>
+      <!-- alternateTitle: 0..1 in eCH-0271, first one kept -->
+      <xsl:for-each select="$elem/cit:alternateTitle[normalize-space(gco:CharacterString) != ''][1]">
+        <eCH0271_1:alternateTitle>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text><xsl:value-of select="normalize-space(gco:CharacterString)"/></Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:alternateTitle>
+      </xsl:for-each>
       <!-- Process date elements from ISO citation -->
       <xsl:for-each select="$elem/cit:date/cit:CI_Date">
         <eCH0271_1:date>
@@ -497,6 +530,11 @@
     <xsl:param name="elem"/>
     <xsl:variable name="bboxTID" select="generate-id($elem)"/>
     <eCH0271_1:EX_GeographicBoundingBox ili:tid="BBOX_{$bboxTID}">
+      <xsl:if test="normalize-space($elem/gex:extentTypeCode/gco:Boolean) != ''">
+        <eCH0271_1:extentTypeCode>
+          <xsl:value-of select="normalize-space($elem/gex:extentTypeCode/gco:Boolean)"/>
+        </eCH0271_1:extentTypeCode>
+      </xsl:if>
       <eCH0271_1:westBoundLongitude>
         <xsl:value-of select="normalize-space($elem/gex:westBoundLongitude/gco:Decimal)"/>
       </eCH0271_1:westBoundLongitude>
@@ -764,6 +802,11 @@
         <eCH0271_1:fileName>
           <xsl:value-of select="normalize-space($elem/mcc:fileName/gco:CharacterString)"/>
         </eCH0271_1:fileName>
+      </xsl:if>
+      <xsl:if test="normalize-space($elem/mcc:fileType/gco:CharacterString) != ''">
+        <eCH0271_1:fileType>
+          <xsl:value-of select="normalize-space($elem/mcc:fileType/gco:CharacterString)"/>
+        </eCH0271_1:fileType>
       </xsl:if>
       <xsl:if test="$elem/mcc:fileDescription/gco:CharacterString">
         <eCH0271_1:fileDescription>

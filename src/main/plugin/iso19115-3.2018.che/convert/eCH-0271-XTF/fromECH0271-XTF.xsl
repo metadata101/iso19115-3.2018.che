@@ -243,6 +243,13 @@
                 <mcc:code>
                   <xsl:apply-templates select="$rsIdentObj/eCH0271:code" mode="multilingual-text"/>
                 </mcc:code>
+                <xsl:if test="normalize-space($rsIdentObj/eCH0271:codeSpace) != ''">
+                  <mcc:codeSpace>
+                    <gco:CharacterString>
+                      <xsl:value-of select="normalize-space($rsIdentObj/eCH0271:codeSpace)"/>
+                    </gco:CharacterString>
+                  </mcc:codeSpace>
+                </xsl:if>
               </mcc:RS_Identifier>
             </mrs:referenceSystemIdentifier>
           </xsl:if>
@@ -270,6 +277,13 @@
                   <mcc:code>
                     <xsl:apply-templates select="$rsIdentObj/eCH0271:code" mode="multilingual-text"/>
                   </mcc:code>
+                  <xsl:if test="normalize-space($rsIdentObj/eCH0271:codeSpace) != ''">
+                    <mcc:codeSpace>
+                      <gco:CharacterString>
+                        <xsl:value-of select="normalize-space($rsIdentObj/eCH0271:codeSpace)"/>
+                      </gco:CharacterString>
+                    </mcc:codeSpace>
+                  </xsl:if>
                 </mcc:MD_Identifier>
               </mrs:referenceSystemIdentifier>
             </xsl:if>

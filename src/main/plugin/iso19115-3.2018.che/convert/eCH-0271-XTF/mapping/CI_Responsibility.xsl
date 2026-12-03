@@ -168,6 +168,13 @@
           </gco:CharacterString>
         </cit:city>
       </xsl:if>
+      <xsl:if test="normalize-space(eCH0271:administrativeArea) != ''">
+        <cit:administrativeArea>
+          <gco:CharacterString>
+            <xsl:value-of select="normalize-space(eCH0271:administrativeArea)"/>
+          </gco:CharacterString>
+        </cit:administrativeArea>
+      </xsl:if>
       <xsl:if test="eCH0271:postalCode">
         <cit:postalCode>
           <gco:CharacterString>

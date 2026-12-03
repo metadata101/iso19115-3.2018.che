@@ -35,6 +35,7 @@
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualText>
         </eCH0271:code>
+        <eCH0271:codeSpace>urn:uuid</eCH0271:codeSpace>
       </eCH0271:MD_Identifier>
       <eCH0271:MD_MetadataScope ili:tid="metadataScope_001">
         <eCH0271:resourceScope>dataset</eCH0271:resourceScope>
@@ -71,6 +72,7 @@
         <eCH0271:deliveryPoint>Chemin de la Lanterne 2</eCH0271:deliveryPoint>
         <eCH0271:postalCode>1014</eCH0271:postalCode>
         <eCH0271:city>Lausanne</eCH0271:city>
+        <eCH0271:administrativeArea>VD</eCH0271:administrativeArea>
         <eCH0271:country>CHE</eCH0271:country>
         <eCH0271:electronicMailAddress>informatique.police@vd.ch</eCH0271:electronicMailAddress>
         <eCH0271:CI_ResponsibleParty ili:ref="contact_001"/>
@@ -277,10 +279,41 @@ Plus d'information sur les données fédérales : https://www.geocat.ch/geonetwo
       </eCH0271:EX_ExtentgeographicElement>
       <eCH0271:CHE_MD_MaintenanceInformation ili:tid="maintenance_001">
         <eCH0271:maintenanceAndUpdateFrequency>asNeeded</eCH0271:maintenanceAndUpdateFrequency>
+        <eCH0271:maintenanceNote>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Mise à jour lors de chaque modification des zones</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271:maintenanceNote>
+        <eCH0271:maintenanceNote>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Contrôle annuel par la Police cantonale</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271:maintenanceNote>
         <eCH0271:MD_Identification ili:ref="identification_001"/>
       </eCH0271:CHE_MD_MaintenanceInformation>
       <eCH0271:MD_BrowseGraphic ili:tid="graphic_001">
         <eCH0271:fileName>https://viageo.ch/uploads/resource_images/6123acce0c1aa832960775.png</eCH0271:fileName>
+        <eCH0271:fileType>png</eCH0271:fileType>
+        <eCH0271:fileDescription>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Aperçu des zones restreintes</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271:fileDescription>
         <eCH0271:MD_Identification ili:ref="identification_001"/>
       </eCH0271:MD_BrowseGraphic>
       <eCH0271:MD_Keywords ili:tid="keywords_001">
@@ -344,6 +377,7 @@ Plus d'information sur les données fédérales : https://www.geocat.ch/geonetwo
         <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
       </eCH0271:MD_Distribution>
       <eCH0271:MD_DigitalTransferOptions ili:tid="transfer_options_001">
+        <eCH0271:transferSize>12.5</eCH0271:transferSize>
         <eCH0271:MD_Distribution ili:ref="distribution_001"/>
       </eCH0271:MD_DigitalTransferOptions>
       <eCH0271:CI_OnlineResource ili:tid="online_resource_002">

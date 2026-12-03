@@ -393,6 +393,7 @@
         <eCH0271:MD_Identification ili:ref="identification_001"/>
       </eCH0271:MD_IdentificationpointOfContact>
       <eCH0271:MD_Resolution ili:tid="resolution_001">
+        <eCH0271:distance>0.5</eCH0271:distance>
         <eCH0271:equivalentScale ili:ref="representative_fraction_001"/>
         <eCH0271:MD_DataIdentification ili:ref="identification_001"/>
       </eCH0271:MD_Resolution>
@@ -1057,6 +1058,7 @@
         <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
       </eCH0271:MD_Distribution>
       <eCH0271:MD_Format ili:tid="format_002">
+        <eCH0271:amendmentNumber>1.0</eCH0271:amendmentNumber>
         <eCH0271:formatSpecificationCitation ili:ref="format_citation_002"/>
       </eCH0271:MD_Format>
       <eCH0271:CI_Citation ili:tid="format_citation_002">

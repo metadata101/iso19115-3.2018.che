@@ -35,6 +35,13 @@
               </xsl:otherwise>
             </xsl:choose>
           </mcc:code>
+          <xsl:if test="normalize-space($idObj/eCH0271:codeSpace) != ''">
+            <mcc:codeSpace>
+              <gco:CharacterString>
+                <xsl:value-of select="normalize-space($idObj/eCH0271:codeSpace)"/>
+              </gco:CharacterString>
+            </mcc:codeSpace>
+          </xsl:if>
         </mcc:MD_Identifier>
       </mdb:metadataIdentifier>
     </xsl:if>

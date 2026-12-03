@@ -32,12 +32,26 @@
           <xsl:apply-templates select="." mode="date"/>
         </cit:date>
       </xsl:for-each>
+      <xsl:if test="normalize-space(eCH0271:edition) != ''">
+        <cit:edition>
+          <gco:CharacterString>
+            <xsl:value-of select="normalize-space(eCH0271:edition)"/>
+          </gco:CharacterString>
+        </cit:edition>
+      </xsl:if>
       <xsl:for-each select="f271:related(., 'MD_Identifier', 'identifier')[eCH0271:code]">
         <cit:identifier>
           <mcc:MD_Identifier>
             <mcc:code>
               <xsl:apply-templates select="eCH0271:code" mode="multilingual-text"/>
             </mcc:code>
+            <xsl:if test="normalize-space(eCH0271:codeSpace) != ''">
+              <mcc:codeSpace>
+                <gco:CharacterString>
+                  <xsl:value-of select="normalize-space(eCH0271:codeSpace)"/>
+                </gco:CharacterString>
+              </mcc:codeSpace>
+            </xsl:if>
           </mcc:MD_Identifier>
         </cit:identifier>
       </xsl:for-each>

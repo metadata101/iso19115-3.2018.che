@@ -158,6 +158,16 @@
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:title>
+        <eCH0271_1:alternateTitle>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Geoinformationsverordnung GeoIV</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:alternateTitle>
         <eCH0271_1:date>
           <eCH0271_1:CI_Date>
             <eCH0271_1:date>2008-05-21T00:00:00.0</eCH0271_1:date>
@@ -192,6 +202,16 @@
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:title>
+        <eCH0271_1:alternateTitle>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:alternateTitle>
         <eCH0271_1:date>
           <eCH0271_1:CI_Date>
             <eCH0271_1:date>1991-11-07T00:00:00.0</eCH0271_1:date>
@@ -210,6 +230,16 @@
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:title>
+        <eCH0271_1:alternateTitle>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:alternateTitle>
         <eCH0271_1:date>
           <eCH0271_1:CI_Date>
             <eCH0271_1:date>2009-01-01T00:00:00.0</eCH0271_1:date>
@@ -236,6 +266,7 @@
         </eCH0271_1:description>
       </eCH0271_1:EX_Extent>
       <eCH0271_1:EX_GeographicBoundingBox ili:tid="BBOX_d2e315">
+        <eCH0271_1:extentTypeCode>true</eCH0271_1:extentTypeCode>
         <eCH0271_1:westBoundLongitude>6.7559</eCH0271_1:westBoundLongitude>
         <eCH0271_1:eastBoundLongitude>10.5419</eCH0271_1:eastBoundLongitude>
         <eCH0271_1:southBoundLatitude>45.7887</eCH0271_1:southBoundLatitude>
@@ -554,6 +585,7 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:abstract>
         <eCH0271_1:status>completed</eCH0271_1:status>
+        <eCH0271_1:spatialRepresentationType>vector</eCH0271_1:spatialRepresentationType>
         <eCH0271_1:topicCategory>planningCadastre</eCH0271_1:topicCategory>
         <eCH0271_1:defaultLocale>
           <eCH0271_1:PT_Locale>
