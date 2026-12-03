@@ -137,6 +137,24 @@
           </mri:resourceConstraints>
         </xsl:for-each>
 
+        <!-- Associated Resources: associatedResource_MD_Identification association;
+             the metadataReference CI_Citation references its MD_AssociatedResource -->
+        <xsl:for-each select="f271:related(., 'MD_AssociatedResource', 'associatedResource', 'MD_Identification')">
+          <mri:associatedResource>
+            <mri:MD_AssociatedResource>
+              <mri:associationType>
+                <mri:DS_AssociationTypeCode codeList="{$CL}DS_AssociationTypeCode"
+                                            codeListValue="{normalize-space(eCH0271:associationType)}"/>
+              </mri:associationType>
+              <xsl:for-each select="f271:related(., 'CI_Citation', 'metadataReference', 'MD_AssociatedResource')[1]">
+                <mri:metadataReference>
+                  <xsl:apply-templates select="." mode="citation"/>
+                </mri:metadataReference>
+              </xsl:for-each>
+            </mri:MD_AssociatedResource>
+          </mri:associatedResource>
+        </xsl:for-each>
+
         <!-- Default Locale -->
         <xsl:if test="eCH0271:defaultLocale">
           <mri:defaultLocale>

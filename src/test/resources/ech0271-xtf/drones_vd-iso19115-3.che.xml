@@ -237,6 +237,26 @@
               </gex:northBoundLatitude>
             </gex:EX_GeographicBoundingBox>
           </gex:geographicElement>
+          <gex:temporalElement>
+            <gex:EX_TemporalExtent>
+              <gex:extent>
+                <gml:TimePeriod gml:id="tp-d19e186">
+                  <gml:beginPosition>2019-09-30T00:00:00.0</gml:beginPosition>
+                  <gml:endPosition>2024-12-31T00:00:00.0</gml:endPosition>
+                </gml:TimePeriod>
+              </gex:extent>
+            </gex:EX_TemporalExtent>
+          </gex:temporalElement>
+          <gex:verticalElement>
+            <gex:EX_VerticalExtent>
+              <gex:minimumValue>
+                <gco:Real>0</gco:Real>
+              </gex:minimumValue>
+              <gex:maximumValue>
+                <gco:Real>150</gco:Real>
+              </gex:maximumValue>
+            </gex:EX_VerticalExtent>
+          </gex:verticalElement>
         </gex:EX_Extent>
       </mri:extent>
       <mri:resourceMaintenance>
@@ -444,6 +464,23 @@
       </mrd:transferOptions>
     </mrd:MD_Distribution>
   </mdb:distributionInfo>
+  <mdb:applicationSchemaInfo>
+    <mas:MD_ApplicationSchemaInformation>
+      <mas:name>
+        <cit:CI_Citation>
+          <cit:title>
+            <gco:CharacterString>Zones_restreintes_drones_V1</gco:CharacterString>
+          </cit:title>
+        </cit:CI_Citation>
+      </mas:name>
+      <mas:schemaLanguage>
+        <gco:CharacterString>INTERLIS 2.4</gco:CharacterString>
+      </mas:schemaLanguage>
+      <mas:constraintLanguage>
+        <gco:CharacterString>INTERLIS 2.4</gco:CharacterString>
+      </mas:constraintLanguage>
+    </mas:MD_ApplicationSchemaInformation>
+  </mdb:applicationSchemaInfo>
   <che:legislationInformation>
     <che:CHE_MD_Legislation>
       <che:country>

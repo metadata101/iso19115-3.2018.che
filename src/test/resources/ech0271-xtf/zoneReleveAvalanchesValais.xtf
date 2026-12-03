@@ -1100,6 +1100,13 @@
       <eCH0271:MD_Distributor ili:tid="distributor_001">
         <eCH0271:distributorContact ili:ref="responsibility_001"/>
       </eCH0271:MD_Distributor>
+      <eCH0271:MD_StandardOrderProcess ili:tid="order_process_001">
+        <eCH0271:fees>gratuit / kostenlos</eCH0271:fees>
+      </eCH0271:MD_StandardOrderProcess>
+      <eCH0271:distributionOrderProcessMD_Distributor>
+        <eCH0271:distributionOrderProcess ili:ref="order_process_001"/>
+        <eCH0271:MD_Distributor ili:ref="distributor_001"/>
+      </eCH0271:distributionOrderProcessMD_Distributor>
       <eCH0271:MD_Distributiondistributor>
         <eCH0271:distributor ili:ref="distributor_001"/>
         <eCH0271:MD_Distribution ili:ref="distribution_001"/>
@@ -1137,6 +1144,10 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271:description>
       </eCH0271:LI_Source>
+      <eCH0271:MD_Scope ili:tid="lineage_source_scope_001">
+        <eCH0271:level>dataset</eCH0271:level>
+        <eCH0271:LI_Source ili:ref="lineage_source_001"/>
+      </eCH0271:MD_Scope>
       <eCH0271:sourceLI_Lineage>
         <eCH0271:source ili:ref="lineage_source_001"/>
         <eCH0271:LI_Lineage ili:ref="lineage_001"/>

@@ -21,8 +21,10 @@
   xmlns:mrs="http://standards.iso.org/iso/19115/-3/mrs/1.0"
   xmlns:mco="http://standards.iso.org/iso/19115/-3/mco/1.0"
   xmlns:mmi="http://standards.iso.org/iso/19115/-3/mmi/1.0"
+  xmlns:mas="http://standards.iso.org/iso/19115/-3/mas/1.0"
+  xmlns:gml="http://www.opengis.net/gml/3.2"
   xmlns:f271="urn:ech0271-functions"
-  exclude-result-prefixes="xsl xs f271 che mdb mri mrd cit gex mdq mcc lan gco mrl mrs mco mmi">
+  exclude-result-prefixes="xsl xs f271 che mdb mri mrd cit gex mdq mcc lan gco mrl mrs mco mmi mas gml">
 
   <xsl:output method="xml" version="1.0" encoding="UTF-8" indent="yes"/>
   <xsl:strip-space elements="*"/>
@@ -311,6 +313,87 @@
       </eCH0271_1:CHE_MD_DataIdentification>
     </xsl:for-each>
 
+    <!-- Associated resources: MD_AssociatedResource, its metadataReference
+         CI_Citation (which references it) and the association to the identification -->
+    <xsl:for-each select="mdb:identificationInfo/*/mri:associatedResource/mri:MD_AssociatedResource">
+      <xsl:variable name="arTID" select="concat('AR_', generate-id(.))"/>
+      <eCH0271_1:MD_AssociatedResource ili:tid="{$arTID}">
+        <eCH0271_1:associationType>
+          <xsl:value-of select="normalize-space((mri:associationType/mri:DS_AssociationTypeCode/@codeListValue, mri:associationType/mri:DS_AssociationTypeCode)[normalize-space() != ''][1])"/>
+        </eCH0271_1:associationType>
+      </eCH0271_1:MD_AssociatedResource>
+      <xsl:for-each select="(mri:metadataReference/cit:CI_Citation, mri:name/cit:CI_Citation)[1]">
+        <xsl:call-template name="generate-citation">
+          <xsl:with-param name="elem" select="."/>
+          <xsl:with-param name="associatedResourceTID" select="$arTID"/>
+        </xsl:call-template>
+      </xsl:for-each>
+      <eCH0271_1:associatedResource_MD_Identification>
+        <eCH0271_1:associatedResource ili:ref="{$arTID}"/>
+        <eCH0271_1:MD_Identification ili:ref="DI_{generate-id(ancestor::mdb:identificationInfo)}"/>
+      </eCH0271_1:associatedResource_MD_Identification>
+    </xsl:for-each>
+
+    <!-- Lineage: LI_Lineage (statement), its sources and their scope -->
+    <xsl:for-each select="mdb:resourceLineage/mrl:LI_Lineage">
+      <xsl:variable name="linTID" select="concat('LIN_', generate-id(.))"/>
+      <eCH0271_1:LI_Lineage ili:tid="{$linTID}">
+        <xsl:if test="mrl:statement">
+          <eCH0271_1:statement>
+            <xsl:call-template name="generate-mtext">
+              <xsl:with-param name="elem" select="mrl:statement"/>
+            </xsl:call-template>
+          </eCH0271_1:statement>
+        </xsl:if>
+        <eCH0271_1:MD_Metadata ili:ref="MD_{$mdTID}"/>
+      </eCH0271_1:LI_Lineage>
+      <xsl:for-each select="mrl:source/mrl:LI_Source">
+        <xsl:variable name="srcTID" select="concat('SRC_', generate-id(.))"/>
+        <eCH0271_1:LI_Source ili:tid="{$srcTID}">
+          <xsl:if test="mrl:description">
+            <eCH0271_1:description>
+              <xsl:call-template name="generate-mtext">
+                <xsl:with-param name="elem" select="mrl:description"/>
+              </xsl:call-template>
+            </eCH0271_1:description>
+          </xsl:if>
+        </eCH0271_1:LI_Source>
+        <eCH0271_1:sourceLI_Lineage>
+          <eCH0271_1:source ili:ref="{$srcTID}"/>
+          <eCH0271_1:LI_Lineage ili:ref="{$linTID}"/>
+        </eCH0271_1:sourceLI_Lineage>
+        <!-- scope: level only (its extent is not converted) -->
+        <xsl:for-each select="mrl:scope/mcc:MD_Scope[mcc:level/mcc:MD_ScopeCode]">
+          <eCH0271_1:MD_Scope ili:tid="LSCOPE_{generate-id(.)}">
+            <eCH0271_1:level>
+              <xsl:value-of select="normalize-space((mcc:level/mcc:MD_ScopeCode/@codeListValue, mcc:level/mcc:MD_ScopeCode)[normalize-space() != ''][1])"/>
+            </eCH0271_1:level>
+            <eCH0271_1:LI_Source ili:ref="{$srcTID}"/>
+          </eCH0271_1:MD_Scope>
+        </xsl:for-each>
+      </xsl:for-each>
+    </xsl:for-each>
+
+    <!-- Application schema information, its name CI_Citation (which references it)
+         and the association to the metadata -->
+    <xsl:for-each select="mdb:applicationSchemaInfo/mas:MD_ApplicationSchemaInformation">
+      <xsl:variable name="asiTID" select="concat('ASI_', generate-id(.))"/>
+      <eCH0271_1:MD_ApplicationSchemaInformation ili:tid="{$asiTID}">
+        <eCH0271_1:schemaLanguage><xsl:value-of select="normalize-space(mas:schemaLanguage/gco:CharacterString)"/></eCH0271_1:schemaLanguage>
+        <eCH0271_1:constraintLanguage><xsl:value-of select="normalize-space(mas:constraintLanguage/gco:CharacterString)"/></eCH0271_1:constraintLanguage>
+      </eCH0271_1:MD_ApplicationSchemaInformation>
+      <xsl:for-each select="mas:name/cit:CI_Citation[1]">
+        <xsl:call-template name="generate-citation">
+          <xsl:with-param name="elem" select="."/>
+          <xsl:with-param name="applicationSchemaTID" select="$asiTID"/>
+        </xsl:call-template>
+      </xsl:for-each>
+      <eCH0271_1:applicationSchemaInfoMD_Metadata>
+        <eCH0271_1:applicationSchemaInfo ili:ref="{$asiTID}"/>
+        <eCH0271_1:MD_Metadata ili:ref="MD_{$mdTID}"/>
+      </eCH0271_1:applicationSchemaInfoMD_Metadata>
+    </xsl:for-each>
+
     <!-- Main CHE_MD_Metadata - only allowed elements per schema -->
     <eCH0271_1:CHE_MD_Metadata ili:tid="MD_{$mdTID}">
       <!-- Only 3 properties allowed: defaultLocale, otherLocale, dateInfo -->
@@ -414,6 +497,10 @@
   <!-- Generate CI_Citation with dates -->
   <xsl:template name="generate-citation">
     <xsl:param name="elem"/>
+    <!-- Optional TIDs of the object this citation names (eCH-0271 holds the
+         reference on the citation side) -->
+    <xsl:param name="applicationSchemaTID" as="xs:string?"/>
+    <xsl:param name="associatedResourceTID" as="xs:string?"/>
     <xsl:variable name="citTID" select="generate-id($elem)"/>
     <eCH0271_1:CI_Citation ili:tid="CIT_{$citTID}">
       <xsl:if test="$elem/cit:title/gco:CharacterString">
@@ -468,8 +555,35 @@
           </eCH0271_1:CI_Date>
         </eCH0271_1:date>
       </xsl:for-each>
+      <xsl:if test="$applicationSchemaTID">
+        <eCH0271_1:MD_ApplicationSchemaInformation ili:ref="{$applicationSchemaTID}"/>
+      </xsl:if>
+      <xsl:if test="$associatedResourceTID">
+        <eCH0271_1:MD_AssociatedResource ili:ref="{$associatedResourceTID}"/>
+      </xsl:if>
     </eCH0271_1:CI_Citation>
   </xsl:template>
+
+  <!-- Localisation_V2:MultilingualMText of an ISO text property
+       (same convention as the other texts of this converter: one 'fr' entry) -->
+  <xsl:template name="generate-mtext">
+    <xsl:param name="elem"/>
+    <Localisation_V2:MultilingualMText>
+      <Localisation_V2:LocalisedText>
+        <Localisation_V2:LocalisedMText>
+          <Localisation_V2:Language>fr</Localisation_V2:Language>
+          <Localisation_V2:Text><xsl:value-of select="normalize-space(($elem/gco:CharacterString, $elem//lan:LocalisedCharacterString)[normalize-space() != ''][1])"/></Localisation_V2:Text>
+        </Localisation_V2:LocalisedMText>
+      </Localisation_V2:LocalisedText>
+    </Localisation_V2:MultilingualMText>
+  </xsl:template>
+
+  <!-- INTERLIS XMLDateTime of an ISO/GML date or date-time string -->
+  <xsl:function name="f271:xtf-datetime-string" as="xs:string">
+    <xsl:param name="value" as="xs:string?"/>
+    <xsl:variable name="v" select="normalize-space($value)"/>
+    <xsl:sequence select="if (contains($v, 'T')) then $v else concat($v, 'T00:00:00.0')"/>
+  </xsl:function>
 
   <!-- Generate CI_Individual -->
   <xsl:template name="generate-individual">
@@ -523,6 +637,40 @@
         <xsl:with-param name="elem" select="."/>
       </xsl:call-template>
     </xsl:for-each>
+    <!-- Temporal elements: gml:TimePeriod (begin/end positions or instants)
+         or gml:TimeInstant → TM_Primitive begin/end -->
+    <xsl:for-each select="$elem/gex:temporalElement/gex:EX_TemporalExtent[gex:extent/*]">
+      <xsl:variable name="time" select="gex:extent/*[1]"/>
+      <xsl:variable name="begin" select="($time/gml:beginPosition, $time/gml:begin//gml:timePosition, $time/gml:timePosition)[normalize-space() != ''][1]"/>
+      <xsl:variable name="end" select="($time/gml:endPosition, $time/gml:end//gml:timePosition)[normalize-space() != ''][1]"/>
+      <xsl:if test="$begin">
+        <eCH0271_1:EX_TemporalExtent ili:tid="TEXT_{generate-id(.)}">
+          <eCH0271_1:extent>
+            <eCH0271_1:TM_Primitive>
+              <eCH0271_1:begin><xsl:value-of select="f271:xtf-datetime-string($begin)"/></eCH0271_1:begin>
+              <xsl:if test="$end">
+                <eCH0271_1:end><xsl:value-of select="f271:xtf-datetime-string($end)"/></eCH0271_1:end>
+              </xsl:if>
+            </eCH0271_1:TM_Primitive>
+          </eCH0271_1:extent>
+        </eCH0271_1:EX_TemporalExtent>
+        <eCH0271_1:EX_ExtenttemporalElement>
+          <eCH0271_1:EX_Extent ili:ref="EXT_{$extTID}"/>
+          <eCH0271_1:temporalElement ili:ref="TEXT_{generate-id(.)}"/>
+        </eCH0271_1:EX_ExtenttemporalElement>
+      </xsl:if>
+    </xsl:for-each>
+    <!-- Vertical elements (the vertical CRS is not converted) -->
+    <xsl:for-each select="$elem/gex:verticalElement/gex:EX_VerticalExtent">
+      <eCH0271_1:EX_VerticalExtent ili:tid="VEXT_{generate-id(.)}">
+        <eCH0271_1:minimumValue><xsl:value-of select="normalize-space(gex:minimumValue/gco:Real)"/></eCH0271_1:minimumValue>
+        <eCH0271_1:maximumValue><xsl:value-of select="normalize-space(gex:maximumValue/gco:Real)"/></eCH0271_1:maximumValue>
+      </eCH0271_1:EX_VerticalExtent>
+      <eCH0271_1:EX_ExtentverticalElement>
+        <eCH0271_1:EX_Extent ili:ref="EXT_{$extTID}"/>
+        <eCH0271_1:verticalElement ili:ref="VEXT_{generate-id(.)}"/>
+      </eCH0271_1:EX_ExtentverticalElement>
+    </xsl:for-each>
   </xsl:template>
 
   <!-- Generate EX_GeographicBoundingBox -->
@@ -562,6 +710,42 @@
     </xsl:for-each>
     <!-- Generate MD_Distribution element with explicit closing tag (not self-closing) -->
     <eCH0271_1:MD_Distribution ili:tid="DIST_{$distTID}"></eCH0271_1:MD_Distribution>
+    <!-- Distributors: contact (CI_Responsibility and its party) and order processes
+         (distributor formats and transfer options are not converted) -->
+    <xsl:for-each select="$elem/mrd:distributor/mrd:MD_Distributor">
+      <xsl:variable name="dtorTID" select="generate-id(.)"/>
+      <xsl:for-each select="mrd:distributorContact[1]">
+        <xsl:variable name="partyElem" select="cit:CI_Responsibility/cit:party[1]"/>
+        <xsl:if test="$partyElem">
+          <xsl:call-template name="generate-organisation">
+            <xsl:with-param name="elem" select="$partyElem"/>
+          </xsl:call-template>
+        </xsl:if>
+        <xsl:call-template name="generate-responsibility">
+          <xsl:with-param name="elem" select="."/>
+        </xsl:call-template>
+      </xsl:for-each>
+      <eCH0271_1:MD_Distributor ili:tid="DTOR_{$dtorTID}">
+        <xsl:for-each select="mrd:distributorContact[1][cit:CI_Responsibility]">
+          <eCH0271_1:distributorContact ili:ref="RESP_{generate-id(.)}"/>
+        </xsl:for-each>
+      </eCH0271_1:MD_Distributor>
+      <eCH0271_1:MD_Distributiondistributor>
+        <eCH0271_1:distributor ili:ref="DTOR_{$dtorTID}"/>
+        <eCH0271_1:MD_Distribution ili:ref="DIST_{$distTID}"/>
+      </eCH0271_1:MD_Distributiondistributor>
+      <xsl:for-each select="mrd:distributionOrderProcess/mrd:MD_StandardOrderProcess">
+        <eCH0271_1:MD_StandardOrderProcess ili:tid="SOP_{generate-id(.)}">
+          <xsl:if test="normalize-space(mrd:fees/gco:CharacterString) != ''">
+            <eCH0271_1:fees><xsl:value-of select="normalize-space(mrd:fees/gco:CharacterString)"/></eCH0271_1:fees>
+          </xsl:if>
+        </eCH0271_1:MD_StandardOrderProcess>
+        <eCH0271_1:distributionOrderProcessMD_Distributor>
+          <eCH0271_1:distributionOrderProcess ili:ref="SOP_{generate-id(.)}"/>
+          <eCH0271_1:MD_Distributor ili:ref="DTOR_{$dtorTID}"/>
+        </eCH0271_1:distributionOrderProcessMD_Distributor>
+      </xsl:for-each>
+    </xsl:for-each>
   </xsl:template>
 
   <!-- Generate CI_OnlineResource -->

@@ -273,6 +273,47 @@ Plus d'information sur les données fédérales : https://www.geocat.ch/geonetwo
         <eCH0271:eastBoundLongitude>7.2492</eCH0271:eastBoundLongitude>
         <eCH0271:westBoundLongitude>6.0638</eCH0271:westBoundLongitude>
       </eCH0271:EX_GeographicBoundingBox>
+      <eCH0271:EX_TemporalExtent ili:tid="temporal_extent_001">
+        <eCH0271:extent>
+          <eCH0271:TM_Primitive>
+            <eCH0271:begin>2019-09-30T00:00:00.0</eCH0271:begin>
+            <eCH0271:end>2024-12-31T00:00:00.0</eCH0271:end>
+          </eCH0271:TM_Primitive>
+        </eCH0271:extent>
+      </eCH0271:EX_TemporalExtent>
+      <eCH0271:EX_ExtenttemporalElement>
+        <eCH0271:EX_Extent ili:ref="extent_001"/>
+        <eCH0271:temporalElement ili:ref="temporal_extent_001"/>
+      </eCH0271:EX_ExtenttemporalElement>
+      <eCH0271:EX_VerticalExtent ili:tid="vertical_extent_001">
+        <eCH0271:minimumValue>0</eCH0271:minimumValue>
+        <eCH0271:maximumValue>150</eCH0271:maximumValue>
+      </eCH0271:EX_VerticalExtent>
+      <eCH0271:EX_ExtentverticalElement>
+        <eCH0271:EX_Extent ili:ref="extent_001"/>
+        <eCH0271:verticalElement ili:ref="vertical_extent_001"/>
+      </eCH0271:EX_ExtentverticalElement>
+      <eCH0271:MD_ApplicationSchemaInformation ili:tid="application_schema_001">
+        <eCH0271:schemaLanguage>INTERLIS 2.4</eCH0271:schemaLanguage>
+        <eCH0271:constraintLanguage>INTERLIS 2.4</eCH0271:constraintLanguage>
+      </eCH0271:MD_ApplicationSchemaInformation>
+      <eCH0271:CI_Citation ili:tid="application_schema_citation_001">
+        <eCH0271:title>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Zones_restreintes_drones_V1</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271:title>
+        <eCH0271:MD_ApplicationSchemaInformation ili:ref="application_schema_001"/>
+      </eCH0271:CI_Citation>
+      <eCH0271:applicationSchemaInfoMD_Metadata>
+        <eCH0271:applicationSchemaInfo ili:ref="application_schema_001"/>
+        <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
+      </eCH0271:applicationSchemaInfoMD_Metadata>
       <eCH0271:EX_ExtentgeographicElement>
         <eCH0271:EX_Extent ili:ref="extent_001"/>
         <eCH0271:geographicElement ili:ref="bbox_001"/>

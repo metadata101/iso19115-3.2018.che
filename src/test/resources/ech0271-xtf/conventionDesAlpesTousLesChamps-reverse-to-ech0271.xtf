@@ -602,6 +602,19 @@
           </eCH0271_1:CHE_MD_BasicGeodataInformation>
         </eCH0271_1:basicGeodataInformation>
       </eCH0271_1:CHE_MD_DataIdentification>
+      <eCH0271_1:LI_Lineage ili:tid="LIN_d2e940">
+        <eCH0271_1:statement>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Digitalisiert nach den administrativen Einheiten der Schweiz, die im Anhang des Übereinkommens erscheinen.</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:statement>
+        <eCH0271_1:MD_Metadata ili:ref="MD_d2e1" />
+      </eCH0271_1:LI_Lineage>
       <eCH0271_1:CHE_MD_Metadata ili:tid="MD_d2e1">
         <eCH0271_1:defaultLocale>
           <eCH0271_1:PT_Locale>

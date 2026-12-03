@@ -24,6 +24,7 @@
   xmlns:mrd="http://standards.iso.org/iso/19115/-3/mrd/1.0"
   xmlns:mri="http://standards.iso.org/iso/19115/-3/mri/1.0"
   xmlns:mrs="http://standards.iso.org/iso/19115/-3/mrs/1.0"
+  xmlns:mas="http://standards.iso.org/iso/19115/-3/mas/1.0"
   xmlns:xlink="http://www.w3.org/1999/xlink"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xmlns:Localisation_V2="http://www.interlis.ch/xtf/2.4/Localisation_V2"
@@ -189,6 +190,37 @@
 
       <!-- Resource lineage -->
       <xsl:apply-templates select="f271:related(., 'LI_Lineage', 'resourceLineage', 'MD_Metadata')" mode="lineage"/>
+
+      <!-- Application schema information: applicationSchemaInfoMD_Metadata association;
+           its name CI_Citation references the MD_ApplicationSchemaInformation -->
+      <xsl:for-each select="f271:related(., 'MD_ApplicationSchemaInformation', 'applicationSchemaInfo', 'MD_Metadata')">
+        <mdb:applicationSchemaInfo>
+          <mas:MD_ApplicationSchemaInformation>
+            <!-- name is mandatory in ISO -->
+            <xsl:variable name="nameCitation" select="f271:related(., 'CI_Citation', 'name', 'MD_ApplicationSchemaInformation')[1]"/>
+            <xsl:choose>
+              <xsl:when test="$nameCitation">
+                <mas:name>
+                  <xsl:apply-templates select="$nameCitation" mode="citation"/>
+                </mas:name>
+              </xsl:when>
+              <xsl:otherwise>
+                <mas:name gco:nilReason="missing"/>
+              </xsl:otherwise>
+            </xsl:choose>
+            <mas:schemaLanguage>
+              <gco:CharacterString>
+                <xsl:value-of select="normalize-space(eCH0271:schemaLanguage)"/>
+              </gco:CharacterString>
+            </mas:schemaLanguage>
+            <mas:constraintLanguage>
+              <gco:CharacterString>
+                <xsl:value-of select="normalize-space(eCH0271:constraintLanguage)"/>
+              </gco:CharacterString>
+            </mas:constraintLanguage>
+          </mas:MD_ApplicationSchemaInformation>
+        </mdb:applicationSchemaInfo>
+      </xsl:for-each>
 
       <!-- Legislation information -->
       <xsl:apply-templates

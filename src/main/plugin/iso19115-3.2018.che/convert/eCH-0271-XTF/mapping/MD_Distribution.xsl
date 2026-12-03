@@ -31,6 +31,13 @@
           </mrd:distributionFormat>
         </xsl:for-each>
 
+        <!-- distributor: MD_Distributiondistributor association -->
+        <xsl:for-each select="f271:related(., 'MD_Distributor', 'distributor', 'MD_Distribution')">
+          <mrd:distributor>
+            <xsl:apply-templates select="." mode="distributor"/>
+          </mrd:distributor>
+        </xsl:for-each>
+
         <!-- transferOptions: MD_DigitalTransferOptions/MD_Distribution/@ili:ref
              (inverse role), transferOptions reference or association -->
         <xsl:for-each select="f271:related(., 'MD_DigitalTransferOptions', 'transferOptions', 'MD_Distribution')">
@@ -40,6 +47,41 @@
         </xsl:for-each>
       </mrd:MD_Distribution>
     </mdb:distributionInfo>
+  </xsl:template>
+
+  <!-- MD_Distributor: contact (CI_Responsibility reference), order process,
+       formats and transfer options (associations) -->
+  <xsl:template match="eCH0271:MD_Distributor" mode="distributor">
+    <mrd:MD_Distributor>
+      <xsl:for-each select="f271:related(., 'CI_Responsibility', 'distributorContact')[1]">
+        <mrd:distributorContact>
+          <xsl:apply-templates select="." mode="responsibility"/>
+        </mrd:distributorContact>
+      </xsl:for-each>
+      <xsl:for-each select="f271:related(., 'MD_StandardOrderProcess', 'distributionOrderProcess', 'MD_Distributor')">
+        <mrd:distributionOrderProcess>
+          <mrd:MD_StandardOrderProcess>
+            <xsl:if test="normalize-space(eCH0271:fees) != ''">
+              <mrd:fees>
+                <gco:CharacterString>
+                  <xsl:value-of select="normalize-space(eCH0271:fees)"/>
+                </gco:CharacterString>
+              </mrd:fees>
+            </xsl:if>
+          </mrd:MD_StandardOrderProcess>
+        </mrd:distributionOrderProcess>
+      </xsl:for-each>
+      <xsl:for-each select="f271:related(., 'MD_Format', 'distributorFormat', 'formatDistributor')">
+        <mrd:distributorFormat>
+          <xsl:apply-templates select="." mode="format"/>
+        </mrd:distributorFormat>
+      </xsl:for-each>
+      <xsl:for-each select="f271:related(., 'MD_DigitalTransferOptions', 'distributorTransferOptions', 'MD_Distributor')">
+        <mrd:distributorTransferOptions>
+          <xsl:apply-templates select="." mode="transfer-options"/>
+        </mrd:distributorTransferOptions>
+      </xsl:for-each>
+    </mrd:MD_Distributor>
   </xsl:template>
 
   <!-- MD_DigitalTransferOptions -->

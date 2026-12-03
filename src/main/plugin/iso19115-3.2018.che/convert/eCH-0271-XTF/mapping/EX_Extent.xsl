@@ -10,6 +10,7 @@
   xmlns:f271 ="urn:ech0271-functions"
   xmlns:gex  ="http://standards.iso.org/iso/19115/-3/gex/1.0"
   xmlns:gco  ="http://standards.iso.org/iso/19115/-3/gco/1.0"
+  xmlns:gml  ="http://www.opengis.net/gml/3.2"
   xmlns:xsi  ="http://www.w3.org/2001/XMLSchema-instance"
   exclude-result-prefixes="#all">
 
@@ -32,7 +33,76 @@
           <xsl:apply-templates select="." mode="geographic-bbox"/>
         </gex:geographicElement>
       </xsl:for-each>
+
+      <!-- temporalElement: EX_ExtenttemporalElement association -->
+      <xsl:for-each select="f271:related(., 'EX_TemporalExtent', 'temporalElement', 'EX_Extent')">
+        <gex:temporalElement>
+          <xsl:apply-templates select="." mode="temporal-extent"/>
+        </gex:temporalElement>
+      </xsl:for-each>
+
+      <!-- verticalElement: EX_ExtentverticalElement association -->
+      <xsl:for-each select="f271:related(., 'EX_VerticalExtent', 'verticalElement', 'EX_Extent')">
+        <gex:verticalElement>
+          <xsl:apply-templates select="." mode="vertical-extent"/>
+        </gex:verticalElement>
+      </xsl:for-each>
     </gex:EX_Extent>
+  </xsl:template>
+
+  <!-- ================================================================
+       EX_TemporalExtent: TM_Primitive (begin, optional end) → gml:TimePeriod.
+       A missing end is an open period (indeterminatePosition="unknown").
+       ================================================================ -->
+  <xsl:template match="eCH0271:EX_TemporalExtent" mode="temporal-extent">
+    <xsl:variable name="primitive" select="eCH0271:extent/eCH0271:TM_Primitive"/>
+    <gex:EX_TemporalExtent>
+      <gex:extent>
+        <gml:TimePeriod gml:id="{concat('tp-', generate-id())}">
+          <gml:beginPosition>
+            <xsl:value-of select="normalize-space($primitive/eCH0271:begin)"/>
+          </gml:beginPosition>
+          <xsl:choose>
+            <xsl:when test="normalize-space($primitive/eCH0271:end) != ''">
+              <gml:endPosition>
+                <xsl:value-of select="normalize-space($primitive/eCH0271:end)"/>
+              </gml:endPosition>
+            </xsl:when>
+            <xsl:otherwise>
+              <gml:endPosition indeterminatePosition="unknown"/>
+            </xsl:otherwise>
+          </xsl:choose>
+        </gml:TimePeriod>
+      </gex:extent>
+    </gex:EX_TemporalExtent>
+  </xsl:template>
+
+  <!-- ================================================================
+       EX_VerticalExtent: minimum/maximum value and optional vertical CRS
+       (verticalCRSId: MD_ReferenceSystem reference or association)
+       ================================================================ -->
+  <xsl:template match="eCH0271:EX_VerticalExtent" mode="vertical-extent">
+    <gex:EX_VerticalExtent>
+      <gex:minimumValue>
+        <gco:Real>
+          <xsl:value-of select="normalize-space(eCH0271:minimumValue)"/>
+        </gco:Real>
+      </gex:minimumValue>
+      <gex:maximumValue>
+        <gco:Real>
+          <xsl:value-of select="normalize-space(eCH0271:maximumValue)"/>
+        </gco:Real>
+      </gex:maximumValue>
+      <xsl:for-each select="f271:related(., 'MD_ReferenceSystem', 'verticalCRSId')[1]">
+        <!-- reuse the reference system mapping, without its mdb:referenceSystemInfo wrapper -->
+        <xsl:variable name="referenceSystemInfo">
+          <xsl:apply-templates select="." mode="reference-system"/>
+        </xsl:variable>
+        <gex:verticalCRSId>
+          <xsl:copy-of select="$referenceSystemInfo/*/*"/>
+        </gex:verticalCRSId>
+      </xsl:for-each>
+    </gex:EX_VerticalExtent>
   </xsl:template>
 
   <!-- ================================================================
