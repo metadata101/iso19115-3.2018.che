@@ -264,7 +264,7 @@
             <gco:CharacterString>3.1</gco:CharacterString>
           </che:basicGeodataID>
           <che:basicGeodataLegalLevel>
-            <che:CHE_MD_LevelCode codeList="mdLevelCode" codeListValue="federal" />
+            <che:CHE_MD_LevelCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_MD_LevelCode" codeListValue="federal" />
           </che:basicGeodataLegalLevel>
         </che:CHE_MD_BasicGeodataInformation>
       </che:basicGeodataInformation>

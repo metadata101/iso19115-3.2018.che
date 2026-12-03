@@ -542,10 +542,10 @@
                 <gco:CharacterString>Bemerkung zur Aufbewahrungsdauer</gco:CharacterString>
               </che:commentOnDurationOfConservation>
               <che:appraisalOfArchivalValue>
-                <che:CHE_AppraisalOfArchivalValueCode codeList="appraisalOfArchivalValueCode" codeListValue="A" />
+                <che:CHE_AppraisalOfArchivalValueCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_AppraisalOfArchivalValueCode" codeListValue="A" />
               </che:appraisalOfArchivalValue>
               <che:reasonForArchivingValue>
-                <che:CHE_ReasonForArchivingValueCode codeList="reasonForArchivingValueCode" codeListValue="evidenceOfBusinessPractice" />
+                <che:CHE_ReasonForArchivingValueCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_ReasonForArchivingValueCode" codeListValue="evidenceOfBusinessPractice" />
               </che:reasonForArchivingValue>
               <che:commentOnArchivalValue>
                 <gco:CharacterString>Bemerkung zum Archivwert</gco:CharacterString>
@@ -922,7 +922,7 @@
         </lan:PT_Locale>
       </mri:otherLocale>
       <che:subTopicCategory>
-        <che:CHE_MD_SubTopicCategoryCode codeList="subTopicCategory" codeListValue="planningCadastre_Planning" />
+        <che:CHE_MD_SubTopicCategoryCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_MD_SubTopicCategoryCode" codeListValue="planningCadastre_Planning" />
       </che:subTopicCategory>
       <che:basicGeodata>
         <gco:Boolean>true</gco:Boolean>
@@ -933,7 +933,7 @@
             <gco:CharacterString>3.1</gco:CharacterString>
           </che:basicGeodataID>
           <che:basicGeodataLegalLevel>
-            <che:CHE_MD_LevelCode codeList="mdLevelCode" codeListValue="federal" />
+            <che:CHE_MD_LevelCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_MD_LevelCode" codeListValue="federal" />
           </che:basicGeodataLegalLevel>
         </che:CHE_MD_BasicGeodataInformation>
       </che:basicGeodataInformation>
@@ -1535,7 +1535,7 @@
         <lan:CountryCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CountryCode" codeListValue="CH" />
       </che:country>
       <che:legislationType>
-        <che:CHE_CI_LegislationTypeCode codeList="legislationCode" codeListValue="ordinance" />
+        <che:CHE_CI_LegislationTypeCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_CI_LegislationTypeCode" codeListValue="ordinance" />
       </che:legislationType>
       <che:legislationLevel>
         <che:CHE_MD_LevelCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_MD_LevelCode" codeListValue="federal" />
@@ -1603,7 +1603,7 @@
         <lan:CountryCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CountryCode" codeListValue="CH" />
       </che:country>
       <che:legislationType>
-        <che:CHE_CI_LegislationTypeCode codeList="legislationCode" codeListValue="other" />
+        <che:CHE_CI_LegislationTypeCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_CI_LegislationTypeCode" codeListValue="other" />
       </che:legislationType>
       <che:internalReference>
         <gco:CharacterString>0.700.1</gco:CharacterString>

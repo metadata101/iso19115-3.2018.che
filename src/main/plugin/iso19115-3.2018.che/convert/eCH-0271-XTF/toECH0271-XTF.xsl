@@ -789,6 +789,21 @@
           <xsl:value-of select="normalize-space(($elem/che:CHE_MD_BasicGeodataInformation/che:basicGeodataLegalLevel/che:CHE_MD_LevelCode/@codeListValue | $elem/che:CHE_MD_BasicGeodataInformation/che:basicGeodataLegalLevel/che:CHE_MD_LevelCode/text())[1])"/>
         </eCH0271_1:basicGeodataLegalLevel>
       </xsl:if>
+      <xsl:for-each select="($elem/che:CHE_MD_BasicGeodataInformation/che:basicGeodataResponsibilityLevel/che:CHE_MD_LevelCode)[1]">
+        <eCH0271_1:basicGeodataResponsibilityLevel>
+          <xsl:value-of select="normalize-space((@codeListValue | text())[1])"/>
+        </eCH0271_1:basicGeodataResponsibilityLevel>
+      </xsl:for-each>
+      <xsl:for-each select="($elem/che:CHE_MD_BasicGeodataInformation/che:basicGeodataAccessLevel/che:CHE_MD_BasicGeodataAccessLevelCode)[1]">
+        <eCH0271_1:basicGeodataAccessLevel>
+          <xsl:value-of select="normalize-space((@codeListValue | text())[1])"/>
+        </eCH0271_1:basicGeodataAccessLevel>
+      </xsl:for-each>
+      <xsl:for-each select="$elem/che:CHE_MD_BasicGeodataInformation/che:basicGeodataType/che:CHE_MD_BasicGeodataTypeCode">
+        <eCH0271_1:basicGeodataType>
+          <xsl:value-of select="normalize-space((@codeListValue | text())[1])"/>
+        </eCH0271_1:basicGeodataType>
+      </xsl:for-each>
     </eCH0271_1:CHE_MD_BasicGeodataInformation>
   </xsl:template>
 

@@ -253,7 +253,7 @@
              eCH-0271 otherLegalProvision is the ISO-CHE 'other' code -->
         <xsl:for-each select="eCH0271:legislationType[normalize-space() != '']">
           <che:legislationType>
-            <che:CHE_CI_LegislationTypeCode codeList="legislationCode" codeListValue="{normalize-space()}"/>
+            <che:CHE_CI_LegislationTypeCode codeList="{$CL}CHE_CI_LegislationTypeCode" codeListValue="{normalize-space()}"/>
           </che:legislationType>
         </xsl:for-each>
 

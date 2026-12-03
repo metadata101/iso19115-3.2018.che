@@ -31,13 +31,13 @@
         </xsl:for-each>
         <xsl:for-each select="eCH0271:appraisalOfArchivalValue">
           <che:appraisalOfArchivalValue>
-            <che:CHE_AppraisalOfArchivalValueCode codeList="appraisalOfArchivalValueCode"
+            <che:CHE_AppraisalOfArchivalValueCode codeList="{$CL}CHE_AppraisalOfArchivalValueCode"
                                                   codeListValue="{normalize-space()}"/>
           </che:appraisalOfArchivalValue>
         </xsl:for-each>
         <xsl:for-each select="eCH0271:reasonForArchivingValue">
           <che:reasonForArchivingValue>
-            <che:CHE_ReasonForArchivingValueCode codeList="reasonForArchivingValueCode"
+            <che:CHE_ReasonForArchivingValueCode codeList="{$CL}CHE_ReasonForArchivingValueCode"
                                                  codeListValue="{normalize-space()}"/>
           </che:reasonForArchivingValue>
         </xsl:for-each>

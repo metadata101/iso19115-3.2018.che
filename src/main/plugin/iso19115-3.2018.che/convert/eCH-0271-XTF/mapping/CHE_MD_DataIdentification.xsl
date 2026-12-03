@@ -142,7 +142,7 @@
         <!-- CHE: Sub Topic Categories -->
         <xsl:for-each select="eCH0271:subTopicCategory[normalize-space()]">
           <che:subTopicCategory>
-            <che:CHE_MD_SubTopicCategoryCode codeList="subTopicCategory"
+            <che:CHE_MD_SubTopicCategoryCode codeList="{$CL}CHE_MD_SubTopicCategoryCode"
                                              codeListValue="{normalize-space()}"/>
           </che:subTopicCategory>
         </xsl:for-each>

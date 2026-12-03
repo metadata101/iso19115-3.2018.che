@@ -158,7 +158,9 @@ Plus d'information sur les données fédérales : https://www.geocat.ch/geonetwo
           <eCH0271:CHE_MD_BasicGeodataInformation>
             <eCH0271:basicGeodataID>94-VD.1</eCH0271:basicGeodataID>
             <eCH0271:basicGeodataLegalLevel>cantonal</eCH0271:basicGeodataLegalLevel>
+            <eCH0271:basicGeodataResponsibilityLevel>federal</eCH0271:basicGeodataResponsibilityLevel>
             <eCH0271:basicGeodataAccessLevel>A</eCH0271:basicGeodataAccessLevel>
+            <eCH0271:basicGeodataType>basicGeodata</eCH0271:basicGeodataType>
           </eCH0271:CHE_MD_BasicGeodataInformation>
         </eCH0271:basicGeodataInformation>
         <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>

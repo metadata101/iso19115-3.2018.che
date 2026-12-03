@@ -298,8 +298,17 @@
             <gco:CharacterString>94-VD.1</gco:CharacterString>
           </che:basicGeodataID>
           <che:basicGeodataLegalLevel>
-            <che:CHE_MD_LevelCode codeList="mdLevelCode" codeListValue="cantonal" />
+            <che:CHE_MD_LevelCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_MD_LevelCode" codeListValue="cantonal" />
           </che:basicGeodataLegalLevel>
+          <che:basicGeodataResponsibilityLevel>
+            <che:CHE_MD_LevelCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_MD_LevelCode" codeListValue="federal" />
+          </che:basicGeodataResponsibilityLevel>
+          <che:basicGeodataAccessLevel>
+            <che:CHE_MD_BasicGeodataAccessLevelCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_MD_BasicGeodataAccessLevelCode" codeListValue="A" />
+          </che:basicGeodataAccessLevel>
+          <che:basicGeodataType>
+            <che:CHE_MD_BasicGeodataTypeCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_MD_BasicGeodataTypeCode" codeListValue="basicGeodata" />
+          </che:basicGeodataType>
         </che:CHE_MD_BasicGeodataInformation>
       </che:basicGeodataInformation>
     </che:CHE_MD_DataIdentification>
@@ -417,7 +426,7 @@
         <lan:CountryCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CountryCode" codeListValue="CH" />
       </che:country>
       <che:legislationType>
-        <che:CHE_CI_LegislationTypeCode codeList="legislationCode" codeListValue="law" />
+        <che:CHE_CI_LegislationTypeCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_CI_LegislationTypeCode" codeListValue="law" />
       </che:legislationType>
       <che:legislationLevel>
         <che:CHE_MD_LevelCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_MD_LevelCode" codeListValue="cantonal" />
