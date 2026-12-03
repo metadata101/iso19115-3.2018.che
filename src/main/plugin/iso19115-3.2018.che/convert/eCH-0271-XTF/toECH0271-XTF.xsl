@@ -27,6 +27,8 @@
   <xsl:output method="xml" version="1.0" encoding="UTF-8" indent="yes"/>
   <xsl:strip-space elements="*"/>
 
+  <xsl:include href="utility/languages.xsl"/>
+
   <xsl:param name="uuid" as="xs:string?"/>
 
   <!-- INTERLIS XMLDateTime of an ISO cit:date (gco:Date or gco:DateTime):
@@ -182,11 +184,16 @@
       </xsl:call-template>
     </xsl:for-each>
 
-    <!-- CHE_MD_Legislation and legislationCitation -->
-    <xsl:for-each select="mdb:identificationInfo/*/che:legislationInformation/che:CHE_MD_Legislation">
+    <!-- CHE_MD_Legislation and legislationCitation
+         (che:legislationInformation is a property of che:CHE_MD_Metadata) -->
+    <xsl:for-each select="che:legislationInformation/che:CHE_MD_Legislation | mdb:identificationInfo/*/che:legislationInformation/che:CHE_MD_Legislation">
       <xsl:call-template name="generate-legislation">
         <xsl:with-param name="elem" select="."/>
       </xsl:call-template>
+      <eCH0271_1:MD_MetadatalegislationInformation>
+        <eCH0271_1:MD_Metadata ili:ref="MD_{$mdTID}"/>
+        <eCH0271_1:legislationInformation ili:ref="LEG_{generate-id(.)}"/>
+      </eCH0271_1:MD_MetadatalegislationInformation>
       <!-- Also generate the legislationCitation if present -->
       <xsl:for-each select="che:legislationCitation/cit:CI_Citation">
         <xsl:call-template name="generate-citation">
@@ -266,6 +273,12 @@
             </xsl:call-template>
           </eCH0271_1:defaultLocale>
         </xsl:if>
+        <!-- subTopicCategory: BAG of CHE_MD_SubTopicCategoryCode -->
+        <xsl:for-each select="*/che:subTopicCategory/che:CHE_MD_SubTopicCategoryCode">
+          <eCH0271_1:subTopicCategory>
+            <xsl:value-of select="normalize-space(if (@codeListValue) then @codeListValue else text())"/>
+          </eCH0271_1:subTopicCategory>
+        </xsl:for-each>
         <!-- basicGeodata flag -->
         <xsl:if test="*/che:basicGeodata/gco:Boolean">
           <eCH0271_1:basicGeodata>
@@ -593,24 +606,36 @@
             </xsl:choose>
           </eCH0271_1:country>
         </xsl:if>
+        <!-- Extract language (ISO 639-2 in ISO CHE, ISO 639-1 in eCH-0271) -->
+        <xsl:for-each select="$elem/che:language/lan:LanguageCode">
+          <eCH0271_1:language>
+            <xsl:value-of select="f271:iso639-1((@codeListValue, text())[normalize-space() != ''][1])"/>
+          </eCH0271_1:language>
+        </xsl:for-each>
         <!-- Extract legislationType (ISO-CHE 'other' is eCH-0271 otherLegalProvision) -->
         <xsl:for-each select="$elem/che:legislationType/che:CHE_CI_LegislationTypeCode">
           <eCH0271_1:legislationType>
-            <xsl:value-of select="normalize-space($elem/che:legislationType/che:CHE_CI_LegislationTypeCode)"/>
+            <xsl:value-of select="normalize-space(if (@codeListValue) then @codeListValue else text())"/>
           </eCH0271_1:legislationType>
         </xsl:for-each>
         <!-- Extract internalReference -->
-        <xsl:if test="$elem/che:internalReference/gco:CharacterString">
+        <xsl:for-each select="$elem/che:internalReference/gco:CharacterString">
           <eCH0271_1:internalReference>
-            <xsl:value-of select="normalize-space($elem/che:internalReference/gco:CharacterString)"/>
+            <xsl:value-of select="normalize-space()"/>
           </eCH0271_1:internalReference>
-        </xsl:if>
+        </xsl:for-each>
         <!-- Extract legislationLevel (CHE_MD_LevelCode) -->
         <xsl:for-each select="$elem/che:legislationLevel/che:CHE_MD_LevelCode">
           <eCH0271_1:legislationLevel>
             <xsl:value-of select="normalize-space(if (@codeListValue) then @codeListValue else text())"/>
           </eCH0271_1:legislationLevel>
         </xsl:for-each>
+        <!-- Extract legislationAcronym (0..1) -->
+        <xsl:if test="normalize-space($elem/che:legislationAcronym/gco:CharacterString) != ''">
+          <eCH0271_1:legislationAcronym>
+            <xsl:value-of select="normalize-space($elem/che:legislationAcronym/gco:CharacterString)"/>
+          </eCH0271_1:legislationAcronym>
+        </xsl:if>
         <!-- Generate legislationCitation reference -->
         <xsl:if test="$elem/che:legislationCitation/cit:CI_Citation">
           <xsl:variable name="citTID" select="generate-id($elem/che:legislationCitation/cit:CI_Citation)"/>
@@ -686,6 +711,48 @@
         </eCH0271_1:maintenanceNote>
       </xsl:if>
     </eCH0271_1:CHE_MD_MaintenanceInformation>
+    <!-- che:appraisal: nested in ISO CHE, a separate object referencing
+         its CHE_MD_MaintenanceInformation in eCH-0271 -->
+    <xsl:for-each select="$elem/che:appraisal/che:CHE_MD_Appraisal_AAP">
+      <xsl:call-template name="generate-appraisal">
+        <xsl:with-param name="elem" select="."/>
+        <xsl:with-param name="rmTID" select="$rmTID"/>
+      </xsl:call-template>
+    </xsl:for-each>
+  </xsl:template>
+
+  <!-- Generate CHE_MD_Appraisal_AAP -->
+  <xsl:template name="generate-appraisal">
+    <xsl:param name="elem"/>
+    <xsl:param name="rmTID"/>
+    <eCH0271_1:CHE_MD_Appraisal_AAP ili:tid="AAP_{generate-id($elem)}">
+      <xsl:for-each select="$elem/che:durationOfConservation/gco:Integer">
+        <eCH0271_1:durationOfConservation>
+          <xsl:value-of select="normalize-space()"/>
+        </eCH0271_1:durationOfConservation>
+      </xsl:for-each>
+      <xsl:for-each select="$elem/che:commentOnDurationOfConservation">
+        <eCH0271_1:commentOnDurationOfConservation>
+          <xsl:value-of select="normalize-space((gco:CharacterString, .//lan:LocalisedCharacterString)[normalize-space() != ''][1])"/>
+        </eCH0271_1:commentOnDurationOfConservation>
+      </xsl:for-each>
+      <xsl:for-each select="$elem/che:appraisalOfArchivalValue/che:CHE_AppraisalOfArchivalValueCode">
+        <eCH0271_1:appraisalOfArchivalValue>
+          <xsl:value-of select="normalize-space(if (@codeListValue) then @codeListValue else text())"/>
+        </eCH0271_1:appraisalOfArchivalValue>
+      </xsl:for-each>
+      <xsl:for-each select="$elem/che:reasonForArchivingValue/che:CHE_ReasonForArchivingValueCode">
+        <eCH0271_1:reasonForArchivingValue>
+          <xsl:value-of select="normalize-space(if (@codeListValue) then @codeListValue else text())"/>
+        </eCH0271_1:reasonForArchivingValue>
+      </xsl:for-each>
+      <xsl:for-each select="$elem/che:commentOnArchivalValue">
+        <eCH0271_1:commentOnArchivalValue>
+          <xsl:value-of select="normalize-space((gco:CharacterString, .//lan:LocalisedCharacterString)[normalize-space() != ''][1])"/>
+        </eCH0271_1:commentOnArchivalValue>
+      </xsl:for-each>
+      <eCH0271_1:CHE_MD_MaintenanceInformation ili:ref="RM_{$rmTID}"/>
+    </eCH0271_1:CHE_MD_Appraisal_AAP>
   </xsl:template>
 
   <!-- Generate MD_BrowseGraphic -->

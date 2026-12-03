@@ -9,7 +9,7 @@
   </ili:headersection>
   <ili:datasection>
     <eCH0271_1:eCH0271 ili:bid="eCH0271_1.eCH0271">
-      <eCH0271_1:MD_Identifier ili:tid="MDID_d1e2">
+      <eCH0271_1:MD_Identifier ili:tid="MDID_d2e2">
         <eCH0271_1:code>
           <Localisation_V2:MultilingualMText>
             <Localisation_V2:LocalisedText>
@@ -21,7 +21,7 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:code>
       </eCH0271_1:MD_Identifier>
-      <eCH0271_1:MD_Identifier ili:tid="REFID_d1e137">
+      <eCH0271_1:MD_Identifier ili:tid="REFID_d2e137">
         <eCH0271_1:code>
           <Localisation_V2:MultilingualMText>
             <Localisation_V2:LocalisedText>
@@ -33,10 +33,10 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:code>
       </eCH0271_1:MD_Identifier>
-      <eCH0271_1:MD_MetadataScope ili:tid="SCOPE_d1e12">
+      <eCH0271_1:MD_MetadataScope ili:tid="SCOPE_d2e12">
         <eCH0271_1:resourceScope>dataset</eCH0271_1:resourceScope>
       </eCH0271_1:MD_MetadataScope>
-      <eCH0271_1:CHE_CI_Organisation ili:tid="PARTY_d1e20">
+      <eCH0271_1:CHE_CI_Organisation ili:tid="PARTY_d2e20">
         <eCH0271_1:name>
           <Localisation_V2:MultilingualMText>
             <Localisation_V2:LocalisedText>
@@ -49,14 +49,14 @@
         </eCH0271_1:name>
         <eCH0271_1:organisationAcronym>ARE</eCH0271_1:organisationAcronym>
       </eCH0271_1:CHE_CI_Organisation>
-      <eCH0271_1:CI_Address ili:tid="ADDR_d1e44">
+      <eCH0271_1:CI_Address ili:tid="ADDR_d2e44">
         <eCH0271_1:deliveryPoint>Worblentalstrasse 66</eCH0271_1:deliveryPoint>
         <eCH0271_1:city>Ittigen</eCH0271_1:city>
         <eCH0271_1:postalCode>3063</eCH0271_1:postalCode>
         <eCH0271_1:country>CHE</eCH0271_1:country>
         <eCH0271_1:electronicMailAddress>rolf.giezendanner@are.admin.ch</eCH0271_1:electronicMailAddress>
       </eCH0271_1:CI_Address>
-      <eCH0271_1:CI_Individual ili:tid="INDIVIDUAL_d1e73">
+      <eCH0271_1:CI_Individual ili:tid="INDIVIDUAL_d2e73">
         <eCH0271_1:name>
           <Localisation_V2:MultilingualMText>
             <Localisation_V2:LocalisedText>
@@ -68,10 +68,10 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:name>
       </eCH0271_1:CI_Individual>
-      <eCH0271_1:CI_Responsibility ili:tid="RESP_d1e16">
+      <eCH0271_1:CI_Responsibility ili:tid="RESP_d2e16">
         <eCH0271_1:role>pointOfContact</eCH0271_1:role>
       </eCH0271_1:CI_Responsibility>
-      <eCH0271_1:CHE_CI_Organisation ili:tid="PARTY_d1e206">
+      <eCH0271_1:CHE_CI_Organisation ili:tid="PARTY_d2e206">
         <eCH0271_1:name>
           <Localisation_V2:MultilingualMText>
             <Localisation_V2:LocalisedText>
@@ -84,14 +84,14 @@
         </eCH0271_1:name>
         <eCH0271_1:organisationAcronym>ARE</eCH0271_1:organisationAcronym>
       </eCH0271_1:CHE_CI_Organisation>
-      <eCH0271_1:CI_Address ili:tid="ADDR_d1e230">
+      <eCH0271_1:CI_Address ili:tid="ADDR_d2e230">
         <eCH0271_1:deliveryPoint>Worblentalstrasse 66</eCH0271_1:deliveryPoint>
         <eCH0271_1:city>Ittigen</eCH0271_1:city>
         <eCH0271_1:postalCode>3063</eCH0271_1:postalCode>
         <eCH0271_1:country>CHE</eCH0271_1:country>
         <eCH0271_1:electronicMailAddress>rolf.giezendanner@are.admin.ch</eCH0271_1:electronicMailAddress>
       </eCH0271_1:CI_Address>
-      <eCH0271_1:CI_Individual ili:tid="INDIVIDUAL_d1e259">
+      <eCH0271_1:CI_Individual ili:tid="INDIVIDUAL_d2e259">
         <eCH0271_1:name>
           <Localisation_V2:MultilingualMText>
             <Localisation_V2:LocalisedText>
@@ -103,10 +103,10 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:name>
       </eCH0271_1:CI_Individual>
-      <eCH0271_1:CI_Responsibility ili:tid="RESP_d1e202">
+      <eCH0271_1:CI_Responsibility ili:tid="RESP_d2e202">
         <eCH0271_1:role>pointOfContact</eCH0271_1:role>
       </eCH0271_1:CI_Responsibility>
-      <eCH0271_1:CHE_CI_Organisation ili:tid="PARTY_d1e279">
+      <eCH0271_1:CHE_CI_Organisation ili:tid="PARTY_d2e279">
         <eCH0271_1:name>
           <Localisation_V2:MultilingualMText>
             <Localisation_V2:LocalisedText>
@@ -119,16 +119,87 @@
         </eCH0271_1:name>
         <eCH0271_1:organisationAcronym>ARE</eCH0271_1:organisationAcronym>
       </eCH0271_1:CHE_CI_Organisation>
-      <eCH0271_1:CI_Address ili:tid="ADDR_d1e286">
+      <eCH0271_1:CI_Address ili:tid="ADDR_d2e286">
         <eCH0271_1:electronicMailAddress>info@are.admin.ch</eCH0271_1:electronicMailAddress>
       </eCH0271_1:CI_Address>
-      <eCH0271_1:CI_Responsibility ili:tid="RESP_d1e275">
+      <eCH0271_1:CI_Responsibility ili:tid="RESP_d2e275">
         <eCH0271_1:role>owner</eCH0271_1:role>
       </eCH0271_1:CI_Responsibility>
-      <eCH0271_1:CHE_MD_MaintenanceInformation ili:tid="RM_d1e327">
+      <eCH0271_1:CHE_MD_MaintenanceInformation ili:tid="RM_d2e327">
         <eCH0271_1:maintenanceAndUpdateFrequency>asNeeded</eCH0271_1:maintenanceAndUpdateFrequency>
       </eCH0271_1:CHE_MD_MaintenanceInformation>
-      <eCH0271_1:CI_Citation ili:tid="CIT_d1e144">
+      <eCH0271_1:CHE_MD_Appraisal_AAP ili:tid="AAP_d2e331">
+        <eCH0271_1:durationOfConservation>45</eCH0271_1:durationOfConservation>
+        <eCH0271_1:commentOnDurationOfConservation>Bemerkung zur Aufbewahrungsdauer</eCH0271_1:commentOnDurationOfConservation>
+        <eCH0271_1:appraisalOfArchivalValue>A</eCH0271_1:appraisalOfArchivalValue>
+        <eCH0271_1:reasonForArchivingValue>evidenceOfBusinessPractice</eCH0271_1:reasonForArchivingValue>
+        <eCH0271_1:commentOnArchivalValue>Bemerkung zum Archivwert</eCH0271_1:commentOnArchivalValue>
+        <eCH0271_1:CHE_MD_MaintenanceInformation ili:ref="RM_d2e327" />
+      </eCH0271_1:CHE_MD_Appraisal_AAP>
+      <eCH0271_1:CHE_MD_Legislation ili:tid="LEG_d2e944">
+        <eCH0271_1:country>CHE</eCH0271_1:country>
+        <eCH0271_1:legislationType>ordinance</eCH0271_1:legislationType>
+        <eCH0271_1:internalReference>510.620</eCH0271_1:internalReference>
+        <eCH0271_1:legislationLevel>federal</eCH0271_1:legislationLevel>
+        <eCH0271_1:legislationCitation ili:ref="CIT_d2e954" />
+      </eCH0271_1:CHE_MD_Legislation>
+      <eCH0271_1:MD_MetadatalegislationInformation>
+        <eCH0271_1:MD_Metadata ili:ref="MD_d2e1" />
+        <eCH0271_1:legislationInformation ili:ref="LEG_d2e944" />
+      </eCH0271_1:MD_MetadatalegislationInformation>
+      <eCH0271_1:CI_Citation ili:tid="CIT_d2e954">
+        <eCH0271_1:title>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Verordnung über Geoinformation : Anhang 1, Katalog der Geobasisdaten des Bundesrechts</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:title>
+        <eCH0271_1:date>
+          <eCH0271_1:CI_Date>
+            <eCH0271_1:date>2008-05-21T00:00:00.0</eCH0271_1:date>
+            <eCH0271_1:dateType>creation</eCH0271_1:dateType>
+          </eCH0271_1:CI_Date>
+        </eCH0271_1:date>
+        <eCH0271_1:date>
+          <eCH0271_1:CI_Date>
+            <eCH0271_1:date>2008-07-01T00:00:00.0</eCH0271_1:date>
+            <eCH0271_1:dateType>publication</eCH0271_1:dateType>
+          </eCH0271_1:CI_Date>
+        </eCH0271_1:date>
+      </eCH0271_1:CI_Citation>
+      <eCH0271_1:CHE_MD_Legislation ili:tid="LEG_d2e986">
+        <eCH0271_1:country>CHE</eCH0271_1:country>
+        <eCH0271_1:legislationType>other</eCH0271_1:legislationType>
+        <eCH0271_1:internalReference>0.700.1</eCH0271_1:internalReference>
+        <eCH0271_1:legislationCitation ili:ref="CIT_d2e994" />
+      </eCH0271_1:CHE_MD_Legislation>
+      <eCH0271_1:MD_MetadatalegislationInformation>
+        <eCH0271_1:MD_Metadata ili:ref="MD_d2e1" />
+        <eCH0271_1:legislationInformation ili:ref="LEG_d2e986" />
+      </eCH0271_1:MD_MetadatalegislationInformation>
+      <eCH0271_1:CI_Citation ili:tid="CIT_d2e994">
+        <eCH0271_1:title>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Übereinkommen zum Schutz der Alpen</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:title>
+        <eCH0271_1:date>
+          <eCH0271_1:CI_Date>
+            <eCH0271_1:date>1991-11-07T00:00:00.0</eCH0271_1:date>
+            <eCH0271_1:dateType>creation</eCH0271_1:dateType>
+          </eCH0271_1:CI_Date>
+        </eCH0271_1:date>
+      </eCH0271_1:CI_Citation>
+      <eCH0271_1:CI_Citation ili:tid="CIT_d2e144">
         <eCH0271_1:title>
           <Localisation_V2:MultilingualMText>
             <Localisation_V2:LocalisedText>
@@ -152,7 +223,7 @@
           </eCH0271_1:CI_Date>
         </eCH0271_1:date>
       </eCH0271_1:CI_Citation>
-      <eCH0271_1:EX_Extent ili:tid="EXT_d1e302">
+      <eCH0271_1:EX_Extent ili:tid="EXT_d2e302">
         <eCH0271_1:description>
           <Localisation_V2:MultilingualMText>
             <Localisation_V2:LocalisedText>
@@ -164,13 +235,13 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:description>
       </eCH0271_1:EX_Extent>
-      <eCH0271_1:EX_GeographicBoundingBox ili:tid="BBOX_d1e315">
+      <eCH0271_1:EX_GeographicBoundingBox ili:tid="BBOX_d2e315">
         <eCH0271_1:westBoundLongitude>6.7559</eCH0271_1:westBoundLongitude>
         <eCH0271_1:eastBoundLongitude>10.5419</eCH0271_1:eastBoundLongitude>
         <eCH0271_1:southBoundLatitude>45.7887</eCH0271_1:southBoundLatitude>
         <eCH0271_1:northBoundLatitude>47.5176</eCH0271_1:northBoundLatitude>
       </eCH0271_1:EX_GeographicBoundingBox>
-      <eCH0271_1:CI_OnlineResource ili:tid="OR_d1e641">
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e641">
         <eCH0271_1:linkage>
           <Localisation_V2:MultilingualUri>
             <Localisation_V2:LocalisedText>
@@ -203,7 +274,7 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:name>
       </eCH0271_1:CI_OnlineResource>
-      <eCH0271_1:CI_OnlineResource ili:tid="OR_d1e673">
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e673">
         <eCH0271_1:linkage>
           <Localisation_V2:MultilingualUri>
             <Localisation_V2:LocalisedText>
@@ -236,7 +307,7 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:name>
       </eCH0271_1:CI_OnlineResource>
-      <eCH0271_1:CI_OnlineResource ili:tid="OR_d1e707">
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e707">
         <eCH0271_1:linkage>
           <Localisation_V2:MultilingualUri>
             <Localisation_V2:LocalisedText>
@@ -269,7 +340,7 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:name>
       </eCH0271_1:CI_OnlineResource>
-      <eCH0271_1:CI_OnlineResource ili:tid="OR_d1e741">
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e741">
         <eCH0271_1:linkage>
           <Localisation_V2:MultilingualUri>
             <Localisation_V2:LocalisedText>
@@ -292,7 +363,7 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:description>
       </eCH0271_1:CI_OnlineResource>
-      <eCH0271_1:CI_OnlineResource ili:tid="OR_d1e765">
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e765">
         <eCH0271_1:linkage>
           <Localisation_V2:MultilingualUri>
             <Localisation_V2:LocalisedText>
@@ -316,7 +387,7 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:description>
       </eCH0271_1:CI_OnlineResource>
-      <eCH0271_1:CI_OnlineResource ili:tid="OR_d1e786">
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e786">
         <eCH0271_1:linkage>
           <Localisation_V2:MultilingualUri>
             <Localisation_V2:LocalisedText>
@@ -339,7 +410,7 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:description>
       </eCH0271_1:CI_OnlineResource>
-      <eCH0271_1:CI_OnlineResource ili:tid="OR_d1e808">
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e808">
         <eCH0271_1:linkage>
           <Localisation_V2:MultilingualUri>
             <Localisation_V2:LocalisedText>
@@ -362,7 +433,7 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:description>
       </eCH0271_1:CI_OnlineResource>
-      <eCH0271_1:CI_OnlineResource ili:tid="OR_d1e828">
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e828">
         <eCH0271_1:linkage>
           <Localisation_V2:MultilingualUri>
             <Localisation_V2:LocalisedText>
@@ -386,7 +457,7 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:description>
       </eCH0271_1:CI_OnlineResource>
-      <eCH0271_1:CI_OnlineResource ili:tid="OR_d1e860">
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e860">
         <eCH0271_1:linkage>
           <Localisation_V2:MultilingualUri>
             <Localisation_V2:LocalisedText>
@@ -410,7 +481,7 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:description>
       </eCH0271_1:CI_OnlineResource>
-      <eCH0271_1:CI_OnlineResource ili:tid="OR_d1e882">
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e882">
         <eCH0271_1:linkage>
           <Localisation_V2:MultilingualUri>
             <Localisation_V2:LocalisedText>
@@ -434,7 +505,7 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:description>
       </eCH0271_1:CI_OnlineResource>
-      <eCH0271_1:CI_OnlineResource ili:tid="OR_d1e908">
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e908">
         <eCH0271_1:linkage>
           <Localisation_V2:MultilingualUri>
             <Localisation_V2:LocalisedText>
@@ -467,11 +538,11 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:name>
       </eCH0271_1:CI_OnlineResource>
-      <eCH0271_1:MD_Distribution ili:tid="DIST_d1e631" />
-      <eCH0271_1:MD_ReferenceSystem ili:tid="REFSYS_d1e136">
-        <eCH0271_1:referenceSystemIdentifier ili:ref="REFID_d1e137" />
+      <eCH0271_1:MD_Distribution ili:tid="DIST_d2e631" />
+      <eCH0271_1:MD_ReferenceSystem ili:tid="REFSYS_d2e136">
+        <eCH0271_1:referenceSystemIdentifier ili:ref="REFID_d2e137" />
       </eCH0271_1:MD_ReferenceSystem>
-      <eCH0271_1:CHE_MD_DataIdentification ili:tid="DI_d1e141">
+      <eCH0271_1:CHE_MD_DataIdentification ili:tid="DI_d2e141">
         <eCH0271_1:abstract>
           <Localisation_V2:MultilingualMText>
             <Localisation_V2:LocalisedText>
@@ -490,6 +561,7 @@
             <eCH0271_1:characterEncoding>utf8</eCH0271_1:characterEncoding>
           </eCH0271_1:PT_Locale>
         </eCH0271_1:defaultLocale>
+        <eCH0271_1:subTopicCategory>planningCadastre_Planning</eCH0271_1:subTopicCategory>
         <eCH0271_1:basicGeodata>true</eCH0271_1:basicGeodata>
         <eCH0271_1:basicGeodataInformation>
           <eCH0271_1:CHE_MD_BasicGeodataInformation>
@@ -498,7 +570,7 @@
           </eCH0271_1:CHE_MD_BasicGeodataInformation>
         </eCH0271_1:basicGeodataInformation>
       </eCH0271_1:CHE_MD_DataIdentification>
-      <eCH0271_1:CHE_MD_Metadata ili:tid="MD_d1e1">
+      <eCH0271_1:CHE_MD_Metadata ili:tid="MD_d2e1">
         <eCH0271_1:defaultLocale>
           <eCH0271_1:PT_Locale>
             <eCH0271_1:language>ger</eCH0271_1:language>

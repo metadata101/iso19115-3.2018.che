@@ -33,4 +33,16 @@
     <xsl:sequence select="($f271:iso639-2[index-of($f271:iso639-1, $code)], $code)[1]"/>
   </xsl:function>
 
+  <!-- ================================================================
+       f271:iso639-1($lang)
+       ISO 639-1 code of an ISO 639-2/B language code ('ger' → 'de'),
+       case insensitive. Any other value (already 2 letters or unknown)
+       is returned lower-cased.
+       ================================================================ -->
+  <xsl:function name="f271:iso639-1" as="xs:string">
+    <xsl:param name="lang" as="xs:string?"/>
+    <xsl:variable name="code" select="lower-case(normalize-space($lang))"/>
+    <xsl:sequence select="($f271:iso639-1[index-of($f271:iso639-2, $code)], $code)[1]"/>
+  </xsl:function>
+
 </xsl:stylesheet>

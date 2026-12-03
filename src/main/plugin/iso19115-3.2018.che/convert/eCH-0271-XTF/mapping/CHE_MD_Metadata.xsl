@@ -249,6 +249,15 @@
           </che:country>
         </xsl:if>
 
+        <!-- language (ISO 639-1 in eCH-0271, ISO 639-2 in ISO CHE) -->
+        <xsl:for-each select="eCH0271:language[normalize-space() != '']">
+          <che:language>
+            <xsl:call-template name="language-code">
+              <xsl:with-param name="value" select="normalize-space()"/>
+            </xsl:call-template>
+          </che:language>
+        </xsl:for-each>
+
         <!-- legislationType (CHE_CI_LegislationTypeCode: law, ordinance, other);
              eCH-0271 otherLegalProvision is the ISO-CHE 'other' code -->
         <xsl:for-each select="eCH0271:legislationType[normalize-space() != '']">
@@ -265,12 +274,21 @@
         </xsl:for-each>
 
         <!-- internalReference (e.g., BLV 740.24) -->
-        <xsl:if test="normalize-space(eCH0271:internalReference) != ''">
+        <xsl:for-each select="eCH0271:internalReference[normalize-space() != '']">
           <che:internalReference>
             <gco:CharacterString>
-              <xsl:value-of select="normalize-space(eCH0271:internalReference)"/>
+              <xsl:value-of select="normalize-space()"/>
             </gco:CharacterString>
           </che:internalReference>
+        </xsl:for-each>
+
+        <!-- legislationAcronym (0..1) -->
+        <xsl:if test="normalize-space(eCH0271:legislationAcronym) != ''">
+          <che:legislationAcronym>
+            <gco:CharacterString>
+              <xsl:value-of select="normalize-space(eCH0271:legislationAcronym)"/>
+            </gco:CharacterString>
+          </che:legislationAcronym>
         </xsl:if>
 
         <!-- legislationCitation -->

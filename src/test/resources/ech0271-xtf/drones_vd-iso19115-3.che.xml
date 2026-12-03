@@ -425,6 +425,12 @@
       <che:country>
         <lan:CountryCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CountryCode" codeListValue="CH" />
       </che:country>
+      <che:language>
+        <lan:LanguageCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#LanguageCode" codeListValue="fre">fre</lan:LanguageCode>
+      </che:language>
+      <che:language>
+        <lan:LanguageCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#LanguageCode" codeListValue="ger">ger</lan:LanguageCode>
+      </che:language>
       <che:legislationType>
         <che:CHE_CI_LegislationTypeCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CHE_CI_LegislationTypeCode" codeListValue="law" />
       </che:legislationType>
@@ -434,6 +440,12 @@
       <che:internalReference>
         <gco:CharacterString>BLV 740.24</gco:CharacterString>
       </che:internalReference>
+      <che:internalReference>
+        <gco:CharacterString>RSV 740.24</gco:CharacterString>
+      </che:internalReference>
+      <che:legislationAcronym>
+        <gco:CharacterString>LVCR</gco:CharacterString>
+      </che:legislationAcronym>
       <che:legislationCitation>
         <cit:CI_Citation>
           <cit:title>
