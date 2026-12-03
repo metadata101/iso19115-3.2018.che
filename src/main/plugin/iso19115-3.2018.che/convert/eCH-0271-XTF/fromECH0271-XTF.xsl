@@ -52,6 +52,10 @@
   <xsl:include href="mapping/CHE_MD_Metadata.xsl"/>
   <!-- Data identification (title, abstract, extent, maintenance) -->
   <xsl:include href="mapping/CHE_MD_DataIdentification.xsl"/>
+  <!-- Service identification (service type, operations, operated datasets) -->
+  <xsl:include href="mapping/SV_ServiceIdentification.xsl"/>
+  <!-- Data quality (scope and domain consistency reports) -->
+  <xsl:include href="mapping/DQ_DataQuality.xsl"/>
   <!-- Citation handling (with date resolution) -->
   <xsl:include href="mapping/CI_Citation.xsl"/>
   <!-- Date information (citation, creation, modification dates) -->

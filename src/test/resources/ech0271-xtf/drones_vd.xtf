@@ -293,6 +293,36 @@ Plus d'information sur les données fédérales : https://www.geocat.ch/geonetwo
         <eCH0271:EX_Extent ili:ref="extent_001"/>
         <eCH0271:verticalElement ili:ref="vertical_extent_001"/>
       </eCH0271:EX_ExtentverticalElement>
+      <eCH0271:MD_Scope ili:tid="data_quality_scope_001">
+        <eCH0271:level>dataset</eCH0271:level>
+      </eCH0271:MD_Scope>
+      <eCH0271:DQ_DataQuality ili:tid="data_quality_001">
+        <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
+        <eCH0271:scope ili:ref="data_quality_scope_001"/>
+      </eCH0271:DQ_DataQuality>
+      <eCH0271:DQ_DomainConsistency ili:tid="domain_consistency_001"/>
+      <eCH0271:reportDQ_DataQuality>
+        <eCH0271:report ili:ref="domain_consistency_001"/>
+        <eCH0271:DQ_Quality ili:ref="data_quality_001"/>
+      </eCH0271:reportDQ_DataQuality>
+      <eCH0271:DQ_ConformanceResult ili:tid="conformance_result_001">
+        <eCH0271:DQ_Element ili:ref="domain_consistency_001"/>
+        <eCH0271:explanation>Conforme au modèle de géodonnées minimal</eCH0271:explanation>
+        <eCH0271:pass>true</eCH0271:pass>
+      </eCH0271:DQ_ConformanceResult>
+      <eCH0271:CI_Citation ili:tid="conformance_specification_001">
+        <eCH0271:title>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Modèle de géodonnées minimal 94-VD.1</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271:title>
+        <eCH0271:DQ_ConformanceResult ili:ref="conformance_result_001"/>
+      </eCH0271:CI_Citation>
       <eCH0271:MD_ApplicationSchemaInformation ili:tid="application_schema_001">
         <eCH0271:schemaLanguage>INTERLIS 2.4</eCH0271:schemaLanguage>
         <eCH0271:constraintLanguage>INTERLIS 2.4</eCH0271:constraintLanguage>

@@ -60,15 +60,7 @@
       </xsl:for-each>
       <xsl:for-each select="f271:related(., 'MD_StandardOrderProcess', 'distributionOrderProcess', 'MD_Distributor')">
         <mrd:distributionOrderProcess>
-          <mrd:MD_StandardOrderProcess>
-            <xsl:if test="normalize-space(eCH0271:fees) != ''">
-              <mrd:fees>
-                <gco:CharacterString>
-                  <xsl:value-of select="normalize-space(eCH0271:fees)"/>
-                </gco:CharacterString>
-              </mrd:fees>
-            </xsl:if>
-          </mrd:MD_StandardOrderProcess>
+          <xsl:apply-templates select="." mode="order-process"/>
         </mrd:distributionOrderProcess>
       </xsl:for-each>
       <xsl:for-each select="f271:related(., 'MD_Format', 'distributorFormat', 'formatDistributor')">
@@ -82,6 +74,19 @@
         </mrd:distributorTransferOptions>
       </xsl:for-each>
     </mrd:MD_Distributor>
+  </xsl:template>
+
+  <!-- MD_StandardOrderProcess (distributor order process or service access properties) -->
+  <xsl:template match="eCH0271:MD_StandardOrderProcess" mode="order-process">
+    <mrd:MD_StandardOrderProcess>
+      <xsl:if test="normalize-space(eCH0271:fees) != ''">
+        <mrd:fees>
+          <gco:CharacterString>
+            <xsl:value-of select="normalize-space(eCH0271:fees)"/>
+          </gco:CharacterString>
+        </mrd:fees>
+      </xsl:if>
+    </mrd:MD_StandardOrderProcess>
   </xsl:template>
 
   <!-- MD_DigitalTransferOptions -->

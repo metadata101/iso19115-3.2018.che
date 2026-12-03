@@ -25,6 +25,53 @@
   <xsl:template match="eCH0271:CHE_MD_DataIdentification" mode="data-id">
     <mdb:identificationInfo>
       <che:CHE_MD_DataIdentification gco:isoType="mri:MD_DataIdentification">
+        <!-- MD_Identification properties shared with SV_ServiceIdentification -->
+        <xsl:call-template name="md-identification-common"/>
+
+        <!-- Default Locale -->
+        <xsl:if test="eCH0271:defaultLocale">
+          <mri:defaultLocale>
+            <xsl:apply-templates select="eCH0271:defaultLocale" mode="data-locale"/>
+          </mri:defaultLocale>
+        </xsl:if>
+
+        <!-- Other Locales: one mri:otherLocale per PT_Locale -->
+        <xsl:for-each select="eCH0271:otherLocale/eCH0271:PT_Locale">
+          <mri:otherLocale>
+            <xsl:apply-templates select="." mode="data-locale"/>
+          </mri:otherLocale>
+        </xsl:for-each>
+        
+        <!-- CHE: Sub Topic Categories -->
+        <xsl:for-each select="eCH0271:subTopicCategory[normalize-space()]">
+          <che:subTopicCategory>
+            <che:CHE_MD_SubTopicCategoryCode codeList="{$CL}CHE_MD_SubTopicCategoryCode"
+                                             codeListValue="{normalize-space()}"/>
+          </che:subTopicCategory>
+        </xsl:for-each>
+
+        <!-- CHE: Basic Geodata flag -->
+        <xsl:if test="eCH0271:basicGeodata">
+          <che:basicGeodata>
+            <gco:Boolean>
+              <xsl:value-of select="normalize-space(eCH0271:basicGeodata)"/>
+            </gco:Boolean>
+          </che:basicGeodata>
+        </xsl:if>
+        
+        <!-- CHE: Basic Geodata Information -->
+        <xsl:if test="eCH0271:basicGeodataInformation">
+          <xsl:apply-templates select="eCH0271:basicGeodataInformation" mode="basic-geodata-info"/>
+        </xsl:if>
+      </che:CHE_MD_DataIdentification>
+    </mdb:identificationInfo>
+  </xsl:template>
+
+  <!-- ================================================================
+       MD_Identification properties (citation ... associatedResource), in ISO
+       order, for the context CHE_MD_DataIdentification or SV_ServiceIdentification
+       ================================================================ -->
+  <xsl:template name="md-identification-common">
         <!-- Citation -->
         <xsl:for-each select="f271:related(., 'CI_Citation', 'citation')">
           <mri:citation>
@@ -154,44 +201,6 @@
             </mri:MD_AssociatedResource>
           </mri:associatedResource>
         </xsl:for-each>
-
-        <!-- Default Locale -->
-        <xsl:if test="eCH0271:defaultLocale">
-          <mri:defaultLocale>
-            <xsl:apply-templates select="eCH0271:defaultLocale" mode="data-locale"/>
-          </mri:defaultLocale>
-        </xsl:if>
-
-        <!-- Other Locales: one mri:otherLocale per PT_Locale -->
-        <xsl:for-each select="eCH0271:otherLocale/eCH0271:PT_Locale">
-          <mri:otherLocale>
-            <xsl:apply-templates select="." mode="data-locale"/>
-          </mri:otherLocale>
-        </xsl:for-each>
-        
-        <!-- CHE: Sub Topic Categories -->
-        <xsl:for-each select="eCH0271:subTopicCategory[normalize-space()]">
-          <che:subTopicCategory>
-            <che:CHE_MD_SubTopicCategoryCode codeList="{$CL}CHE_MD_SubTopicCategoryCode"
-                                             codeListValue="{normalize-space()}"/>
-          </che:subTopicCategory>
-        </xsl:for-each>
-
-        <!-- CHE: Basic Geodata flag -->
-        <xsl:if test="eCH0271:basicGeodata">
-          <che:basicGeodata>
-            <gco:Boolean>
-              <xsl:value-of select="normalize-space(eCH0271:basicGeodata)"/>
-            </gco:Boolean>
-          </che:basicGeodata>
-        </xsl:if>
-        
-        <!-- CHE: Basic Geodata Information -->
-        <xsl:if test="eCH0271:basicGeodataInformation">
-          <xsl:apply-templates select="eCH0271:basicGeodataInformation" mode="basic-geodata-info"/>
-        </xsl:if>
-      </che:CHE_MD_DataIdentification>
-    </mdb:identificationInfo>
   </xsl:template>
 
   <!-- ================================================================

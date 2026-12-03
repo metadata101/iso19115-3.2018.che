@@ -168,9 +168,10 @@
           <xsl:apply-templates select="$dataIdObj" mode="data-id"/>
         </xsl:when>
         <xsl:otherwise>
-          <!-- Inverse reference: CHE_MD_DataIdentification contains ref to this Metadata -->
+          <!-- Inverse reference: CHE_MD_DataIdentification or SV_ServiceIdentification
+               contains ref to this Metadata -->
           <xsl:variable name="dataIdObj"
-            select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:CHE_MD_DataIdentification
+            select="/ili:transfer/ili:datasection/eCH0271:eCH0271/(eCH0271:CHE_MD_DataIdentification | eCH0271:SV_ServiceIdentification)
                     [eCH0271:MD_Metadata/@ili:ref = $mdTID]"/>
           <xsl:if test="$dataIdObj">
             <xsl:apply-templates select="$dataIdObj" mode="data-id"/>
@@ -187,6 +188,11 @@
       <xsl:apply-templates
         select="f271:related(., 'MD_Distribution', 'distributionInfo', 'MD_Metadata')"
         mode="distribution"/>
+
+      <!-- Data quality: the DQ_DataQuality references its MD_Metadata -->
+      <xsl:apply-templates
+        select="f271:related(., 'DQ_DataQuality', 'dataQualityInfo', 'MD_Metadata')"
+        mode="data-quality"/>
 
       <!-- Resource lineage -->
       <xsl:apply-templates select="f271:related(., 'LI_Lineage', 'resourceLineage', 'MD_Metadata')" mode="lineage"/>

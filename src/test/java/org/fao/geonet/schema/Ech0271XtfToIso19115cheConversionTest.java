@@ -56,6 +56,11 @@ public class Ech0271XtfToIso19115cheConversionTest {
     }
 
     @Test
+    public void convertServiceTestEch0271Xtf() throws Exception {
+        transformToIsoCompareValidate("eCH0271_service_test");
+    }
+
+    @Test
     public void convertSwissBoundariesEch0271Xtf() throws Exception {
         transformToIsoCompareValidate("eCH0271_swissBoundaries3D");
     }

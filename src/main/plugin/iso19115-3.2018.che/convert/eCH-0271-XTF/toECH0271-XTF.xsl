@@ -13,7 +13,8 @@
   xmlns:mrd="http://standards.iso.org/iso/19115/-3/mrd/1.0"
   xmlns:cit="http://standards.iso.org/iso/19115/-3/cit/2.0"
   xmlns:gex="http://standards.iso.org/iso/19115/-3/gex/1.0"
-  xmlns:mdq="http://standards.iso.org/iso/19115/-3/mdq/1.0"
+  xmlns:mdq="http://standards.iso.org/iso/19157/-2/mdq/1.0"
+  xmlns:srv="http://standards.iso.org/iso/19115/-3/srv/2.0"
   xmlns:mcc="http://standards.iso.org/iso/19115/-3/mcc/1.0"
   xmlns:lan="http://standards.iso.org/iso/19115/-3/lan/1.0"
   xmlns:gco="http://standards.iso.org/iso/19115/-3/gco/1.0"
@@ -24,7 +25,7 @@
   xmlns:mas="http://standards.iso.org/iso/19115/-3/mas/1.0"
   xmlns:gml="http://www.opengis.net/gml/3.2"
   xmlns:f271="urn:ech0271-functions"
-  exclude-result-prefixes="xsl xs f271 che mdb mri mrd cit gex mdq mcc lan gco mrl mrs mco mmi mas gml">
+  exclude-result-prefixes="xsl xs f271 che mdb mri mrd cit gex mdq mcc lan gco mrl mrs mco mmi mas gml srv">
 
   <xsl:output method="xml" version="1.0" encoding="UTF-8" indent="yes"/>
   <xsl:strip-space elements="*"/>
@@ -252,7 +253,7 @@
     </xsl:for-each>
 
     <!-- CHE_MD_DataIdentification (main) -->
-    <xsl:for-each select="mdb:identificationInfo">
+    <xsl:for-each select="mdb:identificationInfo[not(srv:SV_ServiceIdentification)]">
       <xsl:variable name="diTID" select="generate-id(.)"/>
       <eCH0271_1:CHE_MD_DataIdentification ili:tid="DI_{$diTID}">
         <xsl:if test="*/mri:abstract/gco:CharacterString | */mri:abstract/*/text()">
@@ -313,6 +314,90 @@
       </eCH0271_1:CHE_MD_DataIdentification>
     </xsl:for-each>
 
+    <!-- SV_ServiceIdentification: MD_Identification properties, service type and
+         versions, then its operations, access properties and service standards
+         (operatesOn is not converted: it points to another record) -->
+    <xsl:for-each select="mdb:identificationInfo/srv:SV_ServiceIdentification">
+      <xsl:variable name="svTID" select="concat('DI_', generate-id(..))"/>
+      <eCH0271_1:SV_ServiceIdentification ili:tid="{$svTID}">
+        <xsl:for-each select="mri:status/mcc:MD_ProgressCode">
+          <eCH0271_1:status><xsl:value-of select="normalize-space(if (@codeListValue) then @codeListValue else text())"/></eCH0271_1:status>
+        </xsl:for-each>
+        <xsl:for-each select="mri:spatialRepresentationType/mcc:MD_SpatialRepresentationTypeCode">
+          <eCH0271_1:spatialRepresentationType><xsl:value-of select="normalize-space(if (@codeListValue) then @codeListValue else text())"/></eCH0271_1:spatialRepresentationType>
+        </xsl:for-each>
+        <xsl:for-each select="mri:topicCategory/mri:MD_TopicCategoryCode">
+          <eCH0271_1:topicCategory><xsl:value-of select="normalize-space()"/></eCH0271_1:topicCategory>
+        </xsl:for-each>
+        <eCH0271_1:abstract>
+          <xsl:call-template name="generate-mtext">
+            <xsl:with-param name="elem" select="mri:abstract"/>
+          </xsl:call-template>
+        </eCH0271_1:abstract>
+        <eCH0271_1:MD_Metadata ili:ref="MD_{$mdTID}"/>
+        <xsl:for-each select="mri:citation/cit:CI_Citation[1]">
+          <eCH0271_1:citation ili:ref="CIT_{generate-id(.)}"/>
+        </xsl:for-each>
+        <xsl:for-each select="srv:serviceTypeVersion/gco:CharacterString[normalize-space() != '']">
+          <eCH0271_1:serviceTypeVersion><xsl:value-of select="normalize-space()"/></eCH0271_1:serviceTypeVersion>
+        </xsl:for-each>
+        <eCH0271_1:serviceType>
+          <eCH0271_1:gml_CodeType>
+            <eCH0271_1:code><xsl:value-of select="normalize-space(srv:serviceType/*[1])"/></eCH0271_1:code>
+            <xsl:if test="normalize-space(srv:serviceType/*[1]/@codeSpace) != ''">
+              <eCH0271_1:codeSpace><xsl:value-of select="normalize-space(srv:serviceType/*[1]/@codeSpace)"/></eCH0271_1:codeSpace>
+            </xsl:if>
+          </eCH0271_1:gml_CodeType>
+        </eCH0271_1:serviceType>
+      </eCH0271_1:SV_ServiceIdentification>
+
+      <!-- containsOperations: SV_OperationMetadata, its connect points and the association -->
+      <xsl:for-each select="srv:containsOperations/srv:SV_OperationMetadata">
+        <xsl:variable name="opTID" select="concat('OP_', generate-id(.))"/>
+        <eCH0271_1:SV_OperationMetadata ili:tid="{$opTID}">
+          <eCH0271_1:operationName><xsl:value-of select="normalize-space(srv:operationName/gco:CharacterString)"/></eCH0271_1:operationName>
+          <xsl:for-each select="srv:distributedComputingPlatform/srv:DCPList">
+            <eCH0271_1:distributedComputingPlatform><xsl:value-of select="normalize-space(if (@codeListValue) then @codeListValue else text())"/></eCH0271_1:distributedComputingPlatform>
+          </xsl:for-each>
+          <xsl:if test="srv:operationDescription">
+            <eCH0271_1:operationDescription>
+              <xsl:call-template name="generate-mtext">
+                <xsl:with-param name="elem" select="srv:operationDescription"/>
+              </xsl:call-template>
+            </eCH0271_1:operationDescription>
+          </xsl:if>
+        </eCH0271_1:SV_OperationMetadata>
+        <xsl:for-each select="srv:connectPoint/cit:CI_OnlineResource">
+          <xsl:call-template name="generate-online-resource">
+            <xsl:with-param name="elem" select="."/>
+            <xsl:with-param name="operationTID" select="$opTID"/>
+          </xsl:call-template>
+        </xsl:for-each>
+        <eCH0271_1:containsOperationsSV_ServiceIdentification>
+          <eCH0271_1:containsOperations ili:ref="{$opTID}"/>
+          <eCH0271_1:SV_ServiceIdentification ili:ref="{$svTID}"/>
+        </eCH0271_1:containsOperationsSV_ServiceIdentification>
+      </xsl:for-each>
+
+      <!-- accessProperties: MD_StandardOrderProcess referencing the service -->
+      <xsl:for-each select="srv:accessProperties/mrd:MD_StandardOrderProcess">
+        <eCH0271_1:MD_StandardOrderProcess ili:tid="SOP_{generate-id(.)}">
+          <xsl:if test="normalize-space(mrd:fees/gco:CharacterString) != ''">
+            <eCH0271_1:fees><xsl:value-of select="normalize-space(mrd:fees/gco:CharacterString)"/></eCH0271_1:fees>
+          </xsl:if>
+          <eCH0271_1:SV_ServiceIdentification ili:ref="{$svTID}"/>
+        </eCH0271_1:MD_StandardOrderProcess>
+      </xsl:for-each>
+
+      <!-- serviceStandard: CI_Citation referencing the service -->
+      <xsl:for-each select="srv:serviceStandard/cit:CI_Citation">
+        <xsl:call-template name="generate-citation">
+          <xsl:with-param name="elem" select="."/>
+          <xsl:with-param name="serviceTID" select="$svTID"/>
+        </xsl:call-template>
+      </xsl:for-each>
+    </xsl:for-each>
+
     <!-- Associated resources: MD_AssociatedResource, its metadataReference
          CI_Citation (which references it) and the association to the identification -->
     <xsl:for-each select="mdb:identificationInfo/*/mri:associatedResource/mri:MD_AssociatedResource">
@@ -332,6 +417,51 @@
         <eCH0271_1:associatedResource ili:ref="{$arTID}"/>
         <eCH0271_1:MD_Identification ili:ref="DI_{generate-id(ancestor::mdb:identificationInfo)}"/>
       </eCH0271_1:associatedResource_MD_Identification>
+    </xsl:for-each>
+
+    <!-- Data quality: DQ_DataQuality (metadata and scope references), its scope,
+         its reports (DQ_DomainConsistency + reportDQ_DataQuality association) and
+         their conformance results with specification citations -->
+    <xsl:for-each select="mdb:dataQualityInfo/mdq:DQ_DataQuality">
+      <xsl:variable name="dqTID" select="concat('DQ_', generate-id(.))"/>
+      <xsl:variable name="scope" select="mdq:scope/mcc:MD_Scope[mcc:level/mcc:MD_ScopeCode][1]"/>
+      <xsl:if test="$scope">
+        <eCH0271_1:MD_Scope ili:tid="DQSCOPE_{generate-id($scope)}">
+          <eCH0271_1:level>
+            <xsl:value-of select="normalize-space(($scope/mcc:level/mcc:MD_ScopeCode/@codeListValue, $scope/mcc:level/mcc:MD_ScopeCode)[normalize-space() != ''][1])"/>
+          </eCH0271_1:level>
+        </eCH0271_1:MD_Scope>
+      </xsl:if>
+      <eCH0271_1:DQ_DataQuality ili:tid="{$dqTID}">
+        <eCH0271_1:MD_Metadata ili:ref="MD_{$mdTID}"/>
+        <xsl:if test="$scope">
+          <eCH0271_1:scope ili:ref="DQSCOPE_{generate-id($scope)}"/>
+        </xsl:if>
+      </eCH0271_1:DQ_DataQuality>
+      <xsl:for-each select="mdq:report/*">
+        <xsl:variable name="dqeTID" select="concat('DQE_', generate-id(.))"/>
+        <eCH0271_1:DQ_DomainConsistency ili:tid="{$dqeTID}"/>
+        <eCH0271_1:reportDQ_DataQuality>
+          <eCH0271_1:report ili:ref="{$dqeTID}"/>
+          <eCH0271_1:DQ_Quality ili:ref="{$dqTID}"/>
+        </eCH0271_1:reportDQ_DataQuality>
+        <xsl:for-each select="mdq:result/mdq:DQ_ConformanceResult">
+          <xsl:variable name="dqrTID" select="concat('DQR_', generate-id(.))"/>
+          <eCH0271_1:DQ_ConformanceResult ili:tid="{$dqrTID}">
+            <eCH0271_1:DQ_Element ili:ref="{$dqeTID}"/>
+            <xsl:if test="normalize-space(mdq:explanation/gco:CharacterString) != ''">
+              <eCH0271_1:explanation><xsl:value-of select="normalize-space(mdq:explanation/gco:CharacterString)"/></eCH0271_1:explanation>
+            </xsl:if>
+            <eCH0271_1:pass><xsl:value-of select="normalize-space(mdq:pass/gco:Boolean)"/></eCH0271_1:pass>
+          </eCH0271_1:DQ_ConformanceResult>
+          <xsl:for-each select="mdq:specification/cit:CI_Citation">
+            <xsl:call-template name="generate-citation">
+              <xsl:with-param name="elem" select="."/>
+              <xsl:with-param name="conformanceResultTID" select="$dqrTID"/>
+            </xsl:call-template>
+          </xsl:for-each>
+        </xsl:for-each>
+      </xsl:for-each>
     </xsl:for-each>
 
     <!-- Lineage: LI_Lineage (statement), its sources and their scope -->
@@ -501,6 +631,8 @@
          reference on the citation side) -->
     <xsl:param name="applicationSchemaTID" as="xs:string?"/>
     <xsl:param name="associatedResourceTID" as="xs:string?"/>
+    <xsl:param name="conformanceResultTID" as="xs:string?"/>
+    <xsl:param name="serviceTID" as="xs:string?"/>
     <xsl:variable name="citTID" select="generate-id($elem)"/>
     <eCH0271_1:CI_Citation ili:tid="CIT_{$citTID}">
       <xsl:if test="$elem/cit:title/gco:CharacterString">
@@ -555,11 +687,17 @@
           </eCH0271_1:CI_Date>
         </eCH0271_1:date>
       </xsl:for-each>
+      <xsl:if test="$conformanceResultTID">
+        <eCH0271_1:DQ_ConformanceResult ili:ref="{$conformanceResultTID}"/>
+      </xsl:if>
       <xsl:if test="$applicationSchemaTID">
         <eCH0271_1:MD_ApplicationSchemaInformation ili:ref="{$applicationSchemaTID}"/>
       </xsl:if>
       <xsl:if test="$associatedResourceTID">
         <eCH0271_1:MD_AssociatedResource ili:ref="{$associatedResourceTID}"/>
+      </xsl:if>
+      <xsl:if test="$serviceTID">
+        <eCH0271_1:SV_ServiceIdentification ili:ref="{$serviceTID}"/>
       </xsl:if>
     </eCH0271_1:CI_Citation>
   </xsl:template>
@@ -751,6 +889,8 @@
   <!-- Generate CI_OnlineResource -->
   <xsl:template name="generate-online-resource">
     <xsl:param name="elem"/>
+    <!-- Optional TID of the SV_OperationMetadata this resource is the connect point of -->
+    <xsl:param name="operationTID" as="xs:string?"/>
     <xsl:variable name="orTID" select="generate-id($elem)"/>
     <eCH0271_1:CI_OnlineResource ili:tid="OR_{$orTID}">
       <xsl:if test="$elem/cit:linkage/gco:CharacterString">
@@ -801,6 +941,9 @@
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualMText>
         </eCH0271_1:name>
+      </xsl:if>
+      <xsl:if test="$operationTID">
+        <eCH0271_1:SV_OperationMetadata ili:ref="{$operationTID}"/>
       </xsl:if>
     </eCH0271_1:CI_OnlineResource>
   </xsl:template>
