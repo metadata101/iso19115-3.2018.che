@@ -112,21 +112,14 @@
         </cit:CI_OnlineResource>
       </mdb:metadataLinkage>
 
-      <!-- Reference system info: direct reference, or referenceSystemInfoMD_Metadata
-           association object pointing to this metadata -->
-      <xsl:choose>
-        <xsl:when test="eCH0271:referenceSystemInfo[@ili:ref]">
-          <xsl:apply-templates select="eCH0271:referenceSystemInfo" mode="reference-system"/>
-        </xsl:when>
-        <xsl:otherwise>
-          <xsl:variable name="refSysAssoc"
-            select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:referenceSystemInfoMD_Metadata
-                    [eCH0271:MD_Metadata/@ili:ref = $mdTID]"/>
-          <xsl:apply-templates
-            select="key('byTID', $refSysAssoc/eCH0271:referenceSystemInfo/@ili:ref)/self::eCH0271:MD_ReferenceSystem"
-            mode="reference-system"/>
-        </xsl:otherwise>
-      </xsl:choose>
+      <!-- Reference system info: referenceSystemInfoMD_Metadata association
+           object pointing to this metadata -->
+      <xsl:variable name="refSysAssoc"
+        select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:referenceSystemInfoMD_Metadata
+                [eCH0271:MD_Metadata/@ili:ref = $mdTID]"/>
+      <xsl:apply-templates
+        select="key('byTID', $refSysAssoc/eCH0271:referenceSystemInfo/@ili:ref)/self::eCH0271:MD_ReferenceSystem"
+        mode="reference-system"/>
 
       <!-- Data identification: CHE_MD_DataIdentification or SV_ServiceIdentification
            references this metadata (embedded association) -->
