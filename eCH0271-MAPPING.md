@@ -371,6 +371,7 @@ iso19115-3.2018.che requires certain elements to be always present (even if empt
 | `MD_BrowseGraphic/MD_Identification[@ili:ref]` (reference held by the browse graphic) | `mri:graphicOverview` → `mrd:MD_BrowseGraphic` | Thumbnail URL |
 | `MD_Keywords` (via `descriptiveKeywordsMD_Identification`) | `mri:descriptiveKeywords` → `mri:MD_Keywords` | One per thesaurus (same identifier code = same thesaurus): keywords merged, `mri:thesaurusName` last; keywords without thesaurus (free text) kept as one `mri:descriptiveKeywords` each (`mapping/MD_Keywords.xsl`) |
 | `resourceConstraintsMD_Identification` (association object: `resourceConstraints[@ili:ref]` + `MD_Identification[@ili:ref]`) | `mri:resourceConstraints` → `che:CHE_MD_LegalConstraints` | Legal/access constraints |
+| `CHE_MD_LegalConstraints/accessConstraints`, `useConstraints` (free text in the XTF schema, `MD_RestrictionCode` codelist in eCH-0271) | `mco:accessConstraints` / `mco:useConstraints` → `mco:MD_RestrictionCode` | Only codes of `loc/eng/codelists.xml` (`mco:MD_RestrictionCode`) are output; eCH spelling `licence` → `license`. Any other value gives `otherRestrictions`, and its text is added as an `mco:otherConstraints` (`gco:CharacterString`). Duplicate codes are output once |
 | `defaultLocale` | `mri:defaultLocale` → `lan:PT_Locale` | Dataset language |
 | `subTopicCategory` | `che:subTopicCategory` → `che:CHE_MD_SubTopicCategoryCode` | `codeList="subTopicCategory"`, value in `@codeListValue`; one per occurrence |
 | `basicGeodata` | `che:basicGeodata` → `gco:Boolean` | Swiss flag |

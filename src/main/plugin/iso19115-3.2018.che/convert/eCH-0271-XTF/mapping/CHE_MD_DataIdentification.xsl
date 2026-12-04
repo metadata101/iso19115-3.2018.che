@@ -19,6 +19,35 @@
   exclude-result-prefixes="#all">
 
   <!-- ================================================================
+       MD_RestrictionCode values of the plugin codelist
+       ================================================================ -->
+  <xsl:variable name="restrictionCodes" as="xs:string*"
+    select="document('../../../loc/eng/codelists.xml')
+            /codelists/codelist[@name = 'mco:MD_RestrictionCode']/entry/code/string()"/>
+
+  <!-- Code of a restriction value: the value itself when it is in the codelist
+       ('licence', the eCH-0271 spelling, is the codelist 'license'),
+       otherwise empty -->
+  <xsl:function name="f271:restriction-code-or-empty" as="xs:string?">
+    <xsl:param name="value" as="item()"/>
+    <xsl:variable name="v" select="normalize-space($value)"/>
+    <xsl:sequence select="if ($v = $restrictionCodes) then $v
+                          else if ($v = 'licence' and 'license' = $restrictionCodes) then 'license'
+                          else ()"/>
+  </xsl:function>
+
+  <xsl:function name="f271:is-restriction-code" as="xs:boolean">
+    <xsl:param name="value" as="item()"/>
+    <xsl:sequence select="exists(f271:restriction-code-or-empty($value))"/>
+  </xsl:function>
+
+  <!-- Code to output for a restriction value: otherRestrictions when it is not a code -->
+  <xsl:function name="f271:restriction-code" as="xs:string">
+    <xsl:param name="value" as="item()"/>
+    <xsl:sequence select="(f271:restriction-code-or-empty($value), 'otherRestrictions')[1]"/>
+  </xsl:function>
+
+  <!-- ================================================================
        CHE_MD_DataIdentification processor
        Main dataset identification: title, abstract, contacts, extent, maintenance
        ================================================================ -->
@@ -242,26 +271,37 @@
           <xsl:apply-templates select="." mode="multilingual-text"/>
         </mco:useLimitation>
       </xsl:for-each>
-      <!-- accessConstraints -->
-      <xsl:for-each select="eCH0271:accessConstraints">
+      <!-- accessConstraints / useConstraints: free text in the XTF schema, a
+           MD_RestrictionCode in ISO. Only codes of the plugin codelist are
+           output; any other value becomes otherRestrictions and its text goes
+           to otherConstraints. -->
+      <xsl:for-each select="distinct-values(eCH0271:accessConstraints/f271:restriction-code(.))">
         <mco:accessConstraints>
-          <mco:MD_RestrictionCode codeList="{$CL}MD_RestrictionCode" codeListValue="{normalize-space(.)}">
-            <xsl:value-of select="normalize-space(.)"/>
+          <mco:MD_RestrictionCode codeList="{$CL}MD_RestrictionCode" codeListValue="{.}">
+            <xsl:value-of select="."/>
           </mco:MD_RestrictionCode>
         </mco:accessConstraints>
       </xsl:for-each>
-      <!-- useConstraints -->
-      <xsl:if test="eCH0271:useConstraints">
+      <xsl:for-each select="distinct-values(eCH0271:useConstraints/f271:restriction-code(.))">
         <mco:useConstraints>
-          <mco:MD_RestrictionCode codeList="{$CL}MD_RestrictionCode" codeListValue="{normalize-space(eCH0271:useConstraints)}">
-            <xsl:value-of select="normalize-space(eCH0271:useConstraints)"/>
+          <mco:MD_RestrictionCode codeList="{$CL}MD_RestrictionCode" codeListValue="{.}">
+            <xsl:value-of select="."/>
           </mco:MD_RestrictionCode>
         </mco:useConstraints>
-      </xsl:if>
+      </xsl:for-each>
       <!-- otherConstraints (multilingual text): one per eCH-0271 otherConstraints [0..*] -->
       <xsl:for-each select="eCH0271:otherConstraints">
         <mco:otherConstraints>
           <xsl:apply-templates select="." mode="multilingual-text"/>
+        </mco:otherConstraints>
+      </xsl:for-each>
+      <!-- access/use constraint values that are not codes -->
+      <xsl:for-each select="distinct-values((eCH0271:accessConstraints, eCH0271:useConstraints)
+                                            [not(f271:is-restriction-code(.))]/normalize-space(.))">
+        <mco:otherConstraints>
+          <gco:CharacterString>
+            <xsl:value-of select="."/>
+          </gco:CharacterString>
         </mco:otherConstraints>
       </xsl:for-each>
     </che:CHE_MD_LegalConstraints>

@@ -710,6 +710,12 @@
           <mco:accessConstraints>
             <mco:MD_RestrictionCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#MD_RestrictionCode" codeListValue="otherRestrictions">otherRestrictions</mco:MD_RestrictionCode>
           </mco:accessConstraints>
+          <mco:useConstraints>
+            <mco:MD_RestrictionCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#MD_RestrictionCode" codeListValue="otherRestrictions">otherRestrictions</mco:MD_RestrictionCode>
+          </mco:useConstraints>
+          <mco:useConstraints>
+            <mco:MD_RestrictionCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#MD_RestrictionCode" codeListValue="restricted">restricted</mco:MD_RestrictionCode>
+          </mco:useConstraints>
           <mco:otherConstraints xsi:type="lan:PT_FreeText_PropertyType">
             <gco:CharacterString>Géodonnées accessibles au public (niveau A selon l'OGéo)</gco:CharacterString>
             <lan:PT_FreeText>
@@ -731,6 +737,12 @@
                 <lan:LocalisedCharacterString locale="#DE">Es gelten die Nutzungsbedingungen für Geodaten des Kantons Wallis (https://www.vs.ch/de/web/guest/rechtliches).</lan:LocalisedCharacterString>
               </lan:textGroup>
             </lan:PT_FreeText>
+          </mco:otherConstraints>
+          <mco:otherConstraints>
+            <gco:CharacterString>accès réservé aux services de l'État</gco:CharacterString>
+          </mco:otherConstraints>
+          <mco:otherConstraints>
+            <gco:CharacterString>utilisation avec mention de la source</gco:CharacterString>
           </mco:otherConstraints>
         </che:CHE_MD_LegalConstraints>
       </mri:resourceConstraints>

@@ -966,6 +966,9 @@
       </eCH0271:resourceConstraintsMD_Identification>
       <eCH0271:CHE_MD_LegalConstraints ili:tid="constraints_002">
         <eCH0271:accessConstraints>otherRestrictions</eCH0271:accessConstraints>
+        <eCH0271:accessConstraints>accès réservé aux services de l'État</eCH0271:accessConstraints>
+        <eCH0271:useConstraints>utilisation avec mention de la source</eCH0271:useConstraints>
+        <eCH0271:useConstraints>restricted</eCH0271:useConstraints>
         <eCH0271:otherConstraints>
           <Localisation_V2:MultilingualMText>
             <Localisation_V2:LocalisedText>
