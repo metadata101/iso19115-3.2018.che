@@ -38,7 +38,7 @@
        Input structure handling:
        - metadataIdentifier: ili:ref reference → resolves via key()
        - defaultLocale: contains PT_Locale child element
-       - metadataScope: ili:ref reference → resolves via key()
+       - metadataScope: MD_MetadatametadataScope association object → resolves via key()
        - contact: ili:ref reference → resolves via key()
        - dateInfo: contains CI_Date child element
        - standardUsedBymetadataStandard: ili:ref reference
@@ -60,21 +60,14 @@
         <xsl:apply-templates select="eCH0271:defaultLocale/eCH0271:PT_Locale" mode="locale"/>
       </xsl:if>
 
-      <!-- Metadata scope: direct reference, or MD_MetadatametadataScope
-           association object pointing to this metadata -->
-      <xsl:choose>
-        <xsl:when test="eCH0271:metadataScope[@ili:ref]">
-          <xsl:apply-templates select="eCH0271:metadataScope" mode="metadata-scope"/>
-        </xsl:when>
-        <xsl:otherwise>
-          <xsl:variable name="scopeAssoc"
-            select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_MetadatametadataScope
-                    [eCH0271:MD_Metadata/@ili:ref = $mdTID]"/>
-          <xsl:apply-templates
-            select="key('byTID', $scopeAssoc/eCH0271:metadataScope/@ili:ref)/self::eCH0271:MD_MetadataScope"
-            mode="metadata-scope"/>
-        </xsl:otherwise>
-      </xsl:choose>
+      <!-- Metadata scope: MD_MetadatametadataScope association object
+           pointing to this metadata -->
+      <xsl:variable name="scopeAssoc"
+        select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_MetadatametadataScope
+                [eCH0271:MD_Metadata/@ili:ref = $mdTID]"/>
+      <xsl:apply-templates
+        select="key('byTID', $scopeAssoc/eCH0271:metadataScope/@ili:ref)/self::eCH0271:MD_MetadataScope"
+        mode="metadata-scope"/>
 
       <!-- Metadata contact -->
       <xsl:for-each select="f271:related(., 'CI_Responsibility', 'contact')">

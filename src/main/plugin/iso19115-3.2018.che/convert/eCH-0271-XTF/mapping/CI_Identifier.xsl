@@ -47,15 +47,7 @@
     </xsl:if>
   </xsl:template>
 
-  <!-- ================================================================
-       metadataScope processor
-       Resolves eCH0271:metadataScope[@ili:ref] to MD_MetadataScope
-       ================================================================ -->
-  <xsl:template match="eCH0271:metadataScope[@ili:ref]" mode="metadata-scope">
-    <xsl:apply-templates select="key('byTID', @ili:ref)/self::eCH0271:MD_MetadataScope" mode="metadata-scope"/>
-  </xsl:template>
-
-  <!-- MD_MetadataScope object (resolved from a reference or an association) -->
+  <!-- MD_MetadataScope object (resolved from a MD_MetadatametadataScope association) -->
   <xsl:template match="eCH0271:MD_MetadataScope" mode="metadata-scope">
     <mdb:metadataScope>
       <mdb:MD_MetadataScope>
