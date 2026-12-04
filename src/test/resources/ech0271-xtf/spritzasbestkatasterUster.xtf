@@ -612,7 +612,7 @@ Eingriffen oder Wartungsarbeiten relevant sein können.</Localisation_V2:Text>
             <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedUri>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
-                <Localisation_V2:Text>-- Link zum Download Bsp WWW:DOWNLOAD-URL oder WWW:DOWNLOAD:Abgabeformat--</Localisation_V2:Text>
+                <Localisation_V2:Text>https://www.uster.ch/download/spritzasbestkataster.zip</Localisation_V2:Text>
               </Localisation_V2:LocalisedUri>
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualUri>
@@ -639,7 +639,7 @@ Eingriffen oder Wartungsarbeiten relevant sein können.</Localisation_V2:Text>
             <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedUri>
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
-                <Localisation_V2:Text>-- https://opendata.swiss/de/perma/"geocat-UUID"@organisationsslug --</Localisation_V2:Text>
+                <Localisation_V2:Text>https://opendata.swiss/de/perma/c8034c9c-6ab3-442f-8377-6008444d7f85@stadt-uster</Localisation_V2:Text>
               </Localisation_V2:LocalisedUri>
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualUri>

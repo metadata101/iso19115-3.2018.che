@@ -475,7 +475,7 @@
           <mrd:onLine>
             <cit:CI_OnlineResource>
               <cit:linkage>
-                <gco:CharacterString>-- Link zum Download Bsp WWW:DOWNLOAD-URL oder WWW:DOWNLOAD:Abgabeformat--</gco:CharacterString>
+                <gco:CharacterString>https://www.uster.ch/download/spritzasbestkataster.zip</gco:CharacterString>
               </cit:linkage>
               <cit:protocol>
                 <gco:CharacterString>WWW:DOWNLOAD-URL</gco:CharacterString>
@@ -492,10 +492,10 @@
           <mrd:onLine>
             <cit:CI_OnlineResource>
               <cit:linkage xsi:type="lan:PT_FreeText_PropertyType">
-                <gco:CharacterString>-- https://opendata.swiss/de/perma/"geocat-UUID"@organisationsslug --</gco:CharacterString>
+                <gco:CharacterString>https://opendata.swiss/de/perma/c8034c9c-6ab3-442f-8377-6008444d7f85@stadt-uster</gco:CharacterString>
                 <lan:PT_FreeText>
                   <lan:textGroup>
-                    <lan:LocalisedCharacterString locale="#FR">-- https://opendata.swiss/de/perma/"geocat-UUID"@organisationsslug --</lan:LocalisedCharacterString>
+                    <lan:LocalisedCharacterString locale="#FR">https://opendata.swiss/de/perma/c8034c9c-6ab3-442f-8377-6008444d7f85@stadt-uster</lan:LocalisedCharacterString>
                   </lan:textGroup>
                 </lan:PT_FreeText>
               </cit:linkage>
