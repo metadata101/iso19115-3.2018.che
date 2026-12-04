@@ -1152,6 +1152,35 @@
         <eCH0271:source ili:ref="lineage_source_001"/>
         <eCH0271:LI_Lineage ili:ref="lineage_001"/>
       </eCH0271:sourceLI_Lineage>
+      <eCH0271:MD_Scope ili:tid="data_quality_scope_001">
+        <eCH0271:level>dataset</eCH0271:level>
+      </eCH0271:MD_Scope>
+      <eCH0271:DQ_DataQuality ili:tid="data_quality_001">
+        <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
+        <eCH0271:scope ili:ref="data_quality_scope_001"/>
+      </eCH0271:DQ_DataQuality>
+      <eCH0271:DQ_LogicalConsistency ili:tid="logical_consistency_001"/>
+      <eCH0271:reportDQ_DataQuality>
+        <eCH0271:report ili:ref="logical_consistency_001"/>
+        <eCH0271:DQ_Quality ili:ref="data_quality_001"/>
+      </eCH0271:reportDQ_DataQuality>
+      <eCH0271:QualityElement ili:tid="quality_element_001"/>
+      <eCH0271:reportDQ_DataQuality>
+        <eCH0271:report ili:ref="quality_element_001"/>
+        <eCH0271:DQ_Quality ili:ref="data_quality_001"/>
+      </eCH0271:reportDQ_DataQuality>
+      <eCH0271:DQ_ConformanceResult ili:tid="conformance_result_001">
+        <eCH0271:DQ_Element ili:ref="quality_element_001"/>
+        <eCH0271:pass>false</eCH0271:pass>
+      </eCH0271:DQ_ConformanceResult>
+      <eCH0271:MD_Scope ili:tid="data_quality_scope_002">
+        <eCH0271:level>feature</eCH0271:level>
+        <eCH0271:extent ili:ref="extent_001"/>
+      </eCH0271:MD_Scope>
+      <eCH0271:DQ_DataQuality ili:tid="data_quality_002">
+        <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
+        <eCH0271:scope ili:ref="data_quality_scope_002"/>
+      </eCH0271:DQ_DataQuality>
     </eCH0271:eCH0271>
   </ili:datasection>
 </ili:transfer>

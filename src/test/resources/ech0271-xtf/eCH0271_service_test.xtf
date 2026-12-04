@@ -253,6 +253,35 @@
         <eCH0271:edition>1.3.0</eCH0271:edition>
         <eCH0271:SV_ServiceIdentification ili:ref="identification_001"/>
       </eCH0271:CI_Citation>
+      <eCH0271:CHE_MD_DataIdentification ili:tid="operated_dataset_001">
+        <eCH0271:abstract>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>de</Localisation_V2:Language>
+                <Localisation_V2:Text>Landeskarte 1:25 000 als Rasterdaten</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271:abstract>
+        <eCH0271:citation ili:ref="operated_dataset_citation_001"/>
+      </eCH0271:CHE_MD_DataIdentification>
+      <eCH0271:CI_Citation ili:tid="operated_dataset_citation_001">
+        <eCH0271:title>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>de</Localisation_V2:Language>
+                <Localisation_V2:Text>Landeskarte 1:25 000</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271:title>
+      </eCH0271:CI_Citation>
+      <eCH0271:SV_ServiceIdentificationoperatesOn>
+        <eCH0271:SV_ServiceIdentification ili:ref="identification_001"/>
+        <eCH0271:operatesOn ili:ref="operated_dataset_001"/>
+      </eCH0271:SV_ServiceIdentificationoperatesOn>
       <eCH0271:MD_Metadatacontact>
         <eCH0271:contact ili:ref="responsibility_001"/>
         <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>

@@ -1,6 +1,7 @@
 package org.fao.geonet.schema;
 
 import java.nio.file.Path;
+import java.util.List;
 
 import org.fao.geonet.utils.TransformerFactoryFactory;
 import org.fao.geonet.utils.Xml;
@@ -60,6 +61,31 @@ public class Ech0271XtfToIso19115cheConversionTest {
         transformToIsoCompareValidate("eCH0271_service_test");
     }
 
+    /**
+     * Test: service record and the dataset record it operates on in one XTF.
+     * Two records give a root wrapper; operatesOn references the dataset metadata uuid.
+     */
+    @Test
+    public void convertServiceWithOperatedDatasetEch0271Xtf() throws Exception {
+        String testFileRoot = "eCH0271_service_operated_dataset";
+        Element transformed = transform(testFileRoot);
+
+        assertEquals("Expected root wrapper, got: " + transformed.getName(), "root", transformed.getName());
+        @SuppressWarnings("unchecked")
+        List<Element> records = transformed.getChildren();
+        assertEquals(2, records.size());
+
+        TestSupport.assertGeneratedDataByteMatchExpected(
+                "ech0271-xtf/" + testFileRoot + "-iso19115-3.che.xml",
+                Xml.getString(transformed),
+                GENERATE_EXPECTED_FILE);
+
+        for (Element record : records) {
+            assertEquals("CHE_MD_Metadata", record.getName());
+            TestSupport.isValid((Element) record.clone());
+        }
+    }
+
     @Test
     public void convertSwissBoundariesEch0271Xtf() throws Exception {
         transformToIsoCompareValidate("eCH0271_swissBoundaries3D");
@@ -80,12 +106,16 @@ public class Ech0271XtfToIso19115cheConversionTest {
         transformToIsoCompareValidate("spritzasbestkatasterUster");
     }
 
-    private static void transformToIsoCompareValidate(String testFileRoot) throws Exception {
+    private static Element transform(String testFileRoot) throws Exception {
         Path xslFile = getResourceInsideSchema("convert/eCH-0271-XTF/fromECH0271-XTF.xsl");
         Path xmlFile = getResource("ech0271-xtf/" + testFileRoot + ".xtf");
 
         Element source = Xml.loadFile(xmlFile);
-        Element transformed = Xml.transform(source, xslFile);
+        return Xml.transform(source, xslFile);
+    }
+
+    private static void transformToIsoCompareValidate(String testFileRoot) throws Exception {
+        Element transformed = transform(testFileRoot);
 
         assertEquals("Expected CHE_MD_Metadata, got: " + transformed.getName(), "CHE_MD_Metadata", transformed.getName());
 

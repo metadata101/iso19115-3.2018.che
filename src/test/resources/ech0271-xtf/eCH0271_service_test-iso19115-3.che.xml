@@ -294,6 +294,20 @@
           </srv:connectPoint>
         </srv:SV_OperationMetadata>
       </srv:containsOperations>
+      <srv:operatesOn>
+        <che:CHE_MD_DataIdentification gco:isoType="mri:MD_DataIdentification">
+          <mri:citation>
+            <cit:CI_Citation>
+              <cit:title>
+                <gco:CharacterString>Landeskarte 1:25 000</gco:CharacterString>
+              </cit:title>
+            </cit:CI_Citation>
+          </mri:citation>
+          <mri:abstract>
+            <gco:CharacterString>Landeskarte 1:25 000 als Rasterdaten</gco:CharacterString>
+          </mri:abstract>
+        </che:CHE_MD_DataIdentification>
+      </srv:operatesOn>
     </srv:SV_ServiceIdentification>
   </mdb:identificationInfo>
   <mdb:distributionInfo>
