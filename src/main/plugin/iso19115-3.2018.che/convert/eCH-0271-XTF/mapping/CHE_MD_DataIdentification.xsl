@@ -258,12 +258,12 @@
           </mco:MD_RestrictionCode>
         </mco:useConstraints>
       </xsl:if>
-      <!-- otherConstraints (multilingual text) -->
-      <xsl:if test="eCH0271:otherConstraints">
+      <!-- otherConstraints (multilingual text): one per eCH-0271 otherConstraints [0..*] -->
+      <xsl:for-each select="eCH0271:otherConstraints">
         <mco:otherConstraints>
-          <xsl:apply-templates select="eCH0271:otherConstraints" mode="multilingual-text"/>
+          <xsl:apply-templates select="." mode="multilingual-text"/>
         </mco:otherConstraints>
-      </xsl:if>
+      </xsl:for-each>
     </che:CHE_MD_LegalConstraints>
   </xsl:template>
 

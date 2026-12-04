@@ -18,6 +18,8 @@
        Links are resolved with f271:related, restricted to the eCH-0271 roles:
        - party: CI_Responsibilityparty association (party)
        - individual: individualorganisation association (individual)
+       - parent organisation: CI_ResponsiblePartyparentinfo association
+         (parentOrganisation / parentResponsibleParty → CI_Responsibility)
        - contactInfo / phone / address: reference held by the linked object
          (CI_ResponsibleParty)
        - onlineResource: reference held by the online resource (CI_Contact)
@@ -38,9 +40,14 @@
   </xsl:template>
 
   <!-- ================================================================
-       CHE_CI_Organisation: name, contact info, individual, acronym
+       CHE_CI_Organisation: name, contact info, individual, acronym,
+       parent organisation
+       $parentPath: organisations already being output as parents of the
+       current one, to stop on a cyclic parentinfo chain
        ================================================================ -->
   <xsl:template match="eCH0271:CHE_CI_Organisation" mode="party">
+    <xsl:param name="parentPath" as="element()*" tunnel="yes"/>
+    <xsl:variable name="org" select="."/>
     <che:CHE_CI_Organisation gco:isoType="cit:CI_Organisation">
       <xsl:if test="eCH0271:name">
         <cit:name>
@@ -59,6 +66,19 @@
           <xsl:apply-templates select="eCH0271:organisationAcronym" mode="multilingual-text"/>
         </che:organisationAcronym>
       </xsl:if>
+      <!-- Swiss extension: parent organisation (eCH-0271 parentOrganisation,
+           "übergeordnete Organisation", CI_Responsibility [0..*]).
+           CI_ResponsiblePartyparentinfo association between this organisation
+           and a CI_Responsibility; both role names are accepted, the
+           CI_Responsibility type identifies the parent end. -->
+      <xsl:for-each select="f271:related(., 'CI_Responsibility', ('parentOrganisation', 'parentResponsibleParty'))
+                            [empty(f271:related(., 'CHE_CI_Organisation', 'party') intersect ($parentPath, $org))]">
+        <che:parentOrganisation>
+          <xsl:apply-templates select="." mode="responsibility">
+            <xsl:with-param name="parentPath" select="($parentPath, $org)" tunnel="yes"/>
+          </xsl:apply-templates>
+        </che:parentOrganisation>
+      </xsl:for-each>
     </che:CHE_CI_Organisation>
   </xsl:template>
 

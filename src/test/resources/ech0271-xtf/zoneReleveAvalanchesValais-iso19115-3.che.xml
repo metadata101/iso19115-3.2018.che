@@ -719,6 +719,11 @@
               <lan:textGroup>
                 <lan:LocalisedCharacterString locale="#DE">Die Geodaten sind öffentlich zugänglich. (Zugangsberechtigungsstufe A nach KGeoIG)</lan:LocalisedCharacterString>
               </lan:textGroup>
+            </lan:PT_FreeText>
+          </mco:otherConstraints>
+          <mco:otherConstraints xsi:type="lan:PT_FreeText_PropertyType">
+            <gco:CharacterString>Les conditions générales d'utilisation des géodonnées du Canton du Valais font foi (https://www.vs.ch/fr/web/guest/information-legale).</gco:CharacterString>
+            <lan:PT_FreeText>
               <lan:textGroup>
                 <lan:LocalisedCharacterString locale="#FR">Les conditions générales d'utilisation des géodonnées du Canton du Valais font foi (https://www.vs.ch/fr/web/guest/information-legale).</lan:LocalisedCharacterString>
               </lan:textGroup>

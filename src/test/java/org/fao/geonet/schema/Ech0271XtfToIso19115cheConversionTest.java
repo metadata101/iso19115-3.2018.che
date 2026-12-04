@@ -59,16 +59,19 @@ public class Ech0271XtfToIso19115cheConversionTest {
 
     /**
      * Links resolved with explicit roles: an individual linked to the organisation through
-     * individualorganisation is an individual of it, one linked through
-     * CI_ResponsiblePartyparentinfo is not; a vertical extent verticalCRSId reuses the
-     * reference system mapping.
+     * individualorganisation; a parent organisation linked through
+     * CI_ResponsiblePartyparentinfo, whose cycle back to the child organisation is not
+     * followed; a vertical extent verticalCRSId reusing the reference system mapping.
      */
     @Test
     public void convertLinksTestEch0271Xtf() throws Exception {
         String actual = Xml.getString(transformToIsoCompareValidate("eCH0271_links_test"));
 
         assertTrue("individualorganisation member expected", actual.contains("Anna Muster"));
-        assertFalse("CI_ResponsiblePartyparentinfo party must not be an individual", actual.contains("Hans Parentinfo"));
+        assertTrue("parent organisation expected",
+                actual.matches("(?s).*<che:parentOrganisation>\\s*<cit:CI_Responsibility>.*codeListValue=\"owner\".*Eidgenössisches Departement VBS.*</che:parentOrganisation>.*"));
+        assertFalse("parentinfo cycle back to the child organisation must not be followed",
+                actual.contains("codeListValue=\"custodian\""));
         assertTrue("vertical CRS expected", actual.matches("(?s).*<gex:verticalCRSId>\\s*<mrs:MD_ReferenceSystem>.*EPSG:5728.*</gex:verticalCRSId>.*"));
     }
 
@@ -108,7 +111,7 @@ public class Ech0271XtfToIso19115cheConversionTest {
     }
 
     @Test
-    public void convertZoneReleveAvalanchesValaisEch0271Xtf() throws Exception {
+    public void convertReleveAvalanchesValaisEch0271Xtf() throws Exception {
         transformToIsoCompareValidate("zoneReleveAvalanchesValais");
     }
 

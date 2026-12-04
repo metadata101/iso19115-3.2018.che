@@ -76,6 +76,20 @@
           <che:organisationAcronym>
             <gco:CharacterString>swisstopo</gco:CharacterString>
           </che:organisationAcronym>
+          <che:parentOrganisation>
+            <cit:CI_Responsibility>
+              <cit:role>
+                <cit:CI_RoleCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CI_RoleCode" codeListValue="owner">owner</cit:CI_RoleCode>
+              </cit:role>
+              <cit:party>
+                <che:CHE_CI_Organisation gco:isoType="cit:CI_Organisation">
+                  <cit:name>
+                    <gco:CharacterString>Eidgenössisches Departement VBS</gco:CharacterString>
+                  </cit:name>
+                </che:CHE_CI_Organisation>
+              </cit:party>
+            </cit:CI_Responsibility>
+          </che:parentOrganisation>
         </che:CHE_CI_Organisation>
       </cit:party>
     </cit:CI_Responsibility>
@@ -216,6 +230,20 @@
               <che:organisationAcronym>
                 <gco:CharacterString>swisstopo</gco:CharacterString>
               </che:organisationAcronym>
+              <che:parentOrganisation>
+                <cit:CI_Responsibility>
+                  <cit:role>
+                    <cit:CI_RoleCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CI_RoleCode" codeListValue="owner">owner</cit:CI_RoleCode>
+                  </cit:role>
+                  <cit:party>
+                    <che:CHE_CI_Organisation gco:isoType="cit:CI_Organisation">
+                      <cit:name>
+                        <gco:CharacterString>Eidgenössisches Departement VBS</gco:CharacterString>
+                      </cit:name>
+                    </che:CHE_CI_Organisation>
+                  </cit:party>
+                </cit:CI_Responsibility>
+              </che:parentOrganisation>
             </che:CHE_CI_Organisation>
           </cit:party>
         </cit:CI_Responsibility>

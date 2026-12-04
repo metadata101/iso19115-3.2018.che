@@ -376,6 +376,16 @@ iso19115-3.2018.che requires certain elements to be always present (even if empt
 | `basicGeodata` | `che:basicGeodata` → `gco:Boolean` | Swiss flag |
 | `basicGeodataInformation` | `che:basicGeodataInformation` → `che:CHE_MD_BasicGeodataInformation` | Swiss extension |
 
+### Responsible Parties (CI_Responsibility, CHE_CI_Organisation)
+
+| eCH-0271 Element | iso19115-3.2018.che Element | Transformation Details |
+|-----------------|-------------------|-------|
+| `CI_Responsibilityparty` (association object: `party[@ili:ref]` + `CI_Responsibility[@ili:ref]`) | `cit:party` → `che:CHE_CI_Organisation` / `cit:CI_Individual` | |
+| `CI_Contact/CI_ResponsibleParty[@ili:ref]` (reference held by the contact) | `cit:contactInfo` → `cit:CI_Contact` | Telephone, address: `CI_ResponsibleParty[@ili:ref]` to the contact; online resource: `CI_Contact[@ili:ref]` |
+| `individualorganisation` (association object: `individual[@ili:ref]` + `organisation[@ili:ref]`) | `cit:individual` → `cit:CI_Individual` | |
+| `organisationAcronym` | `che:organisationAcronym` | |
+| `CI_ResponsiblePartyparentinfo` (association object: `parentResponsibleParty[@ili:ref]` → the organisation, `parentOrganisation[@ili:ref]` → a `CI_Responsibility`) | `che:parentOrganisation` → `cit:CI_Responsibility` | eCH-0271 `parentOrganisation` ("übergeordnete Organisation", 0..*); the `CI_Responsibility` end is the parent whatever the role holding it. A chain looping back to an organisation already being output is cut. |
+
 ### Resource Maintenance
 
 Implementation structure for resource maintenance with iso19115-3.2018.che compliance:
@@ -620,6 +630,7 @@ All test data files are located in `src/test/resources/`:
 | `drones_vd-to-iso19115-3.che.xml` | **Output**: Result of `fromECH0271` transformation | Forward conversion validation (eCH0271 → iso19115-3.2018.che) |
 | `drones_vd-target-to-iso19115-3.che.xml` | **Reference**: Golden copy from geocat.ch | Byte-comparison validation against authoritative source |
 | `drones_vd-reverse-to-ech0271.xtf` | **Output**: Result of `toECH0271` transformation | Reverse conversion validation (ISO → eCH0271, round-trip) |
+| `ech0271-xtf/eCH0271_links_test.xtf` | **Input**: Synthetic eCH0271 XTF | Link resolution: `individualorganisation`, parent organisation via `CI_ResponsiblePartyparentinfo` (with a cycle), vertical extent `verticalCRSId` |
 
 **Reference**: The `drones_vd-target-to-iso19115-3.che.xml` corresponds to the geocat.ch metadata record:
 https://www.geocat.ch/geonetwork/srv/eng/catalog.search#/metadata/2d0af163-1f59-9a24-35fa-1e03166e6188
