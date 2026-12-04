@@ -10,6 +10,7 @@ import org.jdom.Element;
 import static org.fao.geonet.schema.TestSupport.getResource;
 import static org.fao.geonet.schema.TestSupport.getResourceInsideSchema;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.BeforeClass;
@@ -54,6 +55,21 @@ public class Ech0271XtfToIso19115cheConversionTest {
     @Test
     public void convertSimpleTestEch0271Xtf() throws Exception {
         transformToIsoCompareValidate("eCH0271_simple_test");
+    }
+
+    /**
+     * Links resolved with explicit roles: an individual linked to the organisation through
+     * individualorganisation is an individual of it, one linked through
+     * CI_ResponsiblePartyparentinfo is not; a vertical extent verticalCRSId reuses the
+     * reference system mapping.
+     */
+    @Test
+    public void convertLinksTestEch0271Xtf() throws Exception {
+        String actual = Xml.getString(transformToIsoCompareValidate("eCH0271_links_test"));
+
+        assertTrue("individualorganisation member expected", actual.contains("Anna Muster"));
+        assertTrue("CI_ResponsiblePartyparentinfo party must not be an individual", actual.contains("Hans Parentinfo"));
+        assertTrue("vertical CRS expected", actual.matches("(?s).*<gex:verticalCRSId>\\s*<mrs:MD_ReferenceSystem>.*EPSG:5728.*</gex:verticalCRSId>.*"));
     }
 
     @Test
@@ -114,7 +130,7 @@ public class Ech0271XtfToIso19115cheConversionTest {
         return Xml.transform(source, xslFile);
     }
 
-    private static void transformToIsoCompareValidate(String testFileRoot) throws Exception {
+    private static Element transformToIsoCompareValidate(String testFileRoot) throws Exception {
         Element transformed = transform(testFileRoot);
 
         assertEquals("Expected CHE_MD_Metadata, got: " + transformed.getName(), "CHE_MD_Metadata", transformed.getName());
@@ -125,5 +141,6 @@ public class Ech0271XtfToIso19115cheConversionTest {
                 GENERATE_EXPECTED_FILE);
 
         TestSupport.isValid(transformed);
+        return transformed;
     }
 }
