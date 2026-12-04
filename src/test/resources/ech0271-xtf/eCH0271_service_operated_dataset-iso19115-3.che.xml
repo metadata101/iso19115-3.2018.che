@@ -327,13 +327,6 @@
         </lan:characterEncoding>
       </lan:PT_Locale>
     </mdb:defaultLocale>
-    <mdb:metadataScope>
-      <mdb:MD_MetadataScope>
-        <mdb:resourceScope>
-          <mcc:MD_ScopeCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#MD_ScopeCode" codeListValue="service">service</mcc:MD_ScopeCode>
-        </mdb:resourceScope>
-      </mdb:MD_MetadataScope>
-    </mdb:metadataScope>
     <mdb:contact>
       <cit:CI_Responsibility>
         <cit:role>
@@ -404,17 +397,6 @@
         </cit:function>
       </cit:CI_OnlineResource>
     </mdb:metadataLinkage>
-    <mdb:referenceSystemInfo>
-      <mrs:MD_ReferenceSystem>
-        <mrs:referenceSystemIdentifier>
-          <mcc:MD_Identifier>
-            <mcc:code>
-              <gco:CharacterString>EPSG:2056</gco:CharacterString>
-            </mcc:code>
-          </mcc:MD_Identifier>
-        </mrs:referenceSystemIdentifier>
-      </mrs:MD_ReferenceSystem>
-    </mdb:referenceSystemInfo>
     <mdb:identificationInfo>
       <che:CHE_MD_DataIdentification gco:isoType="mri:MD_DataIdentification">
         <mri:citation>

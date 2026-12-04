@@ -60,40 +60,19 @@
         <xsl:apply-templates select="eCH0271:defaultLocale/eCH0271:PT_Locale" mode="locale"/>
       </xsl:if>
 
-      <!-- Metadata scope (ili:ref reference OR direct object OR via association) -->
+      <!-- Metadata scope: direct reference, or MD_MetadatametadataScope
+           association object pointing to this metadata -->
       <xsl:choose>
-        <!-- Priority 1: Direct reference in CHE_MD_Metadata -->
         <xsl:when test="eCH0271:metadataScope[@ili:ref]">
           <xsl:apply-templates select="eCH0271:metadataScope" mode="metadata-scope"/>
         </xsl:when>
-        <!-- Priority 2: Direct MD_MetadataScope object (commented reference case) -->
-        <xsl:when test="//eCH0271:MD_MetadataScope">
-          <xsl:variable name="scopeObj" select="//eCH0271:MD_MetadataScope[1]"/>
-          <mdb:metadataScope>
-            <mdb:MD_MetadataScope>
-              <mdb:resourceScope>
-                <xsl:call-template name="scope-code">
-                  <xsl:with-param name="value" select="normalize-space($scopeObj/eCH0271:resourceScope)"/>
-                </xsl:call-template>
-              </mdb:resourceScope>
-              <xsl:if test="$scopeObj/eCH0271:name">
-                <mdb:name>
-                  <gco:CharacterString>
-                    <xsl:value-of select="$scopeObj/eCH0271:name"/>
-                  </gco:CharacterString>
-                </mdb:name>
-              </xsl:if>
-            </mdb:MD_MetadataScope>
-          </mdb:metadataScope>
-        </xsl:when>
-        <!-- Priority 3: Via association MD_MetadataMetadataScope -->
         <xsl:otherwise>
           <xsl:variable name="scopeAssoc"
-            select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_MetadataMetadataScope
+            select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_MetadatametadataScope
                     [eCH0271:MD_Metadata/@ili:ref = $mdTID]"/>
-          <xsl:variable name="scopeRef" select="$scopeAssoc/eCH0271:metadataScope/@ili:ref"/>
-          <xsl:variable name="scopeObj" select="key('byTID', $scopeRef)"/>
-          <xsl:apply-templates select="$scopeObj" mode="metadata-scope"/>
+          <xsl:apply-templates
+            select="key('byTID', $scopeAssoc/eCH0271:metadataScope/@ili:ref)/self::eCH0271:MD_MetadataScope"
+            mode="metadata-scope"/>
         </xsl:otherwise>
       </xsl:choose>
 
@@ -133,51 +112,28 @@
         </cit:CI_OnlineResource>
       </mdb:metadataLinkage>
 
-      <!-- Reference system info (direct ref OR direct MD_ReferenceSystem object OR via association) -->
+      <!-- Reference system info: direct reference, or referenceSystemInfoMD_Metadata
+           association object pointing to this metadata -->
       <xsl:choose>
         <xsl:when test="eCH0271:referenceSystemInfo[@ili:ref]">
           <xsl:apply-templates select="eCH0271:referenceSystemInfo" mode="reference-system"/>
         </xsl:when>
-        <!-- Direct MD_ReferenceSystem object (commented reference case) -->
-        <xsl:when test="//eCH0271:MD_ReferenceSystem">
-          <xsl:variable name="refSysObj" select="//eCH0271:MD_ReferenceSystem[1]"/>
-          <xsl:apply-templates select="$refSysObj" mode="reference-system"/>
-        </xsl:when>
         <xsl:otherwise>
           <xsl:variable name="refSysAssoc"
-            select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_MetadataReferenceSystemInfo
+            select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:referenceSystemInfoMD_Metadata
                     [eCH0271:MD_Metadata/@ili:ref = $mdTID]"/>
-          <xsl:if test="$refSysAssoc">
-            <xsl:variable name="refSysRef" select="$refSysAssoc/eCH0271:referenceSystemInfo/@ili:ref"/>
-            <xsl:variable name="refSysObj" select="key('byTID', $refSysRef)"/>
-            <xsl:apply-templates select="$refSysObj" mode="reference-system"/>
-          </xsl:if>
+          <xsl:apply-templates
+            select="key('byTID', $refSysAssoc/eCH0271:referenceSystemInfo/@ili:ref)/self::eCH0271:MD_ReferenceSystem"
+            mode="reference-system"/>
         </xsl:otherwise>
       </xsl:choose>
 
-      <!-- Data identification (via MD_MetadataidentificationInfo association OR inverse reference) -->
-      <xsl:choose>
-        <xsl:when test="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_MetadataidentificationInfo
-                        [eCH0271:MD_Metadata/@ili:ref = $mdTID]">
-          <!-- Forward reference: Metadata → IdentificationInfo via association -->
-          <xsl:variable name="dataIdAssoc"
-            select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_MetadataidentificationInfo
-                    [eCH0271:MD_Metadata/@ili:ref = $mdTID]"/>
-          <xsl:variable name="dataIdRef" select="$dataIdAssoc/eCH0271:identificationInfo/@ili:ref"/>
-          <xsl:variable name="dataIdObj" select="key('byTID', $dataIdRef)"/>
-          <xsl:apply-templates select="$dataIdObj" mode="data-id"/>
-        </xsl:when>
-        <xsl:otherwise>
-          <!-- Inverse reference: CHE_MD_DataIdentification or SV_ServiceIdentification
-               contains ref to this Metadata -->
-          <xsl:variable name="dataIdObj"
-            select="/ili:transfer/ili:datasection/eCH0271:eCH0271/(eCH0271:CHE_MD_DataIdentification | eCH0271:SV_ServiceIdentification)
-                    [eCH0271:MD_Metadata/@ili:ref = $mdTID]"/>
-          <xsl:if test="$dataIdObj">
-            <xsl:apply-templates select="$dataIdObj" mode="data-id"/>
-          </xsl:if>
-        </xsl:otherwise>
-      </xsl:choose>
+      <!-- Data identification: CHE_MD_DataIdentification or SV_ServiceIdentification
+           references this metadata (embedded association) -->
+      <xsl:apply-templates
+        select="/ili:transfer/ili:datasection/eCH0271:eCH0271/(eCH0271:CHE_MD_DataIdentification | eCH0271:SV_ServiceIdentification)
+                [eCH0271:MD_Metadata/@ili:ref = $mdTID]"
+        mode="data-id"/>
 
       <!-- Content info: feature catalogue descriptions -->
       <xsl:apply-templates

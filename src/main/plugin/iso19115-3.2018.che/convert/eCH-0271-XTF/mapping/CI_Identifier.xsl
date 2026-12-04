@@ -52,27 +52,27 @@
        Resolves eCH0271:metadataScope[@ili:ref] to MD_MetadataScope
        ================================================================ -->
   <xsl:template match="eCH0271:metadataScope[@ili:ref]" mode="metadata-scope">
-    <xsl:variable name="scopeId" select="@ili:ref"/>
-    <xsl:variable name="scopeObj" select="key('byTID', $scopeId)"/>
+    <xsl:apply-templates select="key('byTID', @ili:ref)/self::eCH0271:MD_MetadataScope" mode="metadata-scope"/>
+  </xsl:template>
 
-    <xsl:if test="$scopeObj/self::eCH0271:MD_MetadataScope">
-      <mdb:metadataScope>
-        <mdb:MD_MetadataScope>
-          <mdb:resourceScope>
-            <xsl:call-template name="scope-code">
-              <xsl:with-param name="value" select="normalize-space($scopeObj/eCH0271:resourceScope)"/>
-            </xsl:call-template>
-          </mdb:resourceScope>
-          <xsl:if test="$scopeObj/eCH0271:name">
-            <mdb:name>
-              <gco:CharacterString>
-                <xsl:value-of select="$scopeObj/eCH0271:name"/>
-              </gco:CharacterString>
-            </mdb:name>
-          </xsl:if>
-        </mdb:MD_MetadataScope>
-      </mdb:metadataScope>
-    </xsl:if>
+  <!-- MD_MetadataScope object (resolved from a reference or an association) -->
+  <xsl:template match="eCH0271:MD_MetadataScope" mode="metadata-scope">
+    <mdb:metadataScope>
+      <mdb:MD_MetadataScope>
+        <mdb:resourceScope>
+          <xsl:call-template name="scope-code">
+            <xsl:with-param name="value" select="normalize-space(eCH0271:resourceScope)"/>
+          </xsl:call-template>
+        </mdb:resourceScope>
+        <xsl:if test="eCH0271:name">
+          <mdb:name>
+            <gco:CharacterString>
+              <xsl:value-of select="eCH0271:name"/>
+            </gco:CharacterString>
+          </mdb:name>
+        </xsl:if>
+      </mdb:MD_MetadataScope>
+    </mdb:metadataScope>
   </xsl:template>
 
 </xsl:stylesheet>
