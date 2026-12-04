@@ -92,10 +92,6 @@
     match="/ili:transfer/ili:datasection/eCH0271:eCH0271//*[@ili:tid]"
     use="@ili:tid"/>
 
-  <xsl:key name="dataIdentByMetadataRef"
-    match="//eCH0271:CHE_MD_DataIdentification"
-    use="eCH0271:MD_Metadata/@ili:ref"/>
-
   <!-- ISO codelist base URLs -->
   <xsl:variable name="CL"
     select="'https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#'"/>
