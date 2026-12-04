@@ -348,14 +348,14 @@ iso19115-3.2018.che requires certain elements to be always present (even if empt
 |-----------------|-------------------|-------|
 | `metadataIdentifier[@ili:ref]` | `mdb:metadataIdentifier` → `mcc:MD_Identifier` | Resolve @ili:ref to target object |
 | `defaultLocale` | `mdb:defaultLocale` → `lan:PT_Locale` | Includes language + charset |
-| `metadataScope[@ili:ref]` | `mdb:metadataScope` → `mdb:MD_MetadataScope` | Dataset/series/model scope |
-| `contact[@ili:ref]` | `mdb:contact` → `cit:CI_Responsibility` | Metadata custodian/contact |
+| `MD_MetadatametadataScope` (association object: `metadataScope[@ili:ref]` + `MD_Metadata[@ili:ref]`) | `mdb:metadataScope` → `mdb:MD_MetadataScope` | Dataset/series/model scope |
+| `MD_Metadatacontact` (association object: `contact[@ili:ref]` + `MD_Metadata[@ili:ref]`) | `mdb:contact` → `cit:CI_Responsibility` | Metadata custodian/contact |
 | `dateInfo` | `mdb:dateInfo` → `cit:CI_Date` | Must validate midnight constraint |
-| `standardUsedBymetadataStandard[@ili:ref]` | `mdb:metadataStandard` → `cit:CI_Citation` | iso19115-3.2018.che standard |
-| `referenceSystemInfo[@ili:ref]` | `mdb:referenceSystemInfo` → `mrs:MD_ReferenceSystem` | CRS/EPSG reference |
-| `identificationInfo[@ili:ref]` | `mdb:identificationInfo` → `mri:MD_DataIdentification` | Dataset description |
-| `distributionInfo[@ili:ref]` | `mdb:distributionInfo` → `mrd:MD_Distribution` | Online/offline access |
-| `legislationInformation[@ili:ref]` | `mdb:contentInfo` | Swiss legal metadata |
+| `CI_Citation/standardUsedBy[@ili:ref]` (reference held by the citation) | `mdb:metadataStandard` → `cit:CI_Citation` | iso19115-3.2018.che standard |
+| `referenceSystemInfoMD_Metadata` (association object: `referenceSystemInfo[@ili:ref]` + `MD_Metadata[@ili:ref]`) | `mdb:referenceSystemInfo` → `mrs:MD_ReferenceSystem` | CRS/EPSG reference |
+| `CHE_MD_DataIdentification/MD_Metadata[@ili:ref]` or `SV_ServiceIdentification/MD_Metadata[@ili:ref]` (reference held by the identification) | `mdb:identificationInfo` → `che:CHE_MD_DataIdentification` / `srv:SV_ServiceIdentification` | Dataset or service description |
+| `MD_Distribution/MD_Metadata[@ili:ref]` (reference held by the distribution) | `mdb:distributionInfo` → `mrd:MD_Distribution` | Online/offline access |
+| `MD_MetadatalegislationInformation` (association object: `legislationInformation[@ili:ref]` + `MD_Metadata[@ili:ref]`) | `che:legislationInformation` → `che:CHE_MD_Legislation` | Swiss legal metadata |
 
 ### Dataset Identification Level (CHE_MD_DataIdentification)
 
@@ -364,13 +364,13 @@ iso19115-3.2018.che requires certain elements to be always present (even if empt
 | `citation[@ili:ref]` | `mri:citation` → `cit:CI_Citation` | Resolve dates via key lookup |
 | `abstract` | `mri:abstract` → `gco:CharacterString` | Text or multilingual |
 | `status` | `mri:status` → `mcc:MD_ProgressCode` | Progress code from codelist |
-| `pointOfContact[@ili:ref]` | `mri:pointOfContact` → `cit:CI_Responsibility` | Resource contact |
+| `MD_IdentificationpointOfContact` (association object: `pointOfContact[@ili:ref]` + `MD_Identification[@ili:ref]`) | `mri:pointOfContact` → `cit:CI_Responsibility` | Resource contact |
 | `topicCategory` | `mri:topicCategory` → `mri:MD_TopicCategoryCode` | ISO topic code |
-| `extent[@ili:ref]` | `mri:extent` → `gex:EX_Extent` | Geographic + temporal bounds |
-| `resourceMaintenance[@ili:ref]` | `mri:resourceMaintenance` → `mmi:MD_MaintenanceInformation` | Use mmi: namespace |
-| `graphicOverview[@ili:ref]` | `mri:graphicOverview` → `mrd:MD_BrowseGraphic` | Thumbnail URL |
+| `EX_Extent/MD_DataIdentification[@ili:ref]` (reference held by the extent) | `mri:extent` → `gex:EX_Extent` | Geographic + temporal bounds |
+| `CHE_MD_MaintenanceInformation/MD_Identification[@ili:ref]` (reference held by the maintenance information) | `mri:resourceMaintenance` → `mmi:MD_MaintenanceInformation` | Use mmi: namespace |
+| `MD_BrowseGraphic/MD_Identification[@ili:ref]` (reference held by the browse graphic) | `mri:graphicOverview` → `mrd:MD_BrowseGraphic` | Thumbnail URL |
 | `MD_Keywords` (via `descriptiveKeywordsMD_Identification`) | `mri:descriptiveKeywords` → `mri:MD_Keywords` | One per thesaurus (same identifier code = same thesaurus): keywords merged, `mri:thesaurusName` last; keywords without thesaurus (free text) kept as one `mri:descriptiveKeywords` each (`mapping/MD_Keywords.xsl`) |
-| `resourceConstraints[@ili:ref]` | `mri:resourceConstraints` → `che:CHE_MD_LegalConstraints` | Legal/access constraints |
+| `resourceConstraintsMD_Identification` (association object: `resourceConstraints[@ili:ref]` + `MD_Identification[@ili:ref]`) | `mri:resourceConstraints` → `che:CHE_MD_LegalConstraints` | Legal/access constraints |
 | `defaultLocale` | `mri:defaultLocale` → `lan:PT_Locale` | Dataset language |
 | `subTopicCategory` | `che:subTopicCategory` → `che:CHE_MD_SubTopicCategoryCode` | `codeList="subTopicCategory"`, value in `@codeListValue`; one per occurrence |
 | `basicGeodata` | `che:basicGeodata` → `gco:Boolean` | Swiss flag |
