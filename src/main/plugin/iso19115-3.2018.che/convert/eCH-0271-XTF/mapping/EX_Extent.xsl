@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- eCH0271 → ISO 19115-3:2018 CHE extent mapping
+     Transforms: EX_Extent, EX_GeographicBoundingBox -->
+<xsl:stylesheet version="2.0"
+  xmlns:xsl  ="http://www.w3.org/1999/XSL/Transform"
+  xmlns:xs   ="http://www.w3.org/2001/XMLSchema"
+  xmlns:ili  ="http://www.interlis.ch/xtf/2.4/INTERLIS"
+  xmlns:eCH0271="http://www.interlis.ch/xtf/2.4/eCH0271"
+  xmlns:Localisation_V2="http://www.interlis.ch/xtf/2.4/Localisation_V2"
+  xmlns:f271 ="urn:ech0271-functions"
+  xmlns:gex  ="http://standards.iso.org/iso/19115/-3/gex/1.0"
+  xmlns:gco  ="http://standards.iso.org/iso/19115/-3/gco/1.0"
+  xmlns:gml  ="http://www.opengis.net/gml/3.2"
+  xmlns:xsi  ="http://www.w3.org/2001/XMLSchema-instance"
+  exclude-result-prefixes="#all">
+
+  <!-- ================================================================
+       Mode-based EX_Extent template for CHE_MD_DataIdentification
+       Direct processing of EX_Extent element
+       ================================================================ -->
+  <xsl:template match="eCH0271:EX_Extent" mode="extent">
+    <gex:EX_Extent>
+      <!-- description -->
+      <xsl:if test="eCH0271:description">
+        <gex:description>
+          <xsl:apply-templates select="eCH0271:description" mode="multilingual-text"/>
+        </gex:description>
+      </xsl:if>
+
+      <!-- geographicElement -->
+      <xsl:for-each select="f271:related(., 'EX_GeographicBoundingBox', 'geographicElement', 'EX_Extent')">
+        <gex:geographicElement>
+          <xsl:apply-templates select="." mode="geographic-bbox"/>
+        </gex:geographicElement>
+      </xsl:for-each>
+
+      <!-- temporalElement: EX_ExtenttemporalElement association -->
+      <xsl:for-each select="f271:related(., 'EX_TemporalExtent', 'temporalElement', 'EX_Extent')">
+        <gex:temporalElement>
+          <xsl:apply-templates select="." mode="temporal-extent"/>
+        </gex:temporalElement>
+      </xsl:for-each>
+
+      <!-- verticalElement: EX_ExtentverticalElement association -->
+      <xsl:for-each select="f271:related(., 'EX_VerticalExtent', 'verticalElement', 'EX_Extent')">
+        <gex:verticalElement>
+          <xsl:apply-templates select="." mode="vertical-extent"/>
+        </gex:verticalElement>
+      </xsl:for-each>
+    </gex:EX_Extent>
+  </xsl:template>
+
+  <!-- ================================================================
+       EX_TemporalExtent: TM_Primitive (begin, optional end) → gml:TimePeriod.
+       A missing end is an open period (indeterminatePosition="unknown").
+       ================================================================ -->
+  <xsl:template match="eCH0271:EX_TemporalExtent" mode="temporal-extent">
+    <xsl:variable name="primitive" select="eCH0271:extent/eCH0271:TM_Primitive"/>
+    <gex:EX_TemporalExtent>
+      <gex:extent>
+        <gml:TimePeriod gml:id="{concat('tp-', generate-id())}">
+          <gml:beginPosition>
+            <xsl:value-of select="normalize-space($primitive/eCH0271:begin)"/>
+          </gml:beginPosition>
+          <xsl:choose>
+            <xsl:when test="normalize-space($primitive/eCH0271:end) != ''">
+              <gml:endPosition>
+                <xsl:value-of select="normalize-space($primitive/eCH0271:end)"/>
+              </gml:endPosition>
+            </xsl:when>
+            <xsl:otherwise>
+              <gml:endPosition indeterminatePosition="unknown"/>
+            </xsl:otherwise>
+          </xsl:choose>
+        </gml:TimePeriod>
+      </gex:extent>
+    </gex:EX_TemporalExtent>
+  </xsl:template>
+
+  <!-- ================================================================
+       EX_VerticalExtent: minimum/maximum value and optional vertical CRS
+       (verticalCRSId: MD_ReferenceSystem reference or association)
+       ================================================================ -->
+  <xsl:template match="eCH0271:EX_VerticalExtent" mode="vertical-extent">
+    <gex:EX_VerticalExtent>
+      <gex:minimumValue>
+        <gco:Real>
+          <xsl:value-of select="normalize-space(eCH0271:minimumValue)"/>
+        </gco:Real>
+      </gex:minimumValue>
+      <gex:maximumValue>
+        <gco:Real>
+          <xsl:value-of select="normalize-space(eCH0271:maximumValue)"/>
+        </gco:Real>
+      </gex:maximumValue>
+      <xsl:for-each select="f271:related(., 'MD_ReferenceSystem', 'verticalCRSId')[1]">
+        <!-- reuse the reference system mapping, without its mdb:referenceSystemInfo wrapper -->
+        <xsl:variable name="referenceSystemInfo">
+          <xsl:apply-templates select="." mode="reference-system"/>
+        </xsl:variable>
+        <gex:verticalCRSId>
+          <xsl:copy-of select="$referenceSystemInfo/*/*"/>
+        </gex:verticalCRSId>
+      </xsl:for-each>
+    </gex:EX_VerticalExtent>
+  </xsl:template>
+
+  <!-- ================================================================
+       EX_GeographicBoundingBox element processing
+       ================================================================ -->
+  <xsl:template match="eCH0271:EX_GeographicBoundingBox" mode="geographic-bbox">
+    <gex:EX_GeographicBoundingBox>
+      <!-- extentTypeCode (optional) -->
+      <xsl:if test="normalize-space(eCH0271:extentTypeCode) != ''">
+        <gex:extentTypeCode>
+          <gco:Boolean>
+            <xsl:value-of select="normalize-space(eCH0271:extentTypeCode)"/>
+          </gco:Boolean>
+        </gex:extentTypeCode>
+      </xsl:if>
+
+      <!-- westBoundLongitude -->
+      <xsl:variable name="west" select="normalize-space(eCH0271:westBoundLongitude)"/>
+      <xsl:if test="$west != ''">
+        <gex:westBoundLongitude>
+          <gco:Decimal>
+            <xsl:value-of select="$west"/>
+          </gco:Decimal>
+        </gex:westBoundLongitude>
+      </xsl:if>
+
+      <!-- eastBoundLongitude -->
+      <xsl:variable name="east" select="normalize-space(eCH0271:eastBoundLongitude)"/>
+      <xsl:if test="$east != ''">
+        <gex:eastBoundLongitude>
+          <gco:Decimal>
+            <xsl:value-of select="$east"/>
+          </gco:Decimal>
+        </gex:eastBoundLongitude>
+      </xsl:if>
+
+      <!-- southBoundLatitude -->
+      <xsl:variable name="south" select="normalize-space(eCH0271:southBoundLatitude)"/>
+      <xsl:if test="$south != ''">
+        <gex:southBoundLatitude>
+          <gco:Decimal>
+            <xsl:value-of select="$south"/>
+          </gco:Decimal>
+        </gex:southBoundLatitude>
+      </xsl:if>
+
+      <!-- northBoundLatitude -->
+      <xsl:variable name="north" select="normalize-space(eCH0271:northBoundLatitude)"/>
+      <xsl:if test="$north != ''">
+        <gex:northBoundLatitude>
+          <gco:Decimal>
+            <xsl:value-of select="$north"/>
+          </gco:Decimal>
+        </gex:northBoundLatitude>
+      </xsl:if>
+    </gex:EX_GeographicBoundingBox>
+  </xsl:template>
+
+</xsl:stylesheet>

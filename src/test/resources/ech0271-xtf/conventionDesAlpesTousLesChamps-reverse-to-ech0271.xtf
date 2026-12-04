@@ -1,0 +1,664 @@
+<ili:transfer xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:geom="http://www.interlis.ch/geometry/1.0" xmlns:eCH0271_1="http://www.interlis.ch/xtf/2.4/eCH0271_1" xmlns:Localisation_V2="http://www.interlis.ch/xtf/2.4/Localisation_V2">
+  <ili:headersection>
+    <ili:models>
+      <ili:model>Units</ili:model>
+      <ili:model>InternationalCodes_V2</ili:model>
+      <ili:model>Localisation_V2</ili:model>
+      <ili:model>eCH0271_1</ili:model>
+    </ili:models>
+  </ili:headersection>
+  <ili:datasection>
+    <eCH0271_1:eCH0271 ili:bid="eCH0271_1.eCH0271">
+      <eCH0271_1:MD_Identifier ili:tid="MDID_d2e2">
+        <eCH0271_1:code>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>8698bf0b-fceb-4f0f-989b-111e7c4af0a4</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:code>
+      </eCH0271_1:MD_Identifier>
+      <eCH0271_1:MD_Identifier ili:tid="REFID_d2e137">
+        <eCH0271_1:code>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>EPSG:2056</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:code>
+      </eCH0271_1:MD_Identifier>
+      <eCH0271_1:MD_MetadataScope ili:tid="SCOPE_d2e12">
+        <eCH0271_1:resourceScope>dataset</eCH0271_1:resourceScope>
+      </eCH0271_1:MD_MetadataScope>
+      <eCH0271_1:CHE_CI_Organisation ili:tid="PARTY_d2e20">
+        <eCH0271_1:name>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Bundesamt für Raumentwicklung</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:name>
+        <eCH0271_1:organisationAcronym>ARE</eCH0271_1:organisationAcronym>
+      </eCH0271_1:CHE_CI_Organisation>
+      <eCH0271_1:CI_Address ili:tid="ADDR_d2e44">
+        <eCH0271_1:deliveryPoint>Worblentalstrasse 66</eCH0271_1:deliveryPoint>
+        <eCH0271_1:city>Ittigen</eCH0271_1:city>
+        <eCH0271_1:postalCode>3063</eCH0271_1:postalCode>
+        <eCH0271_1:country>CHE</eCH0271_1:country>
+        <eCH0271_1:electronicMailAddress>rolf.giezendanner@are.admin.ch</eCH0271_1:electronicMailAddress>
+      </eCH0271_1:CI_Address>
+      <eCH0271_1:CI_Individual ili:tid="INDIVIDUAL_d2e73">
+        <eCH0271_1:name>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Rolf Giezendanner</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:name>
+      </eCH0271_1:CI_Individual>
+      <eCH0271_1:CI_Responsibility ili:tid="RESP_d2e16">
+        <eCH0271_1:role>pointOfContact</eCH0271_1:role>
+      </eCH0271_1:CI_Responsibility>
+      <eCH0271_1:CHE_CI_Organisation ili:tid="PARTY_d2e206">
+        <eCH0271_1:name>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Bundesamt für Raumentwicklung</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:name>
+        <eCH0271_1:organisationAcronym>ARE</eCH0271_1:organisationAcronym>
+      </eCH0271_1:CHE_CI_Organisation>
+      <eCH0271_1:CI_Address ili:tid="ADDR_d2e230">
+        <eCH0271_1:deliveryPoint>Worblentalstrasse 66</eCH0271_1:deliveryPoint>
+        <eCH0271_1:city>Ittigen</eCH0271_1:city>
+        <eCH0271_1:postalCode>3063</eCH0271_1:postalCode>
+        <eCH0271_1:country>CHE</eCH0271_1:country>
+        <eCH0271_1:electronicMailAddress>rolf.giezendanner@are.admin.ch</eCH0271_1:electronicMailAddress>
+      </eCH0271_1:CI_Address>
+      <eCH0271_1:CI_Individual ili:tid="INDIVIDUAL_d2e259">
+        <eCH0271_1:name>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Rolf Giezendanner</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:name>
+      </eCH0271_1:CI_Individual>
+      <eCH0271_1:CI_Responsibility ili:tid="RESP_d2e202">
+        <eCH0271_1:role>pointOfContact</eCH0271_1:role>
+      </eCH0271_1:CI_Responsibility>
+      <eCH0271_1:CHE_CI_Organisation ili:tid="PARTY_d2e279">
+        <eCH0271_1:name>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Bundesamt für Raumentwicklung</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:name>
+        <eCH0271_1:organisationAcronym>ARE</eCH0271_1:organisationAcronym>
+      </eCH0271_1:CHE_CI_Organisation>
+      <eCH0271_1:CI_Address ili:tid="ADDR_d2e286">
+        <eCH0271_1:electronicMailAddress>info@are.admin.ch</eCH0271_1:electronicMailAddress>
+      </eCH0271_1:CI_Address>
+      <eCH0271_1:CI_Responsibility ili:tid="RESP_d2e275">
+        <eCH0271_1:role>owner</eCH0271_1:role>
+      </eCH0271_1:CI_Responsibility>
+      <eCH0271_1:CHE_MD_MaintenanceInformation ili:tid="RM_d2e327">
+        <eCH0271_1:maintenanceAndUpdateFrequency>asNeeded</eCH0271_1:maintenanceAndUpdateFrequency>
+      </eCH0271_1:CHE_MD_MaintenanceInformation>
+      <eCH0271_1:CHE_MD_Appraisal_AAP ili:tid="AAP_d2e331">
+        <eCH0271_1:durationOfConservation>45</eCH0271_1:durationOfConservation>
+        <eCH0271_1:commentOnDurationOfConservation>Bemerkung zur Aufbewahrungsdauer</eCH0271_1:commentOnDurationOfConservation>
+        <eCH0271_1:appraisalOfArchivalValue>A</eCH0271_1:appraisalOfArchivalValue>
+        <eCH0271_1:reasonForArchivingValue>evidenceOfBusinessPractice</eCH0271_1:reasonForArchivingValue>
+        <eCH0271_1:commentOnArchivalValue>Bemerkung zum Archivwert</eCH0271_1:commentOnArchivalValue>
+        <eCH0271_1:CHE_MD_MaintenanceInformation ili:ref="RM_d2e327" />
+      </eCH0271_1:CHE_MD_Appraisal_AAP>
+      <eCH0271_1:CHE_MD_Legislation ili:tid="LEG_d2e944">
+        <eCH0271_1:country>CHE</eCH0271_1:country>
+        <eCH0271_1:legislationType>ordinance</eCH0271_1:legislationType>
+        <eCH0271_1:internalReference>510.620</eCH0271_1:internalReference>
+        <eCH0271_1:legislationLevel>federal</eCH0271_1:legislationLevel>
+        <eCH0271_1:legislationCitation ili:ref="CIT_d2e954" />
+      </eCH0271_1:CHE_MD_Legislation>
+      <eCH0271_1:MD_MetadatalegislationInformation>
+        <eCH0271_1:MD_Metadata ili:ref="MD_d2e1" />
+        <eCH0271_1:legislationInformation ili:ref="LEG_d2e944" />
+      </eCH0271_1:MD_MetadatalegislationInformation>
+      <eCH0271_1:CI_Citation ili:tid="CIT_d2e954">
+        <eCH0271_1:title>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Verordnung über Geoinformation : Anhang 1, Katalog der Geobasisdaten des Bundesrechts</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:title>
+        <eCH0271_1:alternateTitle>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Geoinformationsverordnung GeoIV</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:alternateTitle>
+        <eCH0271_1:date>
+          <eCH0271_1:CI_Date>
+            <eCH0271_1:date>2008-05-21T00:00:00.0</eCH0271_1:date>
+            <eCH0271_1:dateType>creation</eCH0271_1:dateType>
+          </eCH0271_1:CI_Date>
+        </eCH0271_1:date>
+        <eCH0271_1:date>
+          <eCH0271_1:CI_Date>
+            <eCH0271_1:date>2008-07-01T00:00:00.0</eCH0271_1:date>
+            <eCH0271_1:dateType>publication</eCH0271_1:dateType>
+          </eCH0271_1:CI_Date>
+        </eCH0271_1:date>
+      </eCH0271_1:CI_Citation>
+      <eCH0271_1:CHE_MD_Legislation ili:tid="LEG_d2e986">
+        <eCH0271_1:country>CHE</eCH0271_1:country>
+        <eCH0271_1:legislationType>other</eCH0271_1:legislationType>
+        <eCH0271_1:internalReference>0.700.1</eCH0271_1:internalReference>
+        <eCH0271_1:legislationCitation ili:ref="CIT_d2e994" />
+      </eCH0271_1:CHE_MD_Legislation>
+      <eCH0271_1:MD_MetadatalegislationInformation>
+        <eCH0271_1:MD_Metadata ili:ref="MD_d2e1" />
+        <eCH0271_1:legislationInformation ili:ref="LEG_d2e986" />
+      </eCH0271_1:MD_MetadatalegislationInformation>
+      <eCH0271_1:CI_Citation ili:tid="CIT_d2e994">
+        <eCH0271_1:title>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Übereinkommen zum Schutz der Alpen</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:title>
+        <eCH0271_1:alternateTitle>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:alternateTitle>
+        <eCH0271_1:date>
+          <eCH0271_1:CI_Date>
+            <eCH0271_1:date>1991-11-07T00:00:00.0</eCH0271_1:date>
+            <eCH0271_1:dateType>creation</eCH0271_1:dateType>
+          </eCH0271_1:CI_Date>
+        </eCH0271_1:date>
+      </eCH0271_1:CI_Citation>
+      <eCH0271_1:CI_Citation ili:tid="CIT_d2e144">
+        <eCH0271_1:title>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:title>
+        <eCH0271_1:alternateTitle>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:alternateTitle>
+        <eCH0271_1:date>
+          <eCH0271_1:CI_Date>
+            <eCH0271_1:date>2009-01-01T00:00:00.0</eCH0271_1:date>
+            <eCH0271_1:dateType>revision</eCH0271_1:dateType>
+          </eCH0271_1:CI_Date>
+        </eCH0271_1:date>
+        <eCH0271_1:date>
+          <eCH0271_1:CI_Date>
+            <eCH0271_1:date>1999-01-01T00:00:00.0</eCH0271_1:date>
+            <eCH0271_1:dateType>creation</eCH0271_1:dateType>
+          </eCH0271_1:CI_Date>
+        </eCH0271_1:date>
+      </eCH0271_1:CI_Citation>
+      <eCH0271_1:EX_Extent ili:tid="EXT_d2e302">
+        <eCH0271_1:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:description>
+      </eCH0271_1:EX_Extent>
+      <eCH0271_1:EX_GeographicBoundingBox ili:tid="BBOX_d2e315">
+        <eCH0271_1:extentTypeCode>true</eCH0271_1:extentTypeCode>
+        <eCH0271_1:westBoundLongitude>6.7559</eCH0271_1:westBoundLongitude>
+        <eCH0271_1:eastBoundLongitude>10.5419</eCH0271_1:eastBoundLongitude>
+        <eCH0271_1:southBoundLatitude>45.7887</eCH0271_1:southBoundLatitude>
+        <eCH0271_1:northBoundLatitude>47.5176</eCH0271_1:northBoundLatitude>
+      </eCH0271_1:EX_GeographicBoundingBox>
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e641">
+        <eCH0271_1:linkage>
+          <Localisation_V2:MultilingualUri>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>https://map.geo.admin.ch/?layers=ch.are.alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualUri>
+        </eCH0271_1:linkage>
+        <eCH0271_1:protocol>MAP:Preview</eCH0271_1:protocol>
+        <eCH0271_1:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Vorschau map.geo.admin.ch</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:description>
+        <eCH0271_1:name>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Vorschau map.geo.admin.ch</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:name>
+      </eCH0271_1:CI_OnlineResource>
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e673">
+        <eCH0271_1:linkage>
+          <Localisation_V2:MultilingualUri>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>https://wms.geo.admin.ch/?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetCapabilities&amp;lang=de</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualUri>
+        </eCH0271_1:linkage>
+        <eCH0271_1:protocol>OGC:WMS</eCH0271_1:protocol>
+        <eCH0271_1:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>WMS-BGDI Dienst, Layer "Alpenkonvention"</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:description>
+        <eCH0271_1:name>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>ch.are.alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:name>
+      </eCH0271_1:CI_OnlineResource>
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e707">
+        <eCH0271_1:linkage>
+          <Localisation_V2:MultilingualUri>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>https://wmts.geo.admin.ch/EPSG/3857/1.0.0/WMTSCapabilities.xml?lang=de</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualUri>
+        </eCH0271_1:linkage>
+        <eCH0271_1:protocol>OGC:WMTS</eCH0271_1:protocol>
+        <eCH0271_1:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>WMTS-BGDI Dienst, Layer "Alpenkonvention"</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:description>
+        <eCH0271_1:name>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>ch.are.alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:name>
+      </eCH0271_1:CI_OnlineResource>
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e741">
+        <eCH0271_1:linkage>
+          <Localisation_V2:MultilingualUri>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>https://www.are.admin.ch/de/alpenkonvention-2</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualUri>
+        </eCH0271_1:linkage>
+        <eCH0271_1:protocol>WWW:LINK</eCH0271_1:protocol>
+        <eCH0271_1:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Webseite des ARE über die Alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:description>
+      </eCH0271_1:CI_OnlineResource>
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e765">
+        <eCH0271_1:linkage>
+          <Localisation_V2:MultilingualUri>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>https://data.geo.admin.ch/browser/index.html#/collections/ch.are.alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualUri>
+        </eCH0271_1:linkage>
+        <eCH0271_1:protocol>WWW:DOWNLOAD-URL</eCH0271_1:protocol>
+        <eCH0271_1:function>download</eCH0271_1:function>
+        <eCH0271_1:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Download von data.geo.admin.ch</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:description>
+      </eCH0271_1:CI_OnlineResource>
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e786">
+        <eCH0271_1:linkage>
+          <Localisation_V2:MultilingualUri>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>https://www.are.admin.ch/de/alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualUri>
+        </eCH0271_1:linkage>
+        <eCH0271_1:protocol>WWW:DOWNLOAD-URL</eCH0271_1:protocol>
+        <eCH0271_1:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Minimales Geodatenmodell in INTERLIS 2.3</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:description>
+      </eCH0271_1:CI_OnlineResource>
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e808">
+        <eCH0271_1:linkage>
+          <Localisation_V2:MultilingualUri>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>http://map.are.admin.ch/?Y=660000&amp;X=190000&amp;zoom=1&amp;bgLayer=ch.swisstopo.pixelkarte-grau&amp;layers=ch.are.alpenkonvention&amp;layers_opacity=0.2&amp;layers_visibility=true&amp;lang=de</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualUri>
+        </eCH0271_1:linkage>
+        <eCH0271_1:protocol>CHTOPO:specialised-geoportal</eCH0271_1:protocol>
+        <eCH0271_1:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Web-GIS ARE</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:description>
+      </eCH0271_1:CI_OnlineResource>
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e828">
+        <eCH0271_1:linkage>
+          <Localisation_V2:MultilingualUri>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>http://www.alpconv.org</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualUri>
+        </eCH0271_1:linkage>
+        <eCH0271_1:protocol>WWW:LINK</eCH0271_1:protocol>
+        <eCH0271_1:function>information</eCH0271_1:function>
+        <eCH0271_1:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Offizielle Homepage der Alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:description>
+      </eCH0271_1:CI_OnlineResource>
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e860">
+        <eCH0271_1:linkage>
+          <Localisation_V2:MultilingualUri>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>http://map.geo.admin.ch/?selectedNode=LT1_1&amp;Y=660000&amp;X=190000&amp;zoom=1&amp;bgLayer=ch.swisstopo.pixelkarte-farbe&amp;layers=ch.are.alpenkonvention&amp;layers_opacity=0.6&amp;layers_visibility=true&amp;lang=de</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualUri>
+        </eCH0271_1:linkage>
+        <eCH0271_1:protocol>WWW:LINK</eCH0271_1:protocol>
+        <eCH0271_1:function>information</eCH0271_1:function>
+        <eCH0271_1:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Die Alpenkonvention im Bundesgeoportal</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:description>
+      </eCH0271_1:CI_OnlineResource>
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e882">
+        <eCH0271_1:linkage>
+          <Localisation_V2:MultilingualUri>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>https://www.fedlex.admin.ch/eli/cc/2003/389/de#app1</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualUri>
+        </eCH0271_1:linkage>
+        <eCH0271_1:protocol>WWW:LINK</eCH0271_1:protocol>
+        <eCH0271_1:function>information</eCH0271_1:function>
+        <eCH0271_1:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Liste der administrativen Einheiten des Alpenraumes in der schweizerischen Eidgenossenschaft</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:description>
+      </eCH0271_1:CI_OnlineResource>
+      <eCH0271_1:CI_OnlineResource ili:tid="OR_d2e908">
+        <eCH0271_1:linkage>
+          <Localisation_V2:MultilingualUri>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>https://api3.geo.admin.ch/rest/services/api/MapServer/ch.are.alpenkonvention</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualUri>
+        </eCH0271_1:linkage>
+        <eCH0271_1:protocol>ESRI:REST</eCH0271_1:protocol>
+        <eCH0271_1:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>RESTful API von geo.admin.ch</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:description>
+        <eCH0271_1:name>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>RESTful API von geo.admin.ch</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:name>
+      </eCH0271_1:CI_OnlineResource>
+      <eCH0271_1:MD_Distribution ili:tid="DIST_d2e631" />
+      <eCH0271_1:MD_ReferenceSystem ili:tid="REFSYS_d2e136">
+        <eCH0271_1:referenceSystemIdentifier ili:ref="REFID_d2e137" />
+      </eCH0271_1:MD_ReferenceSystem>
+      <eCH0271_1:CHE_MD_DataIdentification ili:tid="DI_d2e141">
+        <eCH0271_1:abstract>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Perimeter der Alpenkonvention in der Schweiz. Die Alpenkonvention ist ein völkerrechtlicher Vertrag zwischen den acht Alpenländern Deutschland, Frankreich, Italien, Liechtenstein, Monaco, Österreich, Schweiz, Slowenien sowie der Europäischen Union. Das Ziel des Übereinkommens ist der Schutz der Alpen durch eine sektorübergreifende, ganzheitliche und nachhaltige Politik.</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:abstract>
+        <eCH0271_1:status>completed</eCH0271_1:status>
+        <eCH0271_1:spatialRepresentationType>vector</eCH0271_1:spatialRepresentationType>
+        <eCH0271_1:topicCategory>planningCadastre</eCH0271_1:topicCategory>
+        <eCH0271_1:defaultLocale>
+          <eCH0271_1:PT_Locale>
+            <eCH0271_1:language>ger</eCH0271_1:language>
+            <eCH0271_1:characterEncoding>utf8</eCH0271_1:characterEncoding>
+          </eCH0271_1:PT_Locale>
+        </eCH0271_1:defaultLocale>
+        <eCH0271_1:subTopicCategory>planningCadastre_Planning</eCH0271_1:subTopicCategory>
+        <eCH0271_1:basicGeodata>true</eCH0271_1:basicGeodata>
+        <eCH0271_1:basicGeodataInformation>
+          <eCH0271_1:CHE_MD_BasicGeodataInformation>
+            <eCH0271_1:basicGeodataID>3.1</eCH0271_1:basicGeodataID>
+            <eCH0271_1:basicGeodataLegalLevel>federal</eCH0271_1:basicGeodataLegalLevel>
+          </eCH0271_1:CHE_MD_BasicGeodataInformation>
+        </eCH0271_1:basicGeodataInformation>
+      </eCH0271_1:CHE_MD_DataIdentification>
+      <eCH0271_1:LI_Lineage ili:tid="LIN_d2e940">
+        <eCH0271_1:statement>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Digitalisiert nach den administrativen Einheiten der Schweiz, die im Anhang des Übereinkommens erscheinen.</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271_1:statement>
+        <eCH0271_1:MD_Metadata ili:ref="MD_d2e1" />
+      </eCH0271_1:LI_Lineage>
+      <eCH0271_1:CHE_MD_Metadata ili:tid="MD_d2e1">
+        <eCH0271_1:defaultLocale>
+          <eCH0271_1:PT_Locale>
+            <eCH0271_1:language>ger</eCH0271_1:language>
+            <eCH0271_1:characterEncoding>utf8</eCH0271_1:characterEncoding>
+          </eCH0271_1:PT_Locale>
+        </eCH0271_1:defaultLocale>
+        <eCH0271_1:otherLocale>
+          <eCH0271_1:PT_Locale>
+            <eCH0271_1:language>fr</eCH0271_1:language>
+            <eCH0271_1:characterEncoding>utf8</eCH0271_1:characterEncoding>
+          </eCH0271_1:PT_Locale>
+        </eCH0271_1:otherLocale>
+        <eCH0271_1:otherLocale>
+          <eCH0271_1:PT_Locale>
+            <eCH0271_1:language>ita</eCH0271_1:language>
+            <eCH0271_1:characterEncoding>utf8</eCH0271_1:characterEncoding>
+          </eCH0271_1:PT_Locale>
+        </eCH0271_1:otherLocale>
+        <eCH0271_1:otherLocale>
+          <eCH0271_1:PT_Locale>
+            <eCH0271_1:language>eng</eCH0271_1:language>
+            <eCH0271_1:characterEncoding>utf8</eCH0271_1:characterEncoding>
+          </eCH0271_1:PT_Locale>
+        </eCH0271_1:otherLocale>
+        <eCH0271_1:otherLocale>
+          <eCH0271_1:PT_Locale>
+            <eCH0271_1:language>roh</eCH0271_1:language>
+            <eCH0271_1:characterEncoding>utf8</eCH0271_1:characterEncoding>
+          </eCH0271_1:PT_Locale>
+        </eCH0271_1:otherLocale>
+        <eCH0271_1:dateInfo>
+          <eCH0271_1:CI_Date>
+            <eCH0271_1:date>2021-04-12T07:50:54</eCH0271_1:date>
+            <eCH0271_1:dateType>creation</eCH0271_1:dateType>
+          </eCH0271_1:CI_Date>
+        </eCH0271_1:dateInfo>
+        <eCH0271_1:dateInfo>
+          <eCH0271_1:CI_Date>
+            <eCH0271_1:date>2026-11-03T16:20:45.708</eCH0271_1:date>
+            <eCH0271_1:dateType>revision</eCH0271_1:dateType>
+          </eCH0271_1:CI_Date>
+        </eCH0271_1:dateInfo>
+      </eCH0271_1:CHE_MD_Metadata>
+    </eCH0271_1:eCH0271>
+  </ili:datasection>
+</ili:transfer>
