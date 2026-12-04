@@ -108,7 +108,7 @@ public class Ech0271XtfToIso19115cheConversionTest {
     }
 
     @Test
-    public void convertReleveAvalanchesValaisEch0271Xtf() throws Exception {
+    public void convertZoneReleveAvalanchesValaisEch0271Xtf() throws Exception {
         transformToIsoCompareValidate("zoneReleveAvalanchesValais");
     }
 

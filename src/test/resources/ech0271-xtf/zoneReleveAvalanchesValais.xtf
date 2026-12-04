@@ -21,14 +21,20 @@
             <eCH0271:language>it</eCH0271:language>
             <eCH0271:characterEncoding>utf8</eCH0271:characterEncoding>
           </eCH0271:PT_Locale>
+        </eCH0271:otherLocale>
+        <eCH0271:otherLocale>
           <eCH0271:PT_Locale>
             <eCH0271:language>en</eCH0271:language>
             <eCH0271:characterEncoding>utf8</eCH0271:characterEncoding>
           </eCH0271:PT_Locale>
+        </eCH0271:otherLocale>
+        <eCH0271:otherLocale>
           <eCH0271:PT_Locale>
             <eCH0271:language>rm</eCH0271:language>
             <eCH0271:characterEncoding>utf8</eCH0271:characterEncoding>
           </eCH0271:PT_Locale>
+        </eCH0271:otherLocale>
+        <eCH0271:otherLocale>
           <eCH0271:PT_Locale>
             <eCH0271:language>de</eCH0271:language>
             <eCH0271:characterEncoding>utf8</eCH0271:characterEncoding>
@@ -39,6 +45,8 @@
             <eCH0271:date>2020-08-28T09:10:57.0</eCH0271:date>
             <eCH0271:dateType>creation</eCH0271:dateType>
           </eCH0271:CI_Date>
+        </eCH0271:dateInfo>
+        <eCH0271:dateInfo>
           <eCH0271:CI_Date>
             <eCH0271:date>2026-11-12T07:16:36.267</eCH0271:date>
             <eCH0271:dateType>revision</eCH0271:dateType>
@@ -62,8 +70,8 @@
         <eCH0271:resourceScope>dataset</eCH0271:resourceScope>
       </eCH0271:MD_MetadataScope>
       <eCH0271:MD_MetadatametadataScope>
-        <eCH0271:metadataScope ili:ref="metadataScope_001"/>
         <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
+        <eCH0271:metadataScope ili:ref="metadataScope_001"/>
       </eCH0271:MD_MetadatametadataScope>
       <eCH0271:CI_Responsibility ili:tid="responsibility_001">
         <eCH0271:role>distributor</eCH0271:role>
@@ -76,18 +84,26 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Canton du Valais - Service de la géoinformation</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>en</Localisation_V2:Language>
                 <Localisation_V2:Text>Kanton Wallis - Dienststelle für Geoinformation</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Kanton Wallis - Dienststelle für Geoinformation</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>it</Localisation_V2:Language>
                 <Localisation_V2:Text>Canton du Valais - Service de la géoinformation</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>rm</Localisation_V2:Language>
                 <Localisation_V2:Text>Kanton Wallis - Dienststelle für Geoinformation</Localisation_V2:Text>
@@ -102,18 +118,26 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>SGI</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>en</Localisation_V2:Language>
                 <Localisation_V2:Text>DGI</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>DGI</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>rm</Localisation_V2:Language>
                 <Localisation_V2:Text>DGI</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>it</Localisation_V2:Language>
                 <Localisation_V2:Text>SGI</Localisation_V2:Text>
@@ -123,8 +147,8 @@
         </eCH0271:organisationAcronym>
       </eCH0271:CHE_CI_Organisation>
       <eCH0271:CI_Responsibilityparty>
-        <eCH0271:party ili:ref="organisation_001"/>
         <eCH0271:CI_Responsibility ili:ref="responsibility_001"/>
+        <eCH0271:party ili:ref="organisation_001"/>
       </eCH0271:CI_Responsibilityparty>
       <eCH0271:CI_Contact ili:tid="contact_001">
         <eCH0271:CI_ResponsibleParty ili:ref="organisation_001"/>
@@ -153,18 +177,26 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>https://geo.vs.ch</Localisation_V2:Text>
               </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedUri>
                 <Localisation_V2:Language>en</Localisation_V2:Language>
                 <Localisation_V2:Text>https://geo.vs.ch</Localisation_V2:Text>
               </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedUri>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>https://geo.vs.ch/de</Localisation_V2:Text>
               </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedUri>
                 <Localisation_V2:Language>it</Localisation_V2:Language>
                 <Localisation_V2:Text>https://geo.vs.ch</Localisation_V2:Text>
               </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedUri>
                 <Localisation_V2:Language>rm</Localisation_V2:Language>
                 <Localisation_V2:Text>https://geo.vs.ch/de</Localisation_V2:Text>
@@ -190,6 +222,8 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>eCH-0271</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>eCH-0271</Localisation_V2:Text>
@@ -230,6 +264,8 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Inventaire géographique des zones pour lesquelles le danger d'avalanche a été évalué.</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Geographische Bestandsaufnahme von Gebieten, für die Lawinengefahr festgestellt wurde.</Localisation_V2:Text>
@@ -237,6 +273,8 @@
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualMText>
         </eCH0271:abstract>
+        <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
+        <eCH0271:citation ili:ref="dataset_citation_001"/>
         <eCH0271:otherLocale>
           <eCH0271:PT_Locale>
             <eCH0271:language>fr</eCH0271:language>
@@ -251,8 +289,6 @@
             <eCH0271:basicGeodataLegalLevel>cantonal</eCH0271:basicGeodataLegalLevel>
           </eCH0271:CHE_MD_BasicGeodataInformation>
         </eCH0271:basicGeodataInformation>
-        <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
-        <eCH0271:citation ili:ref="dataset_citation_001"/>
       </eCH0271:CHE_MD_DataIdentification>
       <eCH0271:CI_Citation ili:tid="dataset_citation_001">
         <eCH0271:date>
@@ -260,6 +296,8 @@
             <eCH0271:date>2018-01-01T00:00:00.0</eCH0271:date>
             <eCH0271:dateType>creation</eCH0271:dateType>
           </eCH0271:CI_Date>
+        </eCH0271:date>
+        <eCH0271:date>
           <eCH0271:CI_Date>
             <eCH0271:date>2024-10-14T00:00:00.0</eCH0271:date>
             <eCH0271:dateType>revision</eCH0271:dateType>
@@ -272,6 +310,8 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Zone de relevé (avalanches)</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Erhebungsgebiet (Lawinen)</Localisation_V2:Text>
@@ -286,6 +326,8 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Zone de relevé (avalanches)</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Erhebungsgebiet (Lawinen)</Localisation_V2:Text>
@@ -321,6 +363,8 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Canton du Valais - Service des dangers naturels</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Kanton Wallis - Dienststelle Naturgefahren</Localisation_V2:Text>
@@ -335,6 +379,8 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>SDANA</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>DNAGE</Localisation_V2:Text>
@@ -344,8 +390,8 @@
         </eCH0271:organisationAcronym>
       </eCH0271:CHE_CI_Organisation>
       <eCH0271:CI_Responsibilityparty>
-        <eCH0271:party ili:ref="organisation_002"/>
         <eCH0271:CI_Responsibility ili:ref="responsibility_002"/>
+        <eCH0271:party ili:ref="organisation_002"/>
       </eCH0271:CI_Responsibilityparty>
       <eCH0271:CI_Contact ili:tid="contact_002">
         <eCH0271:CI_ResponsibleParty ili:ref="organisation_002"/>
@@ -375,6 +421,8 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>https://www.vs.ch/sdana</Localisation_V2:Text>
               </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedUri>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>https://www.vs.ch/de/web/sdana/</Localisation_V2:Text>
@@ -394,8 +442,8 @@
       </eCH0271:MD_IdentificationpointOfContact>
       <eCH0271:MD_Resolution ili:tid="resolution_001">
         <eCH0271:distance>0.5</eCH0271:distance>
-        <eCH0271:equivalentScale ili:ref="representative_fraction_001"/>
         <eCH0271:MD_DataIdentification ili:ref="identification_001"/>
+        <eCH0271:equivalentScale ili:ref="representative_fraction_001"/>
       </eCH0271:MD_Resolution>
       <eCH0271:MD_RepresentativeFraction ili:tid="representative_fraction_001">
         <eCH0271:denominator>10000</eCH0271:denominator>
@@ -408,18 +456,26 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Canton du Valais (VS)</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>en</Localisation_V2:Language>
                 <Localisation_V2:Text>Canton of Valais (VS)</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Kanton Wallis (VS)</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>it</Localisation_V2:Language>
                 <Localisation_V2:Text>Cantone Vallese (VS)</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>rm</Localisation_V2:Language>
                 <Localisation_V2:Text>Chantun Vallais (VS)</Localisation_V2:Text>
@@ -475,14 +531,20 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>catastrophes, accidents, risques</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Katastrophen, Unfälle, Risiken</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>it</Localisation_V2:Language>
                 <Localisation_V2:Text>disastri, incidenti, rischi</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>en</Localisation_V2:Language>
                 <Localisation_V2:Text>disasters, accidents, risk</Localisation_V2:Text>
@@ -539,14 +601,20 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Zones à risque naturel</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Gebiete mit naturbedingten Risiken</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>it</Localisation_V2:Language>
                 <Localisation_V2:Text>Zone a rischio naturale</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>en</Localisation_V2:Language>
                 <Localisation_V2:Text>Natural risk zones</Localisation_V2:Text>
@@ -603,14 +671,20 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>danger</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Gefahren</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>it</Localisation_V2:Language>
                 <Localisation_V2:Text>pericoli</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>en</Localisation_V2:Language>
                 <Localisation_V2:Text>hazard</Localisation_V2:Text>
@@ -667,14 +741,20 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>avalanche</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Lawine</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>it</Localisation_V2:Language>
                 <Localisation_V2:Text>valanga</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>en</Localisation_V2:Language>
                 <Localisation_V2:Text>avalanche</Localisation_V2:Text>
@@ -731,14 +811,20 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>cartographie (cartes)</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Kartierung</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>it</Localisation_V2:Language>
                 <Localisation_V2:Text>mappatura</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>en</Localisation_V2:Language>
                 <Localisation_V2:Text>mapping</Localisation_V2:Text>
@@ -795,14 +881,20 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>géodonnées de base</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Geobasisdaten</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>it</Localisation_V2:Language>
                 <Localisation_V2:Text>geodati di base</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>en</Localisation_V2:Language>
                 <Localisation_V2:Text>official geodata</Localisation_V2:Text>
@@ -858,6 +950,8 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Il n'est pas possible de garantir l'exactitude, l'exhaustivité, la fiabilité et l'actualité des données. Toutes les données sont par conséquent dépourvues de foi publique.</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Die Richtigkeit, Vollständigkeit, Zuverlässigkeit und Aktualität der Daten kann nicht garantiert werden. Die Daten sind somit nicht rechtsverbindlich.</Localisation_V2:Text>
@@ -879,18 +973,24 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Géodonnées accessibles au public (niveau A selon l'OGéo)</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Die Geodaten sind öffentlich zugänglich. (Zugangsberechtigungsstufe A nach KGeoIG)</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualMText>
+        </eCH0271:otherConstraints>
+        <eCH0271:otherConstraints>
           <Localisation_V2:MultilingualMText>
             <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Les conditions générales d'utilisation des géodonnées du Canton du Valais font foi (https://www.vs.ch/fr/web/guest/information-legale).</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Es gelten die Nutzungsbedingungen für Geodaten des Kantons Wallis (https://www.vs.ch/de/web/guest/rechtliches).</Localisation_V2:Text>
@@ -1028,6 +1128,8 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Catalogue d'objets: Secteurs de danger avalanche, géodonnées de base No. 166.1</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Catalogue d'objets: Secteurs de danger avalanche, géodonnées de base No. 166.1</Localisation_V2:Text>
@@ -1045,6 +1147,8 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>https://www.vs.ch/documents/17311/472431/Catalogue_Objet_Avalanche_Secteur_Danger_DANAT_SDANA</Localisation_V2:Text>
               </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedUri>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>https://www.vs.ch/documents/17311/472431/Catalogue_Objet_Avalanche_Secteur_Danger_DANAT_SDANA</Localisation_V2:Text>
@@ -1074,8 +1178,8 @@
         </eCH0271:title>
       </eCH0271:CI_Citation>
       <eCH0271:MD_DistributiondistributionFormat>
-        <eCH0271:distributionFormat ili:ref="format_002"/>
         <eCH0271:MD_Distribution ili:ref="distribution_001"/>
+        <eCH0271:distributionFormat ili:ref="format_002"/>
       </eCH0271:MD_DistributiondistributionFormat>
       <eCH0271:MD_Format ili:tid="format_003">
         <eCH0271:formatSpecificationCitation ili:ref="format_citation_003"/>
@@ -1094,8 +1198,8 @@
         <eCH0271:edition>-</eCH0271:edition>
       </eCH0271:CI_Citation>
       <eCH0271:MD_DistributiondistributionFormat>
-        <eCH0271:distributionFormat ili:ref="format_003"/>
         <eCH0271:MD_Distribution ili:ref="distribution_001"/>
+        <eCH0271:distributionFormat ili:ref="format_003"/>
       </eCH0271:MD_DistributiondistributionFormat>
       <eCH0271:MD_Distributor ili:tid="distributor_001">
         <eCH0271:distributorContact ili:ref="responsibility_001"/>
@@ -1119,6 +1223,8 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Carte produite à partir d'une étude sur les secteurs évalués</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Karte, die aus einer Studie der überprüften Sektoren erstellt wurde.</Localisation_V2:Text>
@@ -1136,6 +1242,8 @@
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Détermination par analyse spatiale</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Bestimmung durch Raumanalyse</Localisation_V2:Text>

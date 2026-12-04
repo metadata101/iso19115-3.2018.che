@@ -57,8 +57,8 @@
         </eCH0271:name>
       </eCH0271:CHE_CI_Organisation>
       <eCH0271:CI_Responsibilityparty>
-        <eCH0271:party ili:ref="organisation_001"/>
         <eCH0271:CI_Responsibility ili:ref="responsibility_001"/>
+        <eCH0271:party ili:ref="organisation_001"/>
       </eCH0271:CI_Responsibilityparty>
       <eCH0271:CI_Contact ili:tid="contact_001">
         <eCH0271:CI_ResponsibleParty ili:ref="organisation_001"/>
@@ -98,8 +98,8 @@
         <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
       </eCH0271:MD_Metadatacontact>
       <eCH0271:MD_MetadatametadataScope>
-        <eCH0271:metadataScope ili:ref="metadataScope_001"/>
         <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
+        <eCH0271:metadataScope ili:ref="metadataScope_001"/>
       </eCH0271:MD_MetadatametadataScope>
       <eCH0271:CI_Citation ili:tid="citation_metadata_standard_001">
         <eCH0271:title>
@@ -149,6 +149,8 @@ Plus d'information sur les données fédérales : https://www.geocat.ch/geonetwo
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualMText>
         </eCH0271:abstract>
+        <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
+        <eCH0271:citation ili:ref="dataset_citation_001"/>
         <eCH0271:defaultLocale>
           <eCH0271:PT_Locale>
             <eCH0271:language>fr</eCH0271:language>
@@ -165,8 +167,6 @@ Plus d'information sur les données fédérales : https://www.geocat.ch/geonetwo
             <eCH0271:basicGeodataType>basicGeodata</eCH0271:basicGeodataType>
           </eCH0271:CHE_MD_BasicGeodataInformation>
         </eCH0271:basicGeodataInformation>
-        <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
-        <eCH0271:citation ili:ref="dataset_citation_001"/>
       </eCH0271:CHE_MD_DataIdentification>
       <eCH0271:CI_Citation ili:tid="dataset_citation_001">
         <eCH0271:date>
@@ -215,8 +215,8 @@ Plus d'information sur les données fédérales : https://www.geocat.ch/geonetwo
         </eCH0271:name>
       </eCH0271:CHE_CI_Organisation>
       <eCH0271:CI_Responsibilityparty>
-        <eCH0271:party ili:ref="organisation_002"/>
         <eCH0271:CI_Responsibility ili:ref="responsibility_002"/>
+        <eCH0271:party ili:ref="organisation_002"/>
       </eCH0271:CI_Responsibilityparty>
       <eCH0271:CI_Contact ili:tid="contact_002">
         <eCH0271:CI_ResponsibleParty ili:ref="organisation_002"/>
@@ -411,10 +411,14 @@ Plus d'information sur les données fédérales : https://www.geocat.ch/geonetwo
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
                 <Localisation_V2:Text>Rhin Supérieur</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
                 <Localisation_V2:Text>Oberrhein</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedMText>
                 <Localisation_V2:Language>en</Localisation_V2:Language>
                 <Localisation_V2:Text>Upper Rhine</Localisation_V2:Text>

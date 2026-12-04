@@ -21,6 +21,8 @@
             <eCH0271:date>2011-01-24T00:00:00.0</eCH0271:date>
             <eCH0271:dateType>creation</eCH0271:dateType>
           </eCH0271:CI_Date>
+        </eCH0271:dateInfo>
+        <eCH0271:dateInfo>
           <eCH0271:CI_Date>
             <eCH0271:date>2026-11-04T00:00:00.0</eCH0271:date>
             <eCH0271:dateType>revision</eCH0271:dateType>
@@ -126,6 +128,8 @@
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualMText>
         </eCH0271:abstract>
+        <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
+        <eCH0271:citation ili:ref="dataset_citation_001"/>
         <eCH0271:defaultLocale>
           <eCH0271:PT_Locale>
             <eCH0271:language>de</eCH0271:language>
@@ -139,20 +143,8 @@
             <eCH0271:basicGeodataLegalLevel>federal</eCH0271:basicGeodataLegalLevel>
           </eCH0271:CHE_MD_BasicGeodataInformation>
         </eCH0271:basicGeodataInformation>
-        <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
-        <eCH0271:citation ili:ref="dataset_citation_001"/>
       </eCH0271:CHE_MD_DataIdentification>
       <eCH0271:CI_Citation ili:tid="dataset_citation_001">
-        <eCH0271:title>
-          <Localisation_V2:MultilingualMText>
-            <Localisation_V2:LocalisedText>
-              <Localisation_V2:LocalisedMText>
-                <Localisation_V2:Language>de</Localisation_V2:Language>
-                <Localisation_V2:Text>swissBOUNDARIES3D</Localisation_V2:Text>
-              </Localisation_V2:LocalisedMText>
-            </Localisation_V2:LocalisedText>
-          </Localisation_V2:MultilingualMText>
-        </eCH0271:title>
         <eCH0271:date>
           <eCH0271:CI_Date>
             <eCH0271:date>2011-01-24T00:00:00.0</eCH0271:date>
@@ -165,6 +157,16 @@
             <eCH0271:dateType>revision</eCH0271:dateType>
           </eCH0271:CI_Date>
         </eCH0271:date>
+        <eCH0271:title>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>de</Localisation_V2:Language>
+                <Localisation_V2:Text>swissBOUNDARIES3D</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271:title>
       </eCH0271:CI_Citation>
       <eCH0271:EX_Extent ili:tid="extent_001">
         <eCH0271:description>
@@ -198,28 +200,6 @@
         <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
       </eCH0271:MD_Distribution>
       <eCH0271:CI_OnlineResource ili:tid="online_resource_001">
-        <eCH0271:linkage>
-          <Localisation_V2:MultilingualUri>
-            <Localisation_V2:LocalisedText>
-              <Localisation_V2:LocalisedUri>
-                <Localisation_V2:Language>de</Localisation_V2:Language>
-                <Localisation_V2:Text>https://www.swisstopo.admin.ch/de/landschaftsmodell-swissboundaries3d</Localisation_V2:Text>
-              </Localisation_V2:LocalisedUri>
-              <Localisation_V2:LocalisedUri>
-                <Localisation_V2:Language>fr</Localisation_V2:Language>
-                <Localisation_V2:Text>https://www.swisstopo.admin.ch/de/landschaftsmodell-swissboundaries3d</Localisation_V2:Text>
-              </Localisation_V2:LocalisedUri>
-              <Localisation_V2:LocalisedUri>
-                <Localisation_V2:Language>it</Localisation_V2:Language>
-                <Localisation_V2:Text>https://www.swisstopo.admin.ch/de/landschaftsmodell-swissboundaries3d</Localisation_V2:Text>
-              </Localisation_V2:LocalisedUri>
-              <Localisation_V2:LocalisedUri>
-                <Localisation_V2:Language>en</Localisation_V2:Language>
-                <Localisation_V2:Text>https://www.swisstopo.admin.ch/de/landschaftsmodell-swissboundaries3d</Localisation_V2:Text>
-              </Localisation_V2:LocalisedUri>
-            </Localisation_V2:LocalisedText>
-          </Localisation_V2:MultilingualUri>
-        </eCH0271:linkage>
         <eCH0271:protocol>WWW:LINK</eCH0271:protocol>
         <eCH0271:description>
           <Localisation_V2:MultilingualMText>
@@ -231,31 +211,37 @@
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualMText>
         </eCH0271:description>
-        <eCH0271:MD_DigitalTransferOptions ili:ref="transfer_options_001"/>
-      </eCH0271:CI_OnlineResource>
-      <eCH0271:CI_OnlineResource ili:tid="online_resource_002">
         <eCH0271:linkage>
           <Localisation_V2:MultilingualUri>
             <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedUri>
                 <Localisation_V2:Language>de</Localisation_V2:Language>
-                <Localisation_V2:Text>https://map.geo.admin.ch/?topic=swisstopo&amp;lang=de&amp;bgLayer=ch.swisstopo.pixelkarte-farbe&amp;catalogNodes=1476&amp;layers=ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill,ch.swisstopo.swissboundaries3d-bezirk-flaeche.fill</Localisation_V2:Text>
+                <Localisation_V2:Text>https://www.swisstopo.admin.ch/de/landschaftsmodell-swissboundaries3d</Localisation_V2:Text>
               </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedUri>
                 <Localisation_V2:Language>fr</Localisation_V2:Language>
-                <Localisation_V2:Text>https://map.geo.admin.ch/?topic=swisstopo&amp;lang=de&amp;bgLayer=ch.swisstopo.pixelkarte-farbe&amp;catalogNodes=1476&amp;layers=ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill,ch.swisstopo.swissboundaries3d-bezirk-flaeche.fill</Localisation_V2:Text>
+                <Localisation_V2:Text>https://www.swisstopo.admin.ch/de/landschaftsmodell-swissboundaries3d</Localisation_V2:Text>
               </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedUri>
                 <Localisation_V2:Language>it</Localisation_V2:Language>
-                <Localisation_V2:Text>https://map.geo.admin.ch/?topic=swisstopo&amp;lang=de&amp;bgLayer=ch.swisstopo.pixelkarte-farbe&amp;catalogNodes=1476&amp;layers=ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill,ch.swisstopo.swissboundaries3d-bezirk-flaeche.fill</Localisation_V2:Text>
+                <Localisation_V2:Text>https://www.swisstopo.admin.ch/de/landschaftsmodell-swissboundaries3d</Localisation_V2:Text>
               </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
               <Localisation_V2:LocalisedUri>
                 <Localisation_V2:Language>en</Localisation_V2:Language>
-                <Localisation_V2:Text>https://map.geo.admin.ch/?topic=swisstopo&amp;lang=de&amp;bgLayer=ch.swisstopo.pixelkarte-farbe&amp;catalogNodes=1476&amp;layers=ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill,ch.swisstopo.swissboundaries3d-bezirk-flaeche.fill</Localisation_V2:Text>
+                <Localisation_V2:Text>https://www.swisstopo.admin.ch/de/landschaftsmodell-swissboundaries3d</Localisation_V2:Text>
               </Localisation_V2:LocalisedUri>
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualUri>
         </eCH0271:linkage>
+        <eCH0271:MD_DigitalTransferOptions ili:ref="transfer_options_001"/>
+      </eCH0271:CI_OnlineResource>
+      <eCH0271:CI_OnlineResource ili:tid="online_resource_002">
         <eCH0271:protocol>CHTOPO:specialised-geoportal</eCH0271:protocol>
         <eCH0271:name>
           <Localisation_V2:MultilingualMText>
@@ -267,6 +253,34 @@
             </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualMText>
         </eCH0271:name>
+        <eCH0271:linkage>
+          <Localisation_V2:MultilingualUri>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>de</Localisation_V2:Language>
+                <Localisation_V2:Text>https://map.geo.admin.ch/?topic=swisstopo&amp;lang=de&amp;bgLayer=ch.swisstopo.pixelkarte-farbe&amp;catalogNodes=1476&amp;layers=ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill,ch.swisstopo.swissboundaries3d-bezirk-flaeche.fill</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>https://map.geo.admin.ch/?topic=swisstopo&amp;lang=de&amp;bgLayer=ch.swisstopo.pixelkarte-farbe&amp;catalogNodes=1476&amp;layers=ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill,ch.swisstopo.swissboundaries3d-bezirk-flaeche.fill</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>it</Localisation_V2:Language>
+                <Localisation_V2:Text>https://map.geo.admin.ch/?topic=swisstopo&amp;lang=de&amp;bgLayer=ch.swisstopo.pixelkarte-farbe&amp;catalogNodes=1476&amp;layers=ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill,ch.swisstopo.swissboundaries3d-bezirk-flaeche.fill</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>en</Localisation_V2:Language>
+                <Localisation_V2:Text>https://map.geo.admin.ch/?topic=swisstopo&amp;lang=de&amp;bgLayer=ch.swisstopo.pixelkarte-farbe&amp;catalogNodes=1476&amp;layers=ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill,ch.swisstopo.swissboundaries3d-bezirk-flaeche.fill</Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualUri>
+        </eCH0271:linkage>
         <eCH0271:MD_DigitalTransferOptions ili:ref="transfer_options_002"/>
       </eCH0271:CI_OnlineResource>
       <eCH0271:LI_Lineage ili:tid="lineage_001">
@@ -305,20 +319,20 @@
         <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
       </eCH0271:MD_Metadatacontact>
       <eCH0271:CI_Responsibilityparty>
-        <eCH0271:party ili:ref="organisation_001"/>
         <eCH0271:CI_Responsibility ili:ref="responsibility_001"/>
+        <eCH0271:party ili:ref="organisation_001"/>
       </eCH0271:CI_Responsibilityparty>
       <eCH0271:MD_MetadatametadataScope>
-        <eCH0271:metadataScope ili:ref="metadataScope_001"/>
         <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
+        <eCH0271:metadataScope ili:ref="metadataScope_001"/>
       </eCH0271:MD_MetadatametadataScope>
       <eCH0271:referenceSystemInfoMD_Metadata>
         <eCH0271:referenceSystemInfo ili:ref="referenceSystem_001"/>
         <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
       </eCH0271:referenceSystemInfoMD_Metadata>
       <eCH0271:EX_ExtentgeographicElement>
-        <eCH0271:geographicElement ili:ref="bbox_001"/>
         <eCH0271:EX_Extent ili:ref="extent_001"/>
+        <eCH0271:geographicElement ili:ref="bbox_001"/>
       </eCH0271:EX_ExtentgeographicElement>
       <eCH0271:MD_IdentificationpointOfContact>
         <eCH0271:pointOfContact ili:ref="responsibility_001"/>
