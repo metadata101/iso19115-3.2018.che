@@ -68,7 +68,7 @@ public class Ech0271XtfToIso19115cheConversionTest {
         String actual = Xml.getString(transformToIsoCompareValidate("eCH0271_links_test"));
 
         assertTrue("individualorganisation member expected", actual.contains("Anna Muster"));
-        assertTrue("CI_ResponsiblePartyparentinfo party must not be an individual", actual.contains("Hans Parentinfo"));
+        assertFalse("CI_ResponsiblePartyparentinfo party must not be an individual", actual.contains("Hans Parentinfo"));
         assertTrue("vertical CRS expected", actual.matches("(?s).*<gex:verticalCRSId>\\s*<mrs:MD_ReferenceSystem>.*EPSG:5728.*</gex:verticalCRSId>.*"));
     }
 

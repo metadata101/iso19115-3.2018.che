@@ -15,7 +15,12 @@
 
   <!-- ================================================================
        CI_Responsibility: role + party
-       Links are resolved with f271:related (any direction / association)
+       Links are resolved with f271:related, restricted to the eCH-0271 roles:
+       - party: CI_Responsibilityparty association (party)
+       - individual: individualorganisation association (individual)
+       - contactInfo / phone / address: reference held by the linked object
+         (CI_ResponsibleParty)
+       - onlineResource: reference held by the online resource (CI_Contact)
        ================================================================ -->
   <xsl:template match="eCH0271:CI_Responsibility" mode="responsibility">
     <cit:CI_Responsibility>
@@ -24,7 +29,7 @@
           <xsl:with-param name="value" select="normalize-space(eCH0271:role)"/>
         </xsl:call-template>
       </cit:role>
-      <xsl:for-each select="f271:related(., ('CHE_CI_Organisation', 'CI_Individual'))">
+      <xsl:for-each select="f271:related(., ('CHE_CI_Organisation', 'CI_Individual'), 'party')">
         <cit:party>
           <xsl:apply-templates select="." mode="party"/>
         </cit:party>
@@ -42,8 +47,8 @@
           <xsl:apply-templates select="eCH0271:name" mode="multilingual-text"/>
         </cit:name>
       </xsl:if>
-      <xsl:apply-templates select="f271:related(., 'CI_Contact')" mode="contact-info"/>
-      <xsl:for-each select="f271:related(., 'CI_Individual')">
+      <xsl:apply-templates select="f271:related(., 'CI_Contact', 'contactInfo', 'CI_ResponsibleParty')" mode="contact-info"/>
+      <xsl:for-each select="f271:related(., 'CI_Individual', 'individual')">
         <cit:individual>
           <xsl:apply-templates select="." mode="party"/>
         </cit:individual>
@@ -67,7 +72,7 @@
           <xsl:apply-templates select="eCH0271:name" mode="multilingual-text"/>
         </cit:name>
       </xsl:if>
-      <xsl:apply-templates select="f271:related(., 'CI_Contact')" mode="contact-info"/>
+      <xsl:apply-templates select="f271:related(., 'CI_Contact', 'contactInfo', 'CI_ResponsibleParty')" mode="contact-info"/>
       <xsl:if test="eCH0271:positionName">
         <cit:positionName>
           <xsl:apply-templates select="eCH0271:positionName" mode="multilingual-text"/>
@@ -82,13 +87,13 @@
   <xsl:template match="eCH0271:CI_Contact" mode="contact-info">
     <cit:contactInfo>
       <cit:CI_Contact>
-        <xsl:apply-templates select="f271:related(., 'CI_Telephone')" mode="phone"/>
-        <xsl:for-each select="f271:related(., 'CI_Address')">
+        <xsl:apply-templates select="f271:related(., 'CI_Telephone', 'phone', 'CI_ResponsibleParty')" mode="phone"/>
+        <xsl:for-each select="f271:related(., 'CI_Address', 'address', 'CI_ResponsibleParty')">
           <cit:address>
             <xsl:apply-templates select="." mode="address"/>
           </cit:address>
         </xsl:for-each>
-        <xsl:for-each select="f271:related(., 'CI_OnlineResource')">
+        <xsl:for-each select="f271:related(., 'CI_OnlineResource', 'onlineResource', 'CI_Contact')">
           <cit:onlineResource>
             <xsl:call-template name="f271:CI_OnlineResource">
               <xsl:with-param name="orRecord" select="."/>

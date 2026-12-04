@@ -73,13 +73,6 @@
               </cit:name>
             </cit:CI_Individual>
           </cit:individual>
-          <cit:individual>
-            <cit:CI_Individual>
-              <cit:name>
-                <gco:CharacterString>Hans Parentinfo</gco:CharacterString>
-              </cit:name>
-            </cit:CI_Individual>
-          </cit:individual>
           <che:organisationAcronym>
             <gco:CharacterString>swisstopo</gco:CharacterString>
           </che:organisationAcronym>
@@ -217,13 +210,6 @@
                 <cit:CI_Individual>
                   <cit:name>
                     <gco:CharacterString>Anna Muster</gco:CharacterString>
-                  </cit:name>
-                </cit:CI_Individual>
-              </cit:individual>
-              <cit:individual>
-                <cit:CI_Individual>
-                  <cit:name>
-                    <gco:CharacterString>Hans Parentinfo</gco:CharacterString>
                   </cit:name>
                 </cit:CI_Individual>
               </cit:individual>
