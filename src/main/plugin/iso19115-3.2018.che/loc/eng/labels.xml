@@ -206,7 +206,7 @@
         <description>Internal Reference</description>
         <condition></condition>
       </element>
-      <element name="che:legislatiogit comnAcronym">
+      <element name="che:legislationAcronym">
         <label>Legislation Acronym</label>
         <description>Legislation Acronym</description>
         <condition></condition>
