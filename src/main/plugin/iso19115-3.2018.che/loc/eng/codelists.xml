@@ -1386,7 +1386,7 @@
       <code>patent</code>
       <label>Patent</label>
       <description>Government has granted exclusive right to make, sell, use or
-        license an invention or discovery
+        licence an invention or discovery
       </description>
     </entry>
     <entry>
@@ -1403,8 +1403,8 @@
       </description>
     </entry>
     <entry>
-      <code>license</code>
-      <label>License</label>
+      <code>licence</code>
+      <label>Licence</label>
       <description>Formal permission to do something</description>
     </entry>
     <entry>
