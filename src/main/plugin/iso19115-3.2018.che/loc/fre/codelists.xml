@@ -1262,7 +1262,7 @@
       <description>Nom, symbole ou autre dispositif identifiant un produit, enregistré officiellement et limité légalement à l’utilisation du propriétaire ou du fabricant</description>
     </entry>
     <entry>
-      <code>license</code>
+      <code>licence</code>
       <label>Licence</label>
       <description>Autorisation formelle de réaliser quelque chose</description>
     </entry>
