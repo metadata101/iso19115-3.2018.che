@@ -23,6 +23,7 @@
 
 package org.fao.geonet.schemas;
 
+import org.fao.geonet.schema.iso19115_3_2018_che.ISO19115_3_2018Namespaces;
 import org.fao.geonet.schema.iso19115_3_2018_che.ISO19115_3_2018SchemaPlugin;
 import org.fao.geonet.utils.Xml;
 import org.jdom.Element;
@@ -115,7 +116,7 @@ public class PublicationDateAddProcessTest extends XslProcessFromGnSiteTest {
 
         // Add another publication date manually at metadata level (mdb:dateInfo).
         // The transformed root element is mdb:MD_Metadata.
-        midElement.addContent(newDateInfo(midElement.getNamespace(), "publication", "2021-01-01"));
+        midElement.addContent(newDateInfo(ISO19115_3_2018Namespaces.MDB, "publication", "2021-01-01"));
 
         String midStringWithTwo = Xml.getString(midElement);
         assertThat(
@@ -148,7 +149,7 @@ public class PublicationDateAddProcessTest extends XslProcessFromGnSiteTest {
 
         // Add a metadata date with a CI_DateTypeCode that has no codeListValue attribute.
         // The loaded root element is mdb:MD_Metadata.
-        inputElement.addContent(newDateInfo(inputElement.getNamespace(), null, "2019-05-05"));
+        inputElement.addContent(newDateInfo(ISO19115_3_2018Namespaces.MDB, null, "2019-05-05"));
 
         String inputString = Xml.getString(inputElement);
         assertThat(

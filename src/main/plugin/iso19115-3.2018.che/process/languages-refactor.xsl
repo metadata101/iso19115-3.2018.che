@@ -13,13 +13,13 @@
 
   <!-- eg. fre -->
   <xsl:param name="defaultLanguage"
-             select="/mdb:MD_Metadata/mdb:defaultLocale/*/lan:language/*/@codeListValue"
+             select="/*/mdb:defaultLocale/*/lan:language/*/@codeListValue"
              as="xs:string"/>
 
   <!-- A CSV list of ISO3 letter code or "none" to drop them. -->
   <!-- eg. fre,spa,ger -->
   <xsl:param name="others"
-             select="string-join(/mdb:MD_Metadata/mdb:otherLocale/*/lan:language/*/@codeListValue[. != ''], ',')"
+             select="string-join(/*/mdb:otherLocale/*/lan:language/*/@codeListValue[. != ''], ',')"
              as="xs:string?"/>
 
   <xsl:param name="characterSet" select="'utf8'" as="xs:string?"/>
@@ -32,7 +32,7 @@
   See ISO19139-to-ISO19115-3-2018-with-languages-refactor.xsl
   It would be better maybe to be able to chain processing? -->
   <xsl:variable name="previousDefaultLanguage"
-                select="/mdb:MD_Metadata/mdb:defaultLocale/*/lan:language/*/@codeListValue
+                select="/*/mdb:defaultLocale/*/lan:language/*/@codeListValue
                         |/gmd:MD_Metadata/gmd:language/*/@codeListValue"
                 as="xs:string"/>
 

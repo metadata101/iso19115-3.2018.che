@@ -23,6 +23,7 @@
 
 package org.fao.geonet.schemas;
 
+import org.fao.geonet.schema.iso19115_3_2018_che.ISO19115_3_2018Namespaces;
 import org.fao.geonet.schema.iso19115_3_2018_che.ISO19115_3_2018SchemaPlugin;
 import org.fao.geonet.utils.Xml;
 import org.jdom.Element;
@@ -53,7 +54,7 @@ public class PublicationDateRemoveProcessTest extends XslProcessFromGnSiteTest {
         Namespace gco = Namespace.getNamespace("gco", "http://standards.iso.org/iso/19115/-3/gco/1.0");
 
         // Add a metadata-level publication date (mdb:dateInfo). The loaded root is mdb:MD_Metadata.
-        Element dateInfo = new Element("dateInfo", inputElement.getNamespace());
+        Element dateInfo = new Element("dateInfo", ISO19115_3_2018Namespaces.MDB);
         Element ciDate = new Element("CI_Date", cit);
         Element dateEl = new Element("date", cit);
         Element date = new Element("Date", gco).setText("2026-07-02");

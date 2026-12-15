@@ -40,7 +40,7 @@
     <xsl:apply-templates select="*[1]"/>
   </xsl:template>
 
-  <xsl:template match="mdb:MD_Metadata/mdb:dateInfo"/>
+  <xsl:template match="mdb:MD_Metadata/mdb:dateInfo|*[@gco:isoType='mdb:MD_Metadata']/mdb:dateInfo"/>
 
   <!-- Remove DOI identifiers -->
   <xsl:template match="cit:identifier[

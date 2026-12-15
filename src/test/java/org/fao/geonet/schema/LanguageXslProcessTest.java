@@ -46,17 +46,17 @@ public class LanguageXslProcessTest extends XslProcessFromGnSiteTest {
     }
 
     private static final String XPATH_MAIN_LANGUAGE =
-        "/mdb:MD_Metadata/mdb:defaultLocale/*/lan:language/*/@codeListValue";
+        "/*/mdb:defaultLocale/*/lan:language/*/@codeListValue";
     private static final String XPATH_OTHER_LANGUAGE =
-        "/mdb:MD_Metadata/mdb:otherLocale[%d]/*/lan:language/*/@codeListValue";
+        "/*/mdb:otherLocale[%d]/*/lan:language/*/@codeListValue";
     private static final String XPATH_COUNT_ELEMENTS =
         "count(//*)";
     private static final String XPATH_COUNT_LOCALISED =
         "count(//lan:LocalisedCharacterString)";
     private static final String XPATH_MAIN_TITLE =
-        "/mdb:MD_Metadata/mdb:identificationInfo/*/mri:citation/*/cit:title/gco:CharacterString";
+        "/*/mdb:identificationInfo/*/mri:citation/*/cit:title/gco:CharacterString";
     private static final String XPATH_TITLE_TRANSLATION =
-        "/mdb:MD_Metadata/mdb:identificationInfo/*/mri:citation/*/cit:title/*/lan:textGroup[%d]/lan:LocalisedCharacterString";
+        "/*/mdb:identificationInfo/*/mri:citation/*/cit:title/*/lan:textGroup[%d]/lan:LocalisedCharacterString";
 
     @Test
     public void testSetDefaultLanguage() throws Exception {

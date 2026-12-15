@@ -36,7 +36,7 @@ Stylesheet used to add a publication date of a metadata record.
   <!-- The publication date  -->
   <xsl:param name="publicationDate"/>
 
-  <xsl:template match="mdb:MD_Metadata">
+  <xsl:template match="mdb:MD_Metadata|*[@gco:isoType='mdb:MD_Metadata']">
     <xsl:copy>
       <xsl:copy-of select="@*"/>
       <xsl:copy-of

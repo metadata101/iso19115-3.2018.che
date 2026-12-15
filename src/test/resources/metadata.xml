@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mdb:MD_Metadata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<che:CHE_MD_Metadata
+                 gco:isoType="mdb:MD_Metadata"
+                 xmlns:che="http://geocat.ch/che"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                  xmlns:cat="http://standards.iso.org/iso/19115/-3/cat/1.0"
                  xmlns:cit="http://standards.iso.org/iso/19115/-3/cit/2.0"
                  xmlns:gcx="http://standards.iso.org/iso/19115/-3/gcx/1.0"
@@ -366,4 +369,4 @@
       </mrl:scope>
     </mrl:LI_Lineage>
   </mdb:resourceLineage>
-</mdb:MD_Metadata>
+</che:CHE_MD_Metadata>
