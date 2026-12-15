@@ -319,35 +319,28 @@
         <xsl:copy-of select="gn-fn-index:add-codelist-field(
                                   $fieldName, ., $allLanguages)"/>
 
-          <xsl:if test="exists(current-group()[parent::che:basicGeodataType]) or
-                        exists(current-group()[parent::che:basicGeodataLegalLevel and
-                          not(exists(ancestor::che:CHE_MD_BasicGeodataInformation/
-                              che:basicGeodataType/*/@codeListValue[. != '']))])">
-            <xsl:for-each-group
-              select="(current-group()[parent::che:basicGeodataType] |
-                       current-group()[parent::che:basicGeodataLegalLevel and
-                         not(exists(ancestor::che:CHE_MD_BasicGeodataInformation/
-                             che:basicGeodataType/*/@codeListValue[. != '']))])
-                       /ancestor::che:CHE_MD_BasicGeodataInformation/
-                       che:basicGeodataID/gco:CharacterString[normalize-space(.) != '']"
-              group-by="normalize-space(.)">
-              <cl_basicGeodataId type="object">
-                <xsl:value-of select="concat('{&quot;key&quot;:&quot;', util:escapeForJson(current-grouping-key()), '&quot;}')"/>
-              </cl_basicGeodataId>
-            </xsl:for-each-group>
-          </xsl:if>
+        <xsl:for-each-group
+          select="(current-group()[parent::che:basicGeodataType] |
+                   current-group()[parent::che:basicGeodataLegalLevel and
+                     not(exists(ancestor::che:CHE_MD_BasicGeodataInformation/
+                         che:basicGeodataType/*/@codeListValue[. != '']))])
+                   /ancestor::che:CHE_MD_BasicGeodataInformation/
+                   che:basicGeodataID/gco:CharacterString[normalize-space(.) != '']"
+          group-by="normalize-space(.)">
+          <cl_basicGeodataId type="object">
+            <xsl:value-of select="concat('{&quot;key&quot;:&quot;', util:escapeForJson(current-grouping-key()), '&quot;}')"/>
+          </cl_basicGeodataId>
+        </xsl:for-each-group>
 
-          <xsl:if test="exists(current-group()[parent::che:legislationType])">
-            <xsl:for-each-group
-              select="current-group()[parent::che:legislationType]/
-                      ancestor::che:CHE_MD_Legislation/
-                      che:internalReference/*[self::gco:CharacterString or self::gcx:Anchor][normalize-space(.) != '']"
-              group-by="normalize-space(.)">
-              <cl_legislationInternalReference type="object">
-                <xsl:value-of select="concat('{&quot;key&quot;:&quot;', util:escapeForJson(current-grouping-key()), '&quot;}')"/>
-              </cl_legislationInternalReference>
-            </xsl:for-each-group>
-          </xsl:if>
+        <xsl:for-each-group
+          select="current-group()[parent::che:legislationType]/
+                  ancestor::che:CHE_MD_Legislation/
+                  che:internalReference/*[self::gco:CharacterString or self::gcx:Anchor][normalize-space(.) != '']"
+          group-by="normalize-space(.)">
+          <cl_legislationInternalReference type="object">
+            <xsl:value-of select="concat('{&quot;key&quot;:&quot;', util:escapeForJson(current-grouping-key()), '&quot;}')"/>
+          </cl_legislationInternalReference>
+        </xsl:for-each-group>
         </xsl:for-each-group>
 
 
