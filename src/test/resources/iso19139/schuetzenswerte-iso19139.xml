@@ -20,11 +20,45 @@
       <gmd:individualName>
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Marcia Haldemann</gco:CharacterString>
       </gmd:individualName>
-      <gmd:organisationName>
+      <gmd:organisationName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Bundesamt für Kultur - ISOS</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">Bundesamt für Kultur - ISOS</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">Office fédéral de la culture - ISOS</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#IT">Ufficio federale della cultura - ISOS</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#EN">Federal Office of Culture - ISOS</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#RM">Bundesamt für Kultur - ISOS</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:organisationName>
-      <gmd:positionName>
+      <gmd:positionName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Sektion Baukultur</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">Sektion Baukultur</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">Section Culture du bâti</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#IT">Sezione Cultura della costruzione</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#EN">Section Baukultur</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#RM">Secziun Cultura da construcsziun</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:positionName>
       <gmd:contactInfo>
         <gmd:CI_Contact>
@@ -225,7 +259,7 @@
           </gmd:otherCitationDetails>
         </gmd:CI_Citation>
       </gmd:citation>
-      <gmd:abstract>
+      <gmd:abstract xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Das Bundesinventar der schützenswerten Ortsbilder der Schweiz von nationaler Bedeutung (ISOS) bezeichnet die wertvollsten, landesweit bedeutenden Ortsbilder und dokumentiert sie.
 Die Arbeiten am ISOS begannen 1973 mit der Entwicklung einer für die Inventarisierung von Ortsbildern geeigneten Methode –  der ISOS-Methode. Im Jahr 2016 hat das Bundesamt für Kultur (BAK) diese Methode aktualisiert und die Darstellung des Bundesinventars an die GIS-Technologie angepasst. Die ursprüngliche Methode (ISOS I) und die angepasste Methode (ISOS II) beruhen auf denselben Grundprinzipien und Regeln. 
 Dieses  Portal präsentiert die ISOS-Aufnahmen, die zurzeit in Kraft sind. Es gibt zwei Arten von Daten:
@@ -240,20 +274,151 @@ Die Fotos sind ab dem Massstab 1: 50'000 zu sehen.
 Alle ISOS-Daten (Pläne, Texte, Fotos) sind geistiges Eigentum der Bundesregierung (© BAK, Bern)
 
 Für detaillierte Informationen zum ISOS siehe www.isos.ch.</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">Das Bundesinventar der schützenswerten Ortsbilder der Schweiz von nationaler Bedeutung (ISOS) bezeichnet die wertvollsten, landesweit bedeutenden Ortsbilder und dokumentiert sie.
+Die Arbeiten am ISOS begannen 1973 mit der Entwicklung einer für die Inventarisierung von Ortsbildern geeigneten Methode –  der ISOS-Methode. Im Jahr 2016 hat das Bundesamt für Kultur (BAK) diese Methode aktualisiert und die Darstellung des Bundesinventars an die GIS-Technologie angepasst. Die ursprüngliche Methode (ISOS I) und die angepasste Methode (ISOS II) beruhen auf denselben Grundprinzipien und Regeln. 
+Dieses  Portal präsentiert die ISOS-Aufnahmen, die zurzeit in Kraft sind. Es gibt zwei Arten von Daten:
+1. die nach Methode ISOS I erarbeiteten Aufnahmen, die lediglich als PDF verfügbar sind;
+2. die nach Methode ISOS II erarbeiteten Aufnahmen, die als PDF und vektorielle Geodaten verfügbar sind. Bitte beachten Sie: Nur die PDF sind rechtsgültig. Die Geodaten dienen lediglich der Information. Ihr Detaillierungsgrad nimmt mit wachsendem Massstab zu. 
+Das ISOS wird zurzeit revidiert. Die Revision erfolgt etappenweise. Folglich werden während einer gewissen Zeit Aufnahmen, die nach der Methode ISOS I erarbeitet wurden, und Aufnahmen, die mit der Methode ISOS II erstellt wurden, auf diesem Portal koexistieren. Nach Abschluss der Revision in der ganzen Schweiz werden nur noch Aufnahmen verfügbar sein, die nach der Methode ISOS II erarbeitet wurden.
+
+Dieser Layer präsentiert die Fotos zu den nach der Methode ISOS II aktualisierten Aufnahmen. Er wird jährlich aktualisiert. Die beste Übersichtlichkeit der Informationen wird erreicht, wenn er über dem Layer "Ortsbildaufnahmen" liegt. 
+
+Die Fotos sind ab dem Massstab 1: 50'000 zu sehen. 
+
+Alle ISOS-Daten (Pläne, Texte, Fotos) sind geistiges Eigentum der Bundesregierung (© BAK, Bern)
+
+Für detaillierte Informationen zum ISOS siehe www.isos.ch.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">L’Inventaire fédéral des sites construits d’importance nationale à protéger en Suisse (ISOS) recense les sites construits les plus précieux et les plus importants du pays et les documente. 
+Les travaux relatifs à l’Inventaire ISOS ont commencé en 1973 avec le développement d’une méthode appropriée au recensement des sites construits – la méthode ISOS. En 2016, l’Office fédéral de la culture (OFC) a actualisé cette méthode et a adapté la présentation de l'Inventaire fédéral aux technologies SIG. La méthode originelle (ISOS I) et la méthode adaptée (ISOS II) reposent sur les mêmes principes et les mêmes règles de base.
+Le présent portail présente les relevés ISOS actuellement en vigueur. Ces derniers se composent de deux types de données: 
+1. les relevés élaborés selon la méthode ISOS I, uniquement disponibles sous forme de PDF;
+2. les relevés établis selon la méthode ISOS II, disponibles sous forme de PDF et de géodonnées vectorielles. Attention: seuls les PDFs ont  valeur légale. Les géodonnées ont uniquement une valeur informative. Leur degré de détail augmente avec l'échelle. 
+L'ISOS est actuellement en cours de révision. Cette révision s’effectue par étapes. Pendant un certain temps, les relevés élaborés selon la méthode ISOS I et les relevés établis selon la méthode ISOS II coexisteront donc sur le géoportail. Une fois l’ISOS révisé dans toute la Suisse, seuls les relevés établis selon la méthode ISOS II seront disponibles. 
+
+Cette couche présente les photos des sites actualisés selon la méthode ISOS II. Elle est mise à jour une fois par année. Pour une lisibilité optimale des informations, il est conseillé de la placer au-dessus de la couche "relevés de sites". 
+
+Les photos sont visibles à partir de l'échelle 1 : 50'000.  
+
+Toutes les données ISOS (plans, textes, photos) sont la propriété intellectuelle du gouvernement fédéral (© OFC, Berne ).
+
+Pour des informations détaillées sur l'ISOS, voir www.isos.ch.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#IT">L’Inventario federale degli insediamenti svizzeri da proteggere d’importanza nazionale (ISOS) rileva e documenta gli insediamenti di maggior valore  e importanza del paese. 
+L’avvio dei lavori per l’allestimento dell’ISOS risale al 1973 con lo sviluppo di un metodo adeguato per l’inventariazione di insediamenti – il metodo ISOS. Nel 2016, l'Ufficio federale della cultura (UFC) ha rielaborato tale metodo e adeguato la rappresentazione dell'Inventario federale alle tecnologie GIS. Il metodo originario (ISOS I) e il suo aggiornamento (ISOS II) hanno gli stessi principi e le stesse regole di base.
+Questo portale presenta i rilevamenti ISOS attualmente in vigore che consistono in due tipi di dati: 
+1. rilevamenti allestiti secondo il metodo ISOS I, disponibili unicamente sotto forma di PDF
+2. rilevamenti allestiti secondo il metodo ISOS II, disponibili sotto forma di  PDF e di geodati vettoriali. Attenzione: solo i PDF hanno forza giuridica. I geodati sono a solo titolo informativo. Il loro livello di dettaglio cresce con l'aumentare della scala di rappresentazione.
+Attualmente, l'ISOS è in fase di revisione che avviene per tappe. Di conseguenza, per un certo periodo di tempo, i rilevamenti elaborati secondo il metodo ISOS I e i rilevamenti allestiti secondo il metodo ISOS II coesisteranno su questo portale. Una volta che l'ISOS sarà stato rivisto in tutta la Svizzera, saranno disponibili solo i rilevamenti realizzati secondo il metodo ISOS II.
+
+Questo livello presenta le foto relative ai rilevamenti degli insediamenti aggiornati secondo il metodo ISOS II. Sarà aggiornato una volta all'anno. Per una leggibilità ottimale delle informazioni è consigliabile porlo al di sopra del livello "rilevamenti degli insediamenti". 
+
+Le foto sono visibili dalla scala 1 : 50'000. 
+
+Tutti i dati ISOS (piani, testi, foto) sono proprietà intellettuale della Confederazione (© UFC, Berna).
+
+Per informazioni approfondite sull'ISOS, si vada su www.isos.ch.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#EN">The Inventory of Swiss Heritage Sites (ISOS) designates and documents the most valuable sites of national importance.
+Work on the ISOS began in 1973 with the development of a suitable method for cataloguing sites – the ISOS method. In 2016, the Federal Office of Culture (FOC) updated this method and adapted the presentation of the inventory in line with GIS technology. The original method (ISOS I) and the adapted method (ISOS II) are based on the same basic principles and rules. 
+This portal presents the ISOS site records currently in use. There are two kinds of data:
+1. the site records prepared using the ISOS I method, which are only available as PDFs;
+2. the site records updated using the ISOS II method, which are available as PDFs and geodata. Please be aware that only the PDFs are legally valid. The geodata are for information purposes only. The level of detail increases as the scale increases. 
+The ISOS is currently being revised and the revision is taking place in stages. This means that for a certain period of time, site records compiled using the ISOS I method and those updated using the ISOS II method will coexist on this portal. Once the revision for the whole of Switzerland has been completed, only the site records compiled using the ISOS II method will be available.
+
+This layer presents the photos for the site records updated using the ISOS II method. It is updated once a year. The information is clearest when this layer is placed over the “site records” layer. 
+
+The photos can be viewed from a scale of 1: 50,000. 
+
+All ISOS data (plans, texts, photos) are the intellectual property of the Swiss federal government (© FOC, Bern).
+
+For detailed information on ISOS, see www.isos.ch.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#RM">L'Inventari federal dals lieus svizzers d'impurtanza naziunala degns da protecziun (ISOS) designescha e documentescha ils lieus impurtants ils pli prezius da la Svizra. Las lavurs vi dal ISOS han cumenzà l'onn 1973 cun sviluppar ina metoda ch'è adattada per inventarisar lieus – la metoda ISOS. L'onn 2016 ha l'Uffizi federal da cultura (UFC) actualisà questa metoda ed adattà la preschentaziun da l'Inventari federal a la tecnologia SIG. La metoda oriunda (ISOS I) e la metoda adattada (ISOS II) sa basan sin ils medems princips fundamentals e sin las medemas reglas. 
+Quest portal preschenta ils relevaments ISOS ch'èn actualmain en vigur. I dat duas sorts da datas: 
+1. ils relevaments elavurads tenor la metoda ISOS I ch'èn disponibels mo sco PDF; 
+2. ils relevaments actualisads tenor la metoda ISOS II ch'èn disponibels sco PDF e sco geodatas. Resguardai per plaschair: mo ils documents da PDF han valur legala. Las geodatas servan mo a l'infurmaziun. Il grad da precisaziun s'augmenta cun la scala che crescha.  Actualmain vegn il ISOS revedì. La revisiun vegn fatga en etappas. Durant in tschert temp vegnan pia a coexister sin quest portal relevaments ch'èn vegnids fatgs tenor la metoda ISOS I, e  relevaments ch'èn vegnids actualisads cun la metoda ISOS II. Cura che la revisiun è terminada en tut la Svizra, vegnan ad esser disponibels mo pli relevaments ch'èn vegnids elavurads tenor la metoda ISOS II. 
+
+Quest layer preschenta las fotografias dals relevaments actualisads tenor la metoda ISOS II. El vegn actualisà mintga onn. La meglra survesaivladad da las infurmaziuns vegn cuntanschida, sch'il layer sa chatta sur il layer "Relevaments da lieus". 
+
+Las fotografias vegnan preschentadas en la scala 1:50'000. 
+
+Tut las datas ISOS (plans, texts, fotografias) èn la proprietad intellectuala da la Regenza federala (© UFC, Berna). 
+
+Per infurmaziuns detagliadas davart il ISOS guardar www.isos.ch.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:abstract>
-      <gmd:purpose>
+      <gmd:purpose xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Gemäss Artikel 78 der Bundesverfassung ist der Bund verpflichtet, bei der Erfüllung seiner Aufgaben Rücksicht auf die Anliegen des Natur- und Heimatschutzes zu nehmen. "Er schont Landschaften, Ortsbilder, geschichtliche Stätten sowie Natur- und Kulturdenkmäler; er erhält sie ungeschmälert, wenn das öffentliche Interesse es gebietet". Um diese Pflicht, die Interessenabwägung zwischen dem Natur- und Heimatschutz und den vielfältigen Aufgaben des Bundes, seiner Anstalten und Betriebe sachgerecht wahrnehmen zu können, wird als eine Entscheidgrundlage das ISOS erarbeitet.</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">Gemäss Artikel 78 der Bundesverfassung ist der Bund verpflichtet, bei der Erfüllung seiner Aufgaben Rücksicht auf die Anliegen des Natur- und Heimatschutzes zu nehmen. "Er schont Landschaften, Ortsbilder, geschichtliche Stätten sowie Natur- und Kulturdenkmäler; er erhält sie ungeschmälert, wenn das öffentliche Interesse es gebietet". Um diese Pflicht, die Interessenabwägung zwischen dem Natur- und Heimatschutz und den vielfältigen Aufgaben des Bundes, seiner Anstalten und Betriebe sachgerecht wahrnehmen zu können, wird als eine Entscheidgrundlage das ISOS erarbeitet.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">Selon l'art. 78 de la Constitution fédérale, la protection de la nature et du patrimoine fait partie des tâches de la Confédération: "Elle ménage les paysages, la physionomie des localités, les sites historiques et les monuments naturels et culturels; elle les conserve dans leur intégralité si l'intérêt public l'exige". Pour faciliter l'accomplissement de cette tâche et trouver l'équilibre à maintenir entre les nouvelles installations et les intérêts de la protection de la nature et du patrimoine, l'ISOS est établi comme base de décision.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#IT">In base all'articolo 78 della Costituzione "Nell'adempimento dei suoi compiti, la Confederazione prende in considerazione gli obiettivi della protezione della natura e del paesaggio. Ha cura dei paesaggi, dei siti caratteristici, dei luoghi storici nonché dei monumenti naturali e culturali; quando l'interesse pubblico lo richieda, li conserva integri". Per fare meglio fronte a tale compito, e per potere decidere al meglio, nel delicato equilibrio tra esigenza di protezione della natura e del paesaggio da un lato e necessità di realizzazione di opere e lavori da parte della Confederazione, dei suoi enti e istituzioni dall'altro, viene elaborato l'Inventario.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#EN">According to Article 78 of the Federal Constitution, the Confederation is obliged to take account of concerns for the protection of natural and cultural heritage in the fulfilment of its duties. “It shall protect the countryside and places of architectural, historical, natural or cultural interest; it shall preserve such places intact if required to do so in the public interest”. In order to be able to properly fulfil this duty of balancing the interests of the protection of natural and cultural heritage with the diverse duties of the Confederation, its institutions and enterprises, the ISOS is being developed as a basis for decision-making.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#RM">Tenor l'art. 78 da la Constituziun federala è la Confederaziun obligada – ademplind sias incumbensas – da resguardar ils interess da la protecziun da la natira e da la patria. "Ella ha quità da cuntradas, da maletgs dal lieu, da lieus istorics sco er da monuments da natira e da cultura; ella mantegna quels en lur furma integrala, sche l'interess public pretenda quai". Per pudair observar adequatamain questa obligaziun – la consideraziun dals interess tranter la protecziun da la natira e da la patria e las incumbensas multifaras da la Confederaziun, da ses instituts e da ses manaschis – vegn elavurà il ISOS sco ina da las basas da decisiun.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:purpose>
       <gmd:pointOfContact>
         <gmd:CI_ResponsibleParty>
           <gmd:individualName>
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Marcia Haldemann</gco:CharacterString>
           </gmd:individualName>
-          <gmd:organisationName>
+          <gmd:organisationName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Bundesamt für Kultur - ISOS</gco:CharacterString>
+            <gmd:PT_FreeText>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#DE">Bundesamt für Kultur - ISOS</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#FR">Office fédéral de la culture - ISOS</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#IT">Ufficio federale della cultura - ISOS</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#EN">Federal Office of Culture - ISOS</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#RM">Bundesamt für Kultur - ISOS</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+            </gmd:PT_FreeText>
           </gmd:organisationName>
-          <gmd:positionName>
+          <gmd:positionName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Sektion Baukultur</gco:CharacterString>
+            <gmd:PT_FreeText>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#DE">Sektion Baukultur</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#FR">Section Culture du bâti</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#IT">Sezione Cultura della costruzione</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#EN">Section Baukultur</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#RM">Secziun Cultura da construcsziun</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+            </gmd:PT_FreeText>
           </gmd:positionName>
           <gmd:contactInfo>
             <gmd:CI_Contact>
@@ -302,11 +467,42 @@ Für detaillierte Informationen zum ISOS siehe www.isos.ch.</gco:CharacterString
       </gmd:pointOfContact>
       <gmd:pointOfContact>
         <gmd:CI_ResponsibleParty>
-          <gmd:organisationName>
+          <gmd:organisationName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Bundesamt für Kultur</gco:CharacterString>
+            <gmd:PT_FreeText>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#DE">Bundesamt für Kultur</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#FR">Office fédéral de la culture</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#IT">Ufficio federale della cultura</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#EN">Federal Office of Culture</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#RM">Bundesamt für Kultur</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+            </gmd:PT_FreeText>
           </gmd:organisationName>
-          <gmd:positionName>
+          <gmd:positionName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Kontakt</gco:CharacterString>
+            <gmd:PT_FreeText>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#DE">Kontakt</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#FR">Contact</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#IT">Contatto</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#EN">Contact</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+            </gmd:PT_FreeText>
           </gmd:positionName>
           <gmd:contactInfo>
             <gmd:CI_Contact>
@@ -788,12 +984,6 @@ Für detaillierte Informationen zum ISOS siehe www.isos.ch.</gco:CharacterString
       <gmd:language>
         <gmd:LanguageCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#LanguageCode" codeListValue="ita">ita</gmd:LanguageCode>
       </gmd:language>
-      <gmd:characterSet>
-        <gmd:MD_CharacterSetCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_CharacterSetCode" codeListValue="utf8">utf8</gmd:MD_CharacterSetCode>
-      </gmd:characterSet>
-      <gmd:characterSet>
-        <gmd:MD_CharacterSetCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_CharacterSetCode" codeListValue="utf8">utf8</gmd:MD_CharacterSetCode>
-      </gmd:characterSet>
       <gmd:characterSet>
         <gmd:MD_CharacterSetCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_CharacterSetCode" codeListValue="utf8">utf8</gmd:MD_CharacterSetCode>
       </gmd:characterSet>

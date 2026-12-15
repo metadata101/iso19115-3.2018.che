@@ -17,11 +17,27 @@
       <gmd:individualName>
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Benoît Michel</gco:CharacterString>
       </gmd:individualName>
-      <gmd:organisationName>
+      <gmd:organisationName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Service de la sécurité alimentaire et des affaires vétérinaires</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">Service de la sécurité alimentaire et des affaires vétérinaires</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">Amt für Lebensmittelsicherheit und Veterinärwesen</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:organisationName>
-      <gmd:positionName>
+      <gmd:positionName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Inspecteur cantonal des denrées alimentaires</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">Inspecteur cantonal des denrées alimentaires</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">Kantonaler Lebensmittelinspektor</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:positionName>
       <gmd:contactInfo>
         <gmd:CI_Contact>
@@ -127,8 +143,13 @@
           </gmd:date>
         </gmd:CI_Citation>
       </gmd:citation>
-      <gmd:abstract>
+      <gmd:abstract xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Cette donnée recense les adresses de cabinets vétérinaires. Elle sert actuellement de base à la création de la donnée "Vétérinaires de contact pour le piétin". À l'avenir, elle sera enrichie avec d'autres cabinets vétérinaires du canton.</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">Cette donnée recense les adresses de cabinets vétérinaires. Elle sert actuellement de base à la création de la donnée "Vétérinaires de contact pour le piétin". À l'avenir, elle sera enrichie avec d'autres cabinets vétérinaires du canton.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:abstract>
       <gmd:status>
         <gmd:MD_ProgressCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ProgressCode" codeListValue="onGoing">onGoing</gmd:MD_ProgressCode>
@@ -138,11 +159,27 @@
           <gmd:individualName>
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Benoît Michel</gco:CharacterString>
           </gmd:individualName>
-          <gmd:organisationName>
+          <gmd:organisationName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Service de la sécurité alimentaire et des affaires vétérinaires</gco:CharacterString>
+            <gmd:PT_FreeText>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#FR">Service de la sécurité alimentaire et des affaires vétérinaires</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#DE">Amt für Lebensmittelsicherheit und Veterinärwesen</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+            </gmd:PT_FreeText>
           </gmd:organisationName>
-          <gmd:positionName>
+          <gmd:positionName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Inspecteur cantonal des denrées alimentaires</gco:CharacterString>
+            <gmd:PT_FreeText>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#FR">Inspecteur cantonal des denrées alimentaires</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#DE">Kantonaler Lebensmittelinspektor</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+            </gmd:PT_FreeText>
           </gmd:positionName>
           <gmd:contactInfo>
             <gmd:CI_Contact>
@@ -309,8 +346,16 @@
       <gmd:topicCategory>
         <gmd:MD_TopicCategoryCode>farming</gmd:MD_TopicCategoryCode>
       </gmd:topicCategory>
-      <gmd:environmentDescription>
+      <gmd:environmentDescription xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">SAV5001P_CABINET_VETERINAIRE</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">SAV5001P_CABINET_VETERINAIRE</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">SAV1010P_PLAGE_QUALITE, SAV1011V_PLAGE_QUALITE_AEE, SAV1012V_OUI_NON, SAV1013V_CLASSE_QUALITE</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:environmentDescription>
       <gmd:extent xmlns:xlink="http://www.w3.org/1999/xlink" xlink:show="embed">
         <gmd:EX_Extent>
@@ -495,8 +540,13 @@
       </gmd:scope>
       <gmd:lineage>
         <gmd:LI_Lineage>
-          <gmd:statement>
+          <gmd:statement xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Relevés annuels et analyses effectuées par les collaborateurs du LC</gco:CharacterString>
+            <gmd:PT_FreeText>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#FR">Relevés annuels et analyses effectuées par les collaborateurs du LC</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+            </gmd:PT_FreeText>
           </gmd:statement>
         </gmd:LI_Lineage>
       </gmd:lineage>

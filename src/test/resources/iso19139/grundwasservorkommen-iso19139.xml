@@ -17,8 +17,22 @@
   </gmd:hierarchyLevelName>
   <gmd:contact>
     <gmd:CI_ResponsibleParty>
-      <gmd:organisationName>
+      <gmd:organisationName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">KGK-CGC</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">KGK-CGC</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">KGK-CGC</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#EN">KGK-CGC</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#IT">KGK-CGC</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:organisationName>
       <gmd:contactInfo>
         <gmd:CI_Contact>
@@ -134,13 +148,40 @@
           </gmd:date>
         </gmd:CI_Citation>
       </gmd:citation>
-      <gmd:abstract>
+      <gmd:abstract xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Das Angebot bildet die Ausdehnung und Mächtigkeit der Grundwasservorkommen im Lockergestein und im Festgestein ab. Ergänzend werden Isohypsen, Quellhorizonte und undurchlässige Deckschichten dargestellt. Die Daten basieren auf dem MGDM Grundwasservorkommen (ID 139.1, Version 2.0).</gco:CharacterString>
+        <srv:PT_FreeText>
+          <srv:textGroup>
+            <srv:LocalisedCharacterString locale="#DE">Das Angebot bildet die Ausdehnung und Mächtigkeit der Grundwasservorkommen im Lockergestein und im Festgestein ab. Ergänzend werden Isohypsen, Quellhorizonte und undurchlässige Deckschichten dargestellt. Die Daten basieren auf dem MGDM Grundwasservorkommen (ID 139.1, Version 2.0).</srv:LocalisedCharacterString>
+          </srv:textGroup>
+          <srv:textGroup>
+            <srv:LocalisedCharacterString locale="#FR">L’offerta mostra l'estensione e lo spessore delle falde freatiche in materiale sciolto e in rocce coerenti. Sono indicati anche le isoipse, gli orizzonti sorgivi e gli strati di copertura poco permeabili. I dati si basano sulle MGDM Falde freatiche (ID 139.1, versione 2.0).</srv:LocalisedCharacterString>
+          </srv:textGroup>
+          <srv:textGroup>
+            <srv:LocalisedCharacterString locale="#IT">In questa offerta sono presentati gli inventari dei prelievi d’acqua esistenti che i Cantoni hanno dovuto compilare come base per il risanamento dei deflussi residuali. Gli inventari vengono aggiornati e resi accessibili al pubblico. 
+
+I dati si basano sul modello di geodati minimo (MGDM) «Inventario dei prelievi d’acqua esistenti» (ID 140, versione 1.1).</srv:LocalisedCharacterString>
+          </srv:textGroup>
+        </srv:PT_FreeText>
       </gmd:abstract>
       <gmd:pointOfContact>
         <gmd:CI_ResponsibleParty>
-          <gmd:organisationName>
+          <gmd:organisationName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">KGK-CGC</gco:CharacterString>
+            <gmd:PT_FreeText>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#DE">KGK-CGC</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#FR">KGK-CGC</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#EN">KGK-CGC</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#IT">KGK-CGC</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+            </gmd:PT_FreeText>
           </gmd:organisationName>
           <gmd:contactInfo>
             <gmd:CI_Contact>

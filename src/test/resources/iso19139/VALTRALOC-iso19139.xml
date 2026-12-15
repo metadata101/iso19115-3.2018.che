@@ -17,11 +17,27 @@
       <gmd:individualName>
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Christophe Emery</gco:CharacterString>
       </gmd:individualName>
-      <gmd:organisationName>
+      <gmd:organisationName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Service des ponts et chaussées du canton de Fribourg</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">Service des ponts et chaussées du canton de Fribourg</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">Service des ponts et chaussées du canton de Fribourg</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:organisationName>
-      <gmd:positionName>
+      <gmd:positionName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Responsable SIT et informatique</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">Responsable SIT et informatique</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">Responsable SIT et informatique</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:positionName>
       <gmd:contactInfo>
         <gmd:CI_Contact>
@@ -136,8 +152,16 @@
           </gmd:date>
         </gmd:CI_Citation>
       </gmd:citation>
-      <gmd:abstract>
+      <gmd:abstract xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">En 1990, le canton de Fribourg créait l'acronyme VALTRALOC pour VALorisation des espaces routiers en TRAversée de LOCalités. Grâce à des aménagements appropriés, qui allient la modération du trafic avec la valorisation des espaces publics, les projets VALTRALOC permettent de concilier au mieux les intérêts des riverains avec les besoins de mobilité et de sécurité routière en milieu urbain.</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">En 1990, le canton de Fribourg créait l'acronyme VALTRALOC pour VALorisation des espaces routiers en TRAversée de LOCalités. Grâce à des aménagements appropriés, qui allient la modération du trafic avec la valorisation des espaces publics, les projets VALTRALOC permettent de concilier au mieux les intérêts des riverains avec les besoins de mobilité et de sécurité routière en milieu urbain.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">1990 erarbeitete der Kanton Freiburg für die Aufwertung der Ortsdurchfahrten das VALTRALOC-Konzept (VALorisation des espaces routiers en TRAversée de LOCalités). Die VALTRALOC-Projekte tragen durch eine situationsgerechte Anpassung des Strassenraums (Verkehrsberuhigungsmassnahmen und Aufwertung des öffentlichen Raums) dazu bei, die Interessen der Anwohnerinnen und Anwohner einerseits und die Mobilitäts- und Sicherheitsbedürfnisse in städtischen Gebieten andererseits optimal in Einklang zu bringen.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:abstract>
       <gmd:status>
         <gmd:MD_ProgressCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ProgressCode" codeListValue="completed">completed</gmd:MD_ProgressCode>
@@ -147,11 +171,27 @@
           <gmd:individualName>
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Christophe Emery</gco:CharacterString>
           </gmd:individualName>
-          <gmd:organisationName>
+          <gmd:organisationName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Service des ponts et chaussées du canton de Fribourg</gco:CharacterString>
+            <gmd:PT_FreeText>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#FR">Service des ponts et chaussées du canton de Fribourg</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#DE">Service des ponts et chaussées du canton de Fribourg</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+            </gmd:PT_FreeText>
           </gmd:organisationName>
-          <gmd:positionName>
+          <gmd:positionName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Responsable SIT et informatique</gco:CharacterString>
+            <gmd:PT_FreeText>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#FR">Responsable SIT et informatique</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#DE">Responsable SIT et informatique</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+            </gmd:PT_FreeText>
           </gmd:positionName>
           <gmd:contactInfo>
             <gmd:CI_Contact>
@@ -321,8 +361,13 @@
       <gmd:topicCategory>
         <gmd:MD_TopicCategoryCode>transportation</gmd:MD_TopicCategoryCode>
       </gmd:topicCategory>
-      <gmd:environmentDescription>
+      <gmd:environmentDescription xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">DPC0707L_VALTRALOC, DPC0709L_VALTRALOC_RCOM (Géométrie routes communales sans réf. lin. par jointure nom unique projet), DPC0710V_VALTRALOC_ETAT</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">DPC0707L_VALTRALOC, DPC0709L_VALTRALOC_RCOM (Géométrie routes communales sans réf. lin. par jointure nom unique projet), DPC0710V_VALTRALOC_ETAT</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:environmentDescription>
       <gmd:extent xmlns:xlink="http://www.w3.org/1999/xlink" xlink:show="embed">
         <gmd:EX_Extent>

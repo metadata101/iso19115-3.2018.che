@@ -14,11 +14,39 @@
   </gmd:hierarchyLevel>
   <gmd:contact>
     <gmd:CI_ResponsibleParty>
-      <gmd:organisationName>
+      <gmd:organisationName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Agroscope</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">Agroscope</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">Agroscope Métadonnées</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#IT">Agroscope Metadati</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#EN">Agroscope meta data</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:organisationName>
-      <gmd:positionName>
+      <gmd:positionName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">GIS-Koordination</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">GIS-Koordination</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">Coordinateur SIG</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#IT">coordinatore GIS</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#EN">GIS coordintation</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:positionName>
       <gmd:contactInfo>
         <gmd:CI_Contact>
@@ -216,13 +244,40 @@
           </gmd:identifier>
         </gmd:CI_Citation>
       </gmd:citation>
-      <gmd:abstract>
+      <gmd:abstract xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
         <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Die Abschätzung der organischen Bodenfläche der Schweiz aus dem Jahr 2025 ist eine Aktualisierung der Abschätzung der organischen Böden aus dem Jahr 2015. Wie in der Karte von 2015 wurde der Ansatz der Zusammenstellung vorhandener Informationsquellen (z. B. Bodenkarten, geologische Karten, Waldlebensraumkarten, historische Beobachtungen von Mooren sowie Verzeichnisse von Niedermooren und Hochmooren) verwendet, um eine Schätzung des aktuellen Umfangs der organischen Böden zu erstellen. In einem ersten Schritt wurden vier wichtige Datensätze aktualisiert: Bodenkarten, geologische Karten, das nationale Inventar der Hoch- und Übergangsmoore und die Waldbiotopkarten. In einem zweiten Schritt wurden alle Datensätze harmonisiert und in ein Datenmodell eingefügt, das die halbautomatische Kombination der verschiedenen Datensätze ermöglicht. In einem dritten Schritt wurden die Datensätze kombiniert (genauer gesagt überlagert) und eine regelbasierte Methode wurde verwendet, um die resultierenden Flächen als organischen oder nicht organischen Boden zu charakterisieren. In einem vierten Schritt wurden Informationen über die mineralische Bodenoberfläche verwendet, um Flächen zu löschen, für die der Nachweis für mineralischen Boden stärker war. als jener für organischen Boden. Die für die meisten Anwendungen empfohlene Fläche der organischen Böden beträgt 32.702 ha, was der „weniger konservativen“ Schätzung oder organischen Böden entspricht.
 
 Aufgrund der heterogenen Natur der Informationsquellen, die zur Erstellung dieser Indikatorkarte verwendet wurden, ist es nicht möglich, den Maßstab zu definieren, für den diese Karte geeignet ist. Es kann jedoch folgende Empfehlung ausgesprochen werden: Die Karte eignet sich nur für die Verwendung auf regionaler Ebene (z. B. Kanton oder Bezirk, ca. 1:100.000) und in größerem Maßstab; sie ist für die Verwendung im Feldmaßstab ungeeignet.
 
 Die beiden Publikationen (Wüst-Galley, C. and J. Leifeld (2025) “The distribution and (future) use of Switzerland’s organic soils” Mires and Peat 32(4): 1-17, DOI: 10.19189/001c.130819 and Wüst-Galley, C., A. Grünig and J. Leifeld (2015) “Locating organic soils for the greenhouse gas inventory” Agroscope Science 26, 100 pp.) beschreiben die Methoden und die aktualisierten Datensätze im Detail. s wird wärmstens empfohlen beide Publikationen vor der Nutzung der Datensätze zu lesen.
 Teile der Daten sind mit einer Lizenz belegt. Bitte die zusätzlich verfügbare Dokumentation beachten.</gco:CharacterString>
+        <gmd:PT_FreeText>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#DE">Die Abschätzung der organischen Bodenfläche der Schweiz aus dem Jahr 2025 ist eine Aktualisierung der Abschätzung der organischen Böden aus dem Jahr 2015. Wie in der Karte von 2015 wurde der Ansatz der Zusammenstellung vorhandener Informationsquellen (z. B. Bodenkarten, geologische Karten, Waldlebensraumkarten, historische Beobachtungen von Mooren sowie Verzeichnisse von Niedermooren und Hochmooren) verwendet, um eine Schätzung des aktuellen Umfangs der organischen Böden zu erstellen. In einem ersten Schritt wurden vier wichtige Datensätze aktualisiert: Bodenkarten, geologische Karten, das nationale Inventar der Hoch- und Übergangsmoore und die Waldbiotopkarten. In einem zweiten Schritt wurden alle Datensätze harmonisiert und in ein Datenmodell eingefügt, das die halbautomatische Kombination der verschiedenen Datensätze ermöglicht. In einem dritten Schritt wurden die Datensätze kombiniert (genauer gesagt überlagert) und eine regelbasierte Methode wurde verwendet, um die resultierenden Flächen als organischen oder nicht organischen Boden zu charakterisieren. In einem vierten Schritt wurden Informationen über die mineralische Bodenoberfläche verwendet, um Flächen zu löschen, für die der Nachweis für mineralischen Boden stärker war. als jener für organischen Boden. Die für die meisten Anwendungen empfohlene Fläche der organischen Böden beträgt 32.702 ha, was der „weniger konservativen“ Schätzung oder organischen Böden entspricht.
+
+Aufgrund der heterogenen Natur der Informationsquellen, die zur Erstellung dieser Indikatorkarte verwendet wurden, ist es nicht möglich, den Maßstab zu definieren, für den diese Karte geeignet ist. Es kann jedoch folgende Empfehlung ausgesprochen werden: Die Karte eignet sich nur für die Verwendung auf regionaler Ebene (z. B. Kanton oder Bezirk, ca. 1:100.000) und in größerem Maßstab; sie ist für die Verwendung im Feldmaßstab ungeeignet.
+
+Die beiden Publikationen (Wüst-Galley, C. and J. Leifeld (2025) “The distribution and (future) use of Switzerland’s organic soils” Mires and Peat 32(4): 1-17, DOI: 10.19189/001c.130819 and Wüst-Galley, C., A. Grünig and J. Leifeld (2015) “Locating organic soils for the greenhouse gas inventory” Agroscope Science 26, 100 pp.) beschreiben die Methoden und die aktualisierten Datensätze im Detail. s wird wärmstens empfohlen beide Publikationen vor der Nutzung der Datensätze zu lesen.
+Teile der Daten sind mit einer Lizenz belegt. Bitte die zusätzlich verfügbare Dokumentation beachten.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#FR">L'estimation de la surface des sols organiques de la Suisse en 2025 est une mise à jour de l'estimation des sols organiques de 2015. Comme dans la carte de 2015, elle a utilisé l'approche consistant à rassembler les sources d'information existantes (par exemple, les cartes des sols, les cartes géologiques, les cartes des habitats forestiers, les observations historiques des tourbières, ainsi que les inventaires des marais et des tourbières hautes) pour générer une estimation de l'étendue actuelle des sols organiques. Dans un premier étape, quatre ensembles de données importants ont été mis à jour : les cartes des sols, les cartes géologiques, l'inventaire national des tourbières hautes et des tourbières de transition, et les cartes des habitats forestiers. Dans un deuxième étape, tous les ensembles de données ont été harmonisés et insérés dans un modèle de données, permettant la combinaison semi-automatique des différents ensembles de données. Dans un troisième étape, les ensembles de données ont été combinés (plus précisément, superposés) et une méthode basée sur des règles a été utilisée pour caractériser les surfaces résultantes comme étant des sols organiques ou non organiques. Dans une quatrième étape, les informations sur la surface du sol minéral ont été utilisées pour supprimer les surfaces pour lesquelles la preuve de sol minéral était plus forte. La surface de sol recommandée pour la plupart des applications est de 32 702 ha, ce qui correspond à l'estimation « moins conservatrice » ou aux sols organiques.
+
+En raison de la nature hétérogène des sources d'information utilisées pour générer cette carte d'indicateurs, il n'est pas possible de définir l'échelle pour laquelle cette carte est appropriée. La recommandation suivante peut toutefois être faite : la carte ne peut être utilisée qu'à l'échelle régionale (par exemple, cantonale ou régionale, environ 1:100 000) et à une échelle plus grande ; elle ne convient pas à une utilisation à l'échelle du terrain.
+
+Les deux publications (Wüst-Galley, C. and J. Leifeld (2025) “The distribution and (future) use of Switzerland’s organic soils” Mires and Peat 32(4): 1-17, DOI: 10.19189/001c.130819 and Wüst-Galley, C., A. Grünig and J. Leifeld (2015) “Locating organic soils for the greenhouse gas inventory” Agroscope Science 26, 100 pp.) décrivent en détail la méthodologie et les ensembles de données mis à jour, et il est fortement recommandé à toute personne souhaitant utiliser cet ensemble de données de lire ces deux publications.
+Une partie des données est soumise à une licence. Consultez s'il vous plaît la documentation aditionelle.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+          <gmd:textGroup>
+            <gmd:LocalisedCharacterString locale="#EN">Estimate of Switzerland’s Organic Soil Surface, 2025
+The 2025 estimate of Switzerland’s organic soil surface is an update of the 2015 estimate of organic soils. As in the 2015 map, it used the approach of collating existing information sources (e.g., soil maps, geology maps, forest habitat maps, historical observations of peatlands, as well as inventories of fens and raised bogs) to generate an estimate or the current extent of organic soils. In a first step, four important data sets were updated: Soil maps, geology maps, the national inventory of raised and transitional bogs, and the forest habitat maps. In a second step, all data sets were harmonized and inserted into a data model, allowing the semi-automatic combination of the various data sets. In a third step, the data sets were combined (more specifically, overlain) and a rule-based method was used to characterise the resulting surfaces as organic soil, or not organic soil. In a fourth step, information on the mineral soil surface was used to delete surfaces for which the evidence of mineral soil was stronger. The soil surface recommended for use in most applications is 32,702 ha, which corresponds to the ‘less conservative’ estimate or organic soils.
+
+Because of the heterogeneous nature of the information sources that were used to generate this indicator map, it is not possible to define the scale for which this map is appropriate. The following recommendation can however be made: The map is suitable for use at the regional scale (e.g., cantonal or district, ca. 1:100,000) and larger scale only; it is unsuitable for field-scale use.
+
+The two publications (Wüst-Galley, C. and J. Leifeld (2025) “The distribution and (future) use of Switzerland’s organic soils” Mires and Peat 32(4): 1-17, DOI: 10.19189/001c.130819 and Wüst-Galley, C., A. Grünig and J. Leifeld (2015) “Locating organic soils for the greenhouse gas inventory” Agroscope Science 26, 100 pp.) describe the methodology and updated data sets in detail, and it is strongly recommended that both publications should be read by anybody wanting to use this data set.
+Parts of the data are subject to a licence. Please read the additional documentation.</gmd:LocalisedCharacterString>
+          </gmd:textGroup>
+        </gmd:PT_FreeText>
       </gmd:abstract>
       <gmd:status>
         <gmd:MD_ProgressCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ProgressCode" codeListValue="completed">completed</gmd:MD_ProgressCode>
@@ -232,8 +287,22 @@ Teile der Daten sind mit einer Lizenz belegt. Bitte die zusätzlich verfügbare 
           <gmd:individualName>
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Chloé Wüst</gco:CharacterString>
           </gmd:individualName>
-          <gmd:organisationName>
+          <gmd:organisationName xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="gmd:PT_FreeText_PropertyType">
             <gco:CharacterString xmlns:gco="http://www.isotc211.org/2005/gco">Agroscope</gco:CharacterString>
+            <gmd:PT_FreeText>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#DE">Agroscope</gmd:LocalisedCharacterString>
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#FR" />
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#IT" />
+              </gmd:textGroup>
+              <gmd:textGroup>
+                <gmd:LocalisedCharacterString locale="#EN" />
+              </gmd:textGroup>
+            </gmd:PT_FreeText>
           </gmd:organisationName>
           <gmd:contactInfo>
             <gmd:CI_Contact>
