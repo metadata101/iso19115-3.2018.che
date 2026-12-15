@@ -22,6 +22,7 @@
  */
 package org.fao.geonet.schema.iso19115_3_2018_che;
 
+import com.google.common.collect.ImmutableSet;
 import org.jdom.Namespace;
 
 /**

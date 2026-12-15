@@ -23,18 +23,18 @@
 package org.fao.geonet.schema;
 
 import org.fao.geonet.schema.iso19115_3_2018.ISO19115_3_2018SchemaPlugin;
-import org.fao.geonet.schemas.XslProcessTest;
+import org.fao.geonet.schemas.XslProcessFromGnSiteTest;
 import org.fao.geonet.utils.Xml;
 import static org.hamcrest.CoreMatchers.equalTo;
 import org.jdom.Element;
 import static org.junit.Assert.assertThat;
 import org.junit.Test;
 
-public class DuplicateRecordXslProcessTest extends XslProcessTest {
+public class DuplicateRecordXslProcessTest extends XslProcessFromGnSiteTest {
 
     public DuplicateRecordXslProcessTest() {
         super();
-        this.setXslFilename("gn-site/WEB-INF/data/config/schema_plugins/iso19115-3.2018.che/duplicate-metadata.xsl");
+        this.setXslFromSiteFilename("duplicate-metadata.xsl");
         this.setXmlFilename("metadata.xml");
         this.setNs(ISO19115_3_2018SchemaPlugin.allNamespaces);
     }

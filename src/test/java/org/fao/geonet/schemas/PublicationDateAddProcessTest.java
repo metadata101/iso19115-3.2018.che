@@ -23,7 +23,7 @@
 
 package org.fao.geonet.schemas;
 
-import org.fao.geonet.schema.iso19115_3_2018.ISO19115_3_2018SchemaPlugin;
+import org.fao.geonet.schema.iso19115_3_2018_che.ISO19115_3_2018SchemaPlugin;
 import org.fao.geonet.utils.Xml;
 import org.jdom.Element;
 import org.jdom.Namespace;
@@ -36,11 +36,11 @@ import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.xmlunit.matchers.EvaluateXPathMatcher.hasXPath;
 
-public class PublicationDateAddProcessTest extends XslProcessTest {
+public class PublicationDateAddProcessTest extends XslProcessFromGnSiteTest {
 
     public PublicationDateAddProcessTest() {
         super();
-        this.setXslFilename("process/publicationdate-add.xsl");
+        this.setXslFromSiteFilename("process/publicationdate-add.xsl");
         this.setXmlFilename("metadata.xml");
         this.setNs(ISO19115_3_2018SchemaPlugin.allNamespaces);
     }

@@ -23,7 +23,7 @@
 package org.fao.geonet.schema;
 
 import org.fao.geonet.schema.iso19115_3_2018.ISO19115_3_2018SchemaPlugin;
-import org.fao.geonet.schemas.XslProcessTest;
+import org.fao.geonet.schemas.XslProcessFromGnSiteTest;
 import org.fao.geonet.utils.Xml;
 import org.jdom.Element;
 import org.junit.Test;
@@ -44,7 +44,7 @@ import java.util.Collection;
 import static org.junit.Assert.assertFalse;
 
 @RunWith(Parameterized.class)
-public class OdsConversionTest extends XslProcessTest {
+public class OdsConversionTest extends XslProcessFromGnSiteTest {
 
     private String jsonFilename;
 
@@ -68,7 +68,7 @@ public class OdsConversionTest extends XslProcessTest {
 
     @Test
     public void testOdsConversion() throws Exception {
-        xslFile = Paths.get(testClass.getClassLoader().getResource("convert/fromJsonOpenDataSoft.xsl").toURI());
+        xslFile = Paths.get(testClass.getClassLoader().getResource("gn-site/WEB-INF/data/config/schema_plugins/iso19115-3.2018.che/convert/fromJsonOpenDataSoft.xsl").toURI());
         // xmlFile is initialized by parent setup() method because we set xmlFilename in constructor
 
         Path jsonFile = Paths.get(testClass.getClassLoader().getResource(jsonFilename).toURI());

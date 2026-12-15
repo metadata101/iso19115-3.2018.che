@@ -23,8 +23,8 @@
 
 package org.fao.geonet.schemas;
 
-import org.fao.geonet.schema.iso19115_3_2018.ISO19115_3_2018Namespaces;
-import org.fao.geonet.schema.iso19115_3_2018.ISO19115_3_2018SchemaPlugin;
+import org.fao.geonet.schema.iso19115_3_2018_che.ISO19115_3_2018Namespaces;
+import org.fao.geonet.schema.iso19115_3_2018_che.ISO19115_3_2018SchemaPlugin;
 import org.fao.geonet.utils.Xml;
 import org.junit.Test;
 
@@ -41,18 +41,18 @@ import static org.xmlunit.matchers.EvaluateXPathMatcher.hasXPath;
  * Check that source-add and fcats-add link one record using the single record
  * parameters and several records using the relatedRecords parameter.
  */
-public class LinkToMetadataProcessTest extends XslProcessTest {
+public class LinkToMetadataProcessTest extends XslProcessFromGnSiteTest {
 
     public LinkToMetadataProcessTest() {
         super();
-        this.setXslFilename("process/source-add.xsl");
+        this.setXslFromSiteFilename("process/source-add.xsl");
         this.setXmlFilename("input.xml");
         this.setNs(ISO19115_3_2018SchemaPlugin.allNamespaces);
         this.getNs().put("xlink", ISO19115_3_2018Namespaces.XLINK.getURI());
     }
 
     private Path xsl(String filename) throws Exception {
-        return Paths.get(testClass.getClassLoader().getResource(filename).toURI());
+        return Paths.get(testClass.getClassLoader().getResource("gn-site/WEB-INF/data/config/schema_plugins/iso19115-3.2018.che/" + filename).toURI());
     }
 
     @Test

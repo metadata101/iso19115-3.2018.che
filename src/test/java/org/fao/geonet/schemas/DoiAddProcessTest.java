@@ -23,8 +23,8 @@
 
 package org.fao.geonet.schemas;
 
-import org.fao.geonet.schema.iso19115_3_2018.ISO19115_3_2018Namespaces;
-import org.fao.geonet.schema.iso19115_3_2018.ISO19115_3_2018SchemaPlugin;
+import org.fao.geonet.schema.iso19115_3_2018_che.ISO19115_3_2018Namespaces;
+import org.fao.geonet.schema.iso19115_3_2018_che.ISO19115_3_2018SchemaPlugin;
 import org.fao.geonet.utils.Xml;
 import org.jdom.Element;
 import org.jdom.xpath.XPath;
@@ -37,11 +37,11 @@ import static org.hamcrest.CoreMatchers.equalTo;
 import static org.junit.Assert.assertThat;
 import static org.xmlunit.matchers.EvaluateXPathMatcher.hasXPath;
 
-public class DoiAddProcessTest extends XslProcessTest {
+public class DoiAddProcessTest extends XslProcessFromGnSiteTest {
 
     public DoiAddProcessTest() {
         super();
-        this.setXslFilename("process/doi-add.xsl");
+        this.setXslFromSiteFilename("process/doi-add.xsl");
         this.setXmlFilename("input.xml");
         this.setNs(ISO19115_3_2018SchemaPlugin.allNamespaces);
         this.getNs().put("gcx", ISO19115_3_2018Namespaces.GCX.getURI());

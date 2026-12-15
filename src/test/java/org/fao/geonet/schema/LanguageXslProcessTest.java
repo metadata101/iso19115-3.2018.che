@@ -23,7 +23,7 @@
 package org.fao.geonet.schema;
 
 import org.fao.geonet.schema.iso19115_3_2018_che.ISO19115_3_2018SchemaPlugin;
-import org.fao.geonet.schemas.XslProcessTest;
+import org.fao.geonet.schemas.XslProcessFromGnSiteTest;
 import org.fao.geonet.utils.Xml;
 import org.jdom.Element;
 import org.junit.Test;
@@ -36,11 +36,11 @@ import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.xmlunit.matchers.EvaluateXPathMatcher.hasXPath;
 
-public class LanguageXslProcessTest extends XslProcessTest {
+public class LanguageXslProcessTest extends XslProcessFromGnSiteTest {
 
     public LanguageXslProcessTest() {
         super();
-        this.setXslFilename("gn-site/WEB-INF/data/config/schema_plugins/iso19115-3.2018.che/process/languages-refactor.xsl");
+        this.setXslFromSiteFilename("process/languages-refactor.xsl");
         this.setXmlFilename("metadata.xml");
         this.setNs(ISO19115_3_2018SchemaPlugin.allNamespaces);
     }
