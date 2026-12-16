@@ -4,10 +4,10 @@ on:
   push:
     branches:
       - main
-      - 4.4.12
+      - 4.4.13
   pull_request:
     branches:
-      - 4.4.12
+      - 4.4.13
 
 jobs:
   build:
