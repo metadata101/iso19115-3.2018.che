@@ -139,18 +139,18 @@
       </xsl:if>
 
       <!-- name (inline MultilingualMText) -->
-      <xsl:for-each select="$orRecord/eCH0271:name[f271:has-value(.)]">
+      <xsl:if test="f271:has-value($orRecord/eCH0271:name)">
         <cit:name>
-          <xsl:apply-templates select="." mode="multilingual-text"/>
+          <xsl:apply-templates select="$orRecord/eCH0271:name" mode="multilingual-text"/>
         </cit:name>
-      </xsl:for-each>
+      </xsl:if>
 
       <!-- description (inline MultilingualMText) -->
-      <xsl:for-each select="$orRecord/eCH0271:description[f271:has-value(.)]">
+      <xsl:if test="f271:has-value($orRecord/eCH0271:description)">
         <cit:description>
-          <xsl:apply-templates select="." mode="multilingual-text"/>
+          <xsl:apply-templates select="$orRecord/eCH0271:description" mode="multilingual-text"/>
         </cit:description>
-      </xsl:for-each>
+      </xsl:if>
 
       <!-- function (CI_OnLineFunctionCode) -->
       <xsl:if test="normalize-space($orRecord/eCH0271:function) != ''">

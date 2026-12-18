@@ -249,11 +249,11 @@
           </gco:CharacterString>
         </mcc:fileName>
       </xsl:if>
-      <xsl:for-each select="eCH0271:fileDescription[f271:has-value(.)]">
+      <xsl:if test="f271:has-value(eCH0271:fileDescription)">
         <mcc:fileDescription>
-          <xsl:apply-templates select="." mode="multilingual-text"/>
+          <xsl:apply-templates select="eCH0271:fileDescription" mode="multilingual-text"/>
         </mcc:fileDescription>
-      </xsl:for-each>
+      </xsl:if>
       <xsl:if test="f271:has-value(eCH0271:fileType)">
         <mcc:fileType>
           <gco:CharacterString>

@@ -30,28 +30,27 @@
             <che:durationOfConservation gco:nilReason="missing"/>
           </xsl:otherwise>
         </xsl:choose>
-        <xsl:for-each select="eCH0271:commentOnDurationOfConservation[f271:has-value(.)]">
+        <xsl:if test="f271:has-value(eCH0271:commentOnDurationOfConservation)">
           <che:commentOnDurationOfConservation>
-            <xsl:apply-templates select="." mode="multilingual-text"/>
+            <xsl:apply-templates select="eCH0271:commentOnDurationOfConservation" mode="multilingual-text"/>
           </che:commentOnDurationOfConservation>
-        </xsl:for-each>
-        <xsl:for-each select="eCH0271:appraisalOfArchivalValue">
-          <che:appraisalOfArchivalValue>
-            <che:CHE_AppraisalOfArchivalValueCode codeList="{$CL}CHE_AppraisalOfArchivalValueCode"
-                                                  codeListValue="{normalize-space()}"/>
-          </che:appraisalOfArchivalValue>
-        </xsl:for-each>
-        <xsl:for-each select="eCH0271:reasonForArchivingValue[f271:has-value(.)]">
+        </xsl:if>
+        <!-- che:appraisalOfArchivalValue is mandatory and takes no nilReason -->
+        <che:appraisalOfArchivalValue>
+          <che:CHE_AppraisalOfArchivalValueCode codeList="{$CL}CHE_AppraisalOfArchivalValueCode"
+                                                codeListValue="{normalize-space(eCH0271:appraisalOfArchivalValue)}"/>
+        </che:appraisalOfArchivalValue>
+        <xsl:if test="f271:has-value(eCH0271:reasonForArchivingValue)">
           <che:reasonForArchivingValue>
             <che:CHE_ReasonForArchivingValueCode codeList="{$CL}CHE_ReasonForArchivingValueCode"
-                                                 codeListValue="{normalize-space()}"/>
+                                                 codeListValue="{normalize-space(eCH0271:reasonForArchivingValue)}"/>
           </che:reasonForArchivingValue>
-        </xsl:for-each>
-        <xsl:for-each select="eCH0271:commentOnArchivalValue[f271:has-value(.)]">
+        </xsl:if>
+        <xsl:if test="f271:has-value(eCH0271:commentOnArchivalValue)">
           <che:commentOnArchivalValue>
-            <xsl:apply-templates select="." mode="multilingual-text"/>
+            <xsl:apply-templates select="eCH0271:commentOnArchivalValue" mode="multilingual-text"/>
           </che:commentOnArchivalValue>
-        </xsl:for-each>
+        </xsl:if>
       </che:CHE_MD_Appraisal_AAP>
     </che:appraisal>
   </xsl:template>

@@ -96,11 +96,11 @@
           <srv:DCPList codeList="{$CL}DCPList" codeListValue="{normalize-space()}"/>
         </srv:distributedComputingPlatform>
       </xsl:for-each>
-      <xsl:for-each select="eCH0271:operationDescription[f271:has-value(.)]">
+      <xsl:if test="f271:has-value(eCH0271:operationDescription)">
         <srv:operationDescription>
-          <xsl:apply-templates select="." mode="multilingual-text"/>
+          <xsl:apply-templates select="eCH0271:operationDescription" mode="multilingual-text"/>
         </srv:operationDescription>
-      </xsl:for-each>
+      </xsl:if>
       <xsl:variable name="connectPoints" select="f271:related(., 'CI_OnlineResource', 'connectPoint', 'SV_OperationMetadata')"/>
       <xsl:for-each select="$connectPoints">
         <srv:connectPoint>

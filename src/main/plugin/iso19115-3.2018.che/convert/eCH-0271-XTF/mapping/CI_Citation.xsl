@@ -28,11 +28,11 @@
           <cit:title gco:nilReason="missing"/>
         </xsl:otherwise>
       </xsl:choose>
-      <xsl:for-each select="eCH0271:alternateTitle[f271:has-value(.)]">
+      <xsl:if test="f271:has-value(eCH0271:alternateTitle)">
         <cit:alternateTitle>
-          <xsl:apply-templates select="." mode="multilingual-text"/>
+          <xsl:apply-templates select="eCH0271:alternateTitle" mode="multilingual-text"/>
         </cit:alternateTitle>
-      </xsl:for-each>
+      </xsl:if>
       <xsl:for-each select="f271:related(., 'CI_Date', 'date')">
         <cit:date>
           <xsl:apply-templates select="." mode="date"/>
