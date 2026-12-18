@@ -16,6 +16,18 @@
             <eCH0271:characterEncoding>utf8</eCH0271:characterEncoding>
           </eCH0271:PT_Locale>
         </eCH0271:defaultLocale>
+        <eCH0271:otherLocale>
+          <eCH0271:PT_Locale>
+            <eCH0271:language>de</eCH0271:language>
+            <eCH0271:characterEncoding>utf8</eCH0271:characterEncoding>
+          </eCH0271:PT_Locale>
+        </eCH0271:otherLocale>
+        <eCH0271:otherLocale>
+          <eCH0271:PT_Locale>
+            <eCH0271:language>en</eCH0271:language>
+            <eCH0271:characterEncoding>utf8</eCH0271:characterEncoding>
+          </eCH0271:PT_Locale>
+        </eCH0271:otherLocale>
         <eCH0271:dateInfo>
           <eCH0271:CI_Date>
             <eCH0271:date>2026-10-27T00:00:00.0</eCH0271:date>

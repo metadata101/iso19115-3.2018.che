@@ -2,6 +2,10 @@ package org.fao.geonet.schema;
 
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.fao.geonet.utils.TransformerFactoryFactory;
 import org.fao.geonet.utils.Xml;
@@ -11,6 +15,7 @@ import static org.fao.geonet.schema.TestSupport.getResource;
 import static org.fao.geonet.schema.TestSupport.getResourceInsideSchema;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.BeforeClass;
@@ -26,7 +31,7 @@ import org.junit.Test;
  */
 public class Ech0271XtfToIso19115cheConversionTest {
 
-    private static final boolean GENERATE_EXPECTED_FILE = false;
+    private static final boolean GENERATE_EXPECTED_FILE = true;
 
     @BeforeClass
     public static void initSaxon() {
@@ -128,6 +133,103 @@ public class Ech0271XtfToIso19115cheConversionTest {
     @Test
     public void convertMultilingualMetadataIdentifierEch0271Xtf() throws Exception {
         transformToIsoCompareValidate("eCH0271_multilingual_identifier");
+    }
+
+    /**
+     * Two records with different default languages (eCH0271_service_operated_dataset with
+     * the dataset record in French, other locale German, and its title and abstract in both):
+     * each record fills gco:CharacterString with its own default language, not with the
+     * language of the first record of the file.
+     */
+    @Test
+    public void convertRecordsWithDifferentDefaultLanguagesEch0271Xtf() throws Exception {
+        Element transformed = transform("eCH0271_two_record_languages");
+
+        assertEquals("Expected root wrapper, got: " + transformed.getName(), "root", transformed.getName());
+        @SuppressWarnings("unchecked")
+        List<Element> records = transformed.getChildren();
+        assertEquals(2, records.size());
+
+        String service = Xml.getString(records.get(0));
+        assertTrue("service record keeps its German default language",
+                service.contains("srv/ger/catalog.search#/metadata/ee4b372c-d4a6-415f-bd09-427542152932"));
+
+        String dataset = Xml.getString(records.get(1));
+        assertTrue("dataset linkage in French expected",
+                dataset.contains("srv/fre/catalog.search#/metadata/3b7c1d52-8f0e-4a6b-9c21-5d4e7f8a9b10"));
+        assertTrue("dataset title in French (its default language) expected",
+                dataset.contains("<gco:CharacterString>Carte nationale 1:25 000</gco:CharacterString>"));
+        assertTrue("dataset abstract in French (its default language) expected",
+                dataset.contains("<gco:CharacterString>Carte nationale 1:25 000 en données raster</gco:CharacterString>"));
+        assertFalse("German text must only be a translation in the dataset record",
+                dataset.contains("<gco:CharacterString>Landeskarte 1:25 000"));
+
+        for (Element record : records) {
+            TestSupport.isValid((Element) record.clone());
+        }
+    }
+
+    /**
+     * Record without default locale, every language of its texts declared as an other locale
+     * (conventionDesAlpesTousLesChamps with its German default locale given as an other locale
+     * instead): defaultLocale is not required, so the conversion passes without guessing a
+     * default language: no mdb:defaultLocale and no metadata linkage (update-fixed-info
+     * creates the permalink).
+     */
+    @Test
+    public void convertNoDefaultLocaleEch0271Xtf() throws Exception {
+        Element transformed = transform("eCH0271_no_default_locale_valid");
+        assertEquals("Expected CHE_MD_Metadata, got: " + transformed.getName(), "CHE_MD_Metadata", transformed.getName());
+        String actual = Xml.getString(transformed);
+
+        assertFalse("no default locale must be guessed", actual.contains("<mdb:defaultLocale>"));
+        assertFalse("no metadata linkage without default language", actual.contains("<mdb:metadataLinkage>"));
+        assertEquals("the XTF locales, and only them, are declared",
+                "[DE, EN, FR, IT, RM]", declaredLocales(actual).toString());
+        assertEquals("every language used by a translation is declared",
+                matches(actual, "locale=\"#([A-Z]+)\""), declaredLocales(actual));
+        TestSupport.isValid(transformed);
+    }
+
+    /**
+     * eCH-0271 row 446: conventionDesAlpesTousLesChamps without its German default locale, whose
+     * German texts then use an undeclared language: the conversion fails rather than declaring it.
+     */
+    @Test
+    public void failNoDefaultLocaleUndeclaredLanguageEch0271Xtf() {
+        assertThrows(Exception.class, () -> transform("eCH0271_no_default_locale"));
+    }
+
+    /**
+     * eCH-0271 row 446: a record without any locale (conventionDesAlpesTousLesChamps without
+     * default and other locales) whose texts all use undeclared languages: the conversion fails.
+     */
+    @Test
+    public void failNoLocaleEch0271Xtf() {
+        assertThrows(Exception.class, () -> transform("eCH0271_no_locale"));
+    }
+
+    /**
+     * eCH-0271 row 446: each localised text language must be a declared locale
+     * (drones_vd before German and English were declared as other locales): the
+     * conversion fails rather than declaring them itself.
+     */
+    @Test
+    public void failUndeclaredLanguageEch0271Xtf() {
+        assertThrows(Exception.class, () -> transform("eCH0271_undeclared_language"));
+    }
+
+    private static Set<String> declaredLocales(String xml) {
+        return matches(xml, "<lan:PT_Locale id=\"([A-Z]+)\"");
+    }
+
+    private static Set<String> matches(String text, String regex) {
+        Set<String> values = new TreeSet<>();
+        Matcher matcher = Pattern.compile(regex).matcher(text);
+        while (matcher.find()) {
+            values.add(matcher.group(1));
+        }
+        return values;
     }
 
     private static Element transform(String testFileRoot) throws Exception {

@@ -83,6 +83,7 @@
   <xsl:include href="utility/multilingual-text.xsl"/>
   <xsl:include href="utility/references.xsl"/>
   <xsl:include href="utility/languages.xsl"/>
+  <xsl:include href="utility/norm-checks.xsl"/>
 
   <!-- Optional UUID override -->
   <xsl:param name="uuid" as="xs:string?"/>
@@ -194,17 +195,37 @@
         <xsl:choose>
           <xsl:when test="count($mdRecords) = 1">
             <!-- Single record: return unwrapped CHE_MD_Metadata -->
-            <xsl:apply-templates select="$mdRecords[1]" mode="md-metadata"/>
+            <xsl:call-template name="convert-records">
+              <xsl:with-param name="records" select="$mdRecords"/>
+            </xsl:call-template>
           </xsl:when>
           <xsl:otherwise>
             <!-- Multiple records: wrap in temporary root container (Java will handle) -->
             <root>
-              <xsl:apply-templates select="$mdRecords" mode="md-metadata"/>
+              <xsl:call-template name="convert-records">
+                <xsl:with-param name="records" select="$mdRecords"/>
+              </xsl:call-template>
             </root>
           </xsl:otherwise>
         </xsl:choose>
       </xsl:otherwise>
     </xsl:choose>
+  </xsl:template>
+
+  <!-- Convert each record with its own default language (tunnel parameter
+       read by the multilingual-text mode), then check the eCH-0271 rules the
+       XTF schema does not express (utility/norm-checks.xsl): the conversion
+       fails rather than repairs a record that breaks them -->
+  <xsl:template name="convert-records">
+    <xsl:param name="records" as="element()*"/>
+    <xsl:for-each select="$records">
+      <xsl:variable name="record">
+        <xsl:apply-templates select="." mode="md-metadata">
+          <xsl:with-param name="mdDefaultLanguage" select="f271:md-language(.)" tunnel="yes"/>
+        </xsl:apply-templates>
+      </xsl:variable>
+      <xsl:apply-templates select="$record/*" mode="check-norm"/>
+    </xsl:for-each>
   </xsl:template>
 
   <!-- Pass-through mode: copy input unchanged -->

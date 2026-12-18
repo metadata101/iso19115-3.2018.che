@@ -91,15 +91,13 @@
         </mdb:otherLocale>
       </xsl:for-each>
 
-      <!-- metadata linkage (reference to this metadata record online), in the
-           record language (default locale, else first other locale), only when
-           the metadata identifier gives a uuid and the record has a language;
-           otherwise update-fixed-info creates the permalink -->
+      <!-- uuid of the record, from its metadata identifier (empty if none) -->
       <xsl:variable name="mdUuid"
         select="f271:identifier-code(f271:related(., 'MD_Identifier', 'metadataIdentifier')[1])"/>
-      <xsl:variable name="mdLanguage"
-        select="f271:iso639-2((eCH0271:defaultLocale/eCH0271:PT_Locale/eCH0271:language,
-                               eCH0271:otherLocale/eCH0271:PT_Locale/eCH0271:language)[normalize-space() != ''][1])"/>
+      <!-- default language of the record, as a GeoNetwork code (empty without default locale) -->
+      <xsl:variable name="mdLanguage" select="f271:iso639-2(f271:md-language(.))"/>
+      <!-- metadata linkage (reference to this metadata record online), only with a uuid
+           and a default language; otherwise update-fixed-info creates the permalink -->
       <xsl:if test="$mdUuid != '' and $mdLanguage != ''">
         <mdb:metadataLinkage>
           <cit:CI_OnlineResource>

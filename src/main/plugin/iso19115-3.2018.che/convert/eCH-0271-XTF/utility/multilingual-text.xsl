@@ -14,10 +14,6 @@
   xmlns:f271="urn:ech0271-functions"
   exclude-result-prefixes="#all">
 
-  <!-- Metadata default language (e.g. 'de'), used to fill gco:CharacterString -->
-  <xsl:variable name="mdDefaultLanguage" as="xs:string"
-    select="lower-case(normalize-space((/ili:transfer/ili:datasection/eCH0271:eCH0271/
-      eCH0271:CHE_MD_Metadata/eCH0271:defaultLocale/eCH0271:PT_Locale/eCH0271:language)[1]))"/>
 
   <!-- ================================================================
        Multilingual text mode template
@@ -28,10 +24,14 @@
        - no localised entry: plain gco:CharacterString
        - only the default language: plain gco:CharacterString
        - otherwise: gco:CharacterString (default language) + lan:PT_FreeText
+       Without a default language (record without default locale), every
+       localised entry goes to lan:PT_FreeText and gco:CharacterString takes
+       the first one: no language is guessed.
        Must be applied first inside the ISO property element, since it may
        add the xsi:type attribute to it.
        ================================================================ -->
   <xsl:template match="*" mode="multilingual-text">
+    <xsl:param name="mdDefaultLanguage" as="xs:string" select="''" tunnel="yes"/>
     <xsl:variable name="entries"
       select=".//*[*[local-name() = 'Language'] and *[local-name() = 'Text']]
                   [normalize-space(*[local-name() = 'Text']) != '']"/>
