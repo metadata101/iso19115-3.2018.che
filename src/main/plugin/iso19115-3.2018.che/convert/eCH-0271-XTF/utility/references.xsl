@@ -73,7 +73,10 @@
     <xsl:variable name="code" select="$identifier/eCH0271:code"/>
     <xsl:variable name="texts"
       select="$code//*[local-name() = 'Text'][normalize-space() != '']"/>
-    <xsl:sequence select="normalize-space(if (exists($texts)) then $texts[1] else string($code[1]))"/>
+    <!-- a localised code with only empty Text is empty: its language code is not the code -->
+    <xsl:sequence select="normalize-space(if (exists($texts)) then $texts[1]
+                                          else if ($code//*[local-name() = 'Text']) then ''
+                                          else string($code[1]))"/>
   </xsl:function>
 
 </xsl:stylesheet>
