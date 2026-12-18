@@ -5,6 +5,7 @@
   xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   xmlns:xs="http://www.w3.org/2001/XMLSchema"
   xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS"
+  xmlns:eCH0271="http://www.interlis.ch/xtf/2.4/eCH0271"
   xmlns:f271="urn:ech0271-functions"
   exclude-result-prefixes="#all">
 
@@ -57,6 +58,22 @@
       | $refsToObj[empty($roles) or local-name() = $inverseRoles]/parent::*[@ili:tid]
       | key('byTID', $refsToObj/parent::*[not(@ili:tid)]/*[empty($roles) or local-name() = $roles]/@ili:ref, $root)"/>
     <xsl:sequence select="($linked except $obj)[local-name() = $types]"/>
+  </xsl:function>
+
+  <!-- ================================================================
+       f271:identifier-code($identifier)
+       Code of a MD_Identifier as a single string (e.g. a metadata uuid).
+       The eCH-0271 code is a MultilingualText: the first non-empty
+       localised text is used, whatever its language; a code without
+       localised entry is used as is. Empty if there is no identifier
+       or no code.
+       ================================================================ -->
+  <xsl:function name="f271:identifier-code" as="xs:string">
+    <xsl:param name="identifier" as="element()?"/>
+    <xsl:variable name="code" select="$identifier/eCH0271:code"/>
+    <xsl:variable name="texts"
+      select="$code//*[local-name() = 'Text'][normalize-space() != '']"/>
+    <xsl:sequence select="normalize-space(if (exists($texts)) then $texts[1] else string($code[1]))"/>
   </xsl:function>
 
 </xsl:stylesheet>

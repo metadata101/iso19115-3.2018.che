@@ -104,7 +104,7 @@
     <mdb:metadataLinkage>
       <cit:CI_OnlineResource>
         <cit:linkage>
-          <gco:CharacterString>http://geocat.ch/geonetwork/srv/eng/catalog.search#/metadata/ee4b372c-d4a6-415f-bd09-427542152932</gco:CharacterString>
+          <gco:CharacterString>http://geocat.ch/geonetwork/srv/ger/catalog.search#/metadata/ee4b372c-d4a6-415f-bd09-427542152932</gco:CharacterString>
         </cit:linkage>
         <cit:function>
           <cit:CI_OnLineFunctionCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CI_OnLineFunctionCode" codeListValue="information">information</cit:CI_OnLineFunctionCode>
@@ -390,7 +390,7 @@
     <mdb:metadataLinkage>
       <cit:CI_OnlineResource>
         <cit:linkage>
-          <gco:CharacterString>http://geocat.ch/geonetwork/srv/eng/catalog.search#/metadata/3b7c1d52-8f0e-4a6b-9c21-5d4e7f8a9b10</gco:CharacterString>
+          <gco:CharacterString>http://geocat.ch/geonetwork/srv/ger/catalog.search#/metadata/3b7c1d52-8f0e-4a6b-9c21-5d4e7f8a9b10</gco:CharacterString>
         </cit:linkage>
         <cit:function>
           <cit:CI_OnLineFunctionCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CI_OnLineFunctionCode" codeListValue="information">information</cit:CI_OnLineFunctionCode>

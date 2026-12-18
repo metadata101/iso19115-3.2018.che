@@ -68,8 +68,8 @@
         <xsl:sequence select="generate-id($keywords)"/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:variable name="code" select="normalize-space(
-            (f271:related($thesaurus, 'MD_Identifier', 'identifier')/eCH0271:code//*[local-name() = 'Text'])[1])"/>
+        <xsl:variable name="code"
+          select="f271:identifier-code(f271:related($thesaurus, 'MD_Identifier', 'identifier')[1])"/>
         <xsl:sequence select="if ($code != '') then $code else generate-id($thesaurus)"/>
       </xsl:otherwise>
     </xsl:choose>

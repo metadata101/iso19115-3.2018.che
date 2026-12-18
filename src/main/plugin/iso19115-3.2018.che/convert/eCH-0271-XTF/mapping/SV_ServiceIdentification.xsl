@@ -115,7 +115,7 @@
     <xsl:variable name="datasetMetadata"
       select="f271:related(., ('CHE_MD_Metadata', 'MD_Metadata'), 'MD_Metadata', 'identificationInfo')[1]"/>
     <xsl:variable name="datasetUuid"
-      select="normalize-space(($datasetMetadata/f271:related(., 'MD_Identifier', 'metadataIdentifier')[1]/eCH0271:code//*[local-name() = 'Text'])[1])"/>
+      select="f271:identifier-code($datasetMetadata/f271:related(., 'MD_Identifier', 'metadataIdentifier')[1])"/>
     <xsl:choose>
       <xsl:when test="$datasetUuid != ''">
         <srv:operatesOn uuidref="{$datasetUuid}"/>

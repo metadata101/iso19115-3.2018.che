@@ -91,19 +91,29 @@
         </mdb:otherLocale>
       </xsl:for-each>
 
-      <!-- metadata linkage (reference to this metadata record online) -->
-      <mdb:metadataLinkage>
-        <cit:CI_OnlineResource>
-          <cit:linkage>
-            <gco:CharacterString>
-              <xsl:value-of select="concat('http://geocat.ch/geonetwork/srv/eng/catalog.search#/metadata/', normalize-space(f271:related(., 'MD_Identifier', 'metadataIdentifier')/eCH0271:code//*[local-name() = 'Text']))"/>
-            </gco:CharacterString>
-          </cit:linkage>
-          <cit:function>
-            <cit:CI_OnLineFunctionCode codeList="{$CL}CI_OnLineFunctionCode" codeListValue="information">information</cit:CI_OnLineFunctionCode>
-          </cit:function>
-        </cit:CI_OnlineResource>
-      </mdb:metadataLinkage>
+      <!-- metadata linkage (reference to this metadata record online), in the
+           record language (default locale, else first other locale), only when
+           the metadata identifier gives a uuid and the record has a language;
+           otherwise update-fixed-info creates the permalink -->
+      <xsl:variable name="mdUuid"
+        select="f271:identifier-code(f271:related(., 'MD_Identifier', 'metadataIdentifier')[1])"/>
+      <xsl:variable name="mdLanguage"
+        select="f271:iso639-2((eCH0271:defaultLocale/eCH0271:PT_Locale/eCH0271:language,
+                               eCH0271:otherLocale/eCH0271:PT_Locale/eCH0271:language)[normalize-space() != ''][1])"/>
+      <xsl:if test="$mdUuid != '' and $mdLanguage != ''">
+        <mdb:metadataLinkage>
+          <cit:CI_OnlineResource>
+            <cit:linkage>
+              <gco:CharacterString>
+                <xsl:value-of select="concat('http://geocat.ch/geonetwork/srv/', $mdLanguage, '/catalog.search#/metadata/', $mdUuid)"/>
+              </gco:CharacterString>
+            </cit:linkage>
+            <cit:function>
+              <cit:CI_OnLineFunctionCode codeList="{$CL}CI_OnLineFunctionCode" codeListValue="information">information</cit:CI_OnLineFunctionCode>
+            </cit:function>
+          </cit:CI_OnlineResource>
+        </mdb:metadataLinkage>
+      </xsl:if>
 
       <!-- Reference system info: referenceSystemInfoMD_Metadata association
            object pointing to this metadata -->

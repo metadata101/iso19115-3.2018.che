@@ -218,7 +218,7 @@
   <mdb:metadataLinkage>
     <cit:CI_OnlineResource>
       <cit:linkage>
-        <gco:CharacterString>http://geocat.ch/geonetwork/srv/eng/catalog.search#/metadata/593073e5-a96d-4758-8d4d-237b240bf9fd</gco:CharacterString>
+        <gco:CharacterString>http://geocat.ch/geonetwork/srv/fre/catalog.search#/metadata/593073e5-a96d-4758-8d4d-237b240bf9fd</gco:CharacterString>
       </cit:linkage>
       <cit:function>
         <cit:CI_OnLineFunctionCode codeList="https://standards.iso.org/iso/19115/resources/Codelists/cat/codelists.xml#CI_OnLineFunctionCode" codeListValue="information">information</cit:CI_OnLineFunctionCode>

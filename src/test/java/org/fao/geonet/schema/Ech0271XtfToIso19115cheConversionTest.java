@@ -125,6 +125,11 @@ public class Ech0271XtfToIso19115cheConversionTest {
         transformToIsoCompareValidate("spritzasbestkatasterUster");
     }
 
+    @Test
+    public void convertMultilingualMetadataIdentifierEch0271Xtf() throws Exception {
+        transformToIsoCompareValidate("eCH0271_multilingual_identifier");
+    }
+
     private static Element transform(String testFileRoot) throws Exception {
         Path xslFile = getResourceInsideSchema("convert/eCH-0271-XTF/fromECH0271-XTF.xsl");
         Path xmlFile = getResource("ech0271-xtf/" + testFileRoot + ".xtf");
