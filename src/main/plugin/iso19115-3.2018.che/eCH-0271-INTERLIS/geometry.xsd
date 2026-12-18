@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.interlis.ch/geometry/1.0"
   targetNamespace="http://www.interlis.ch/geometry/1.0" elementFormDefault="qualified"
-  attributeFormDefault="unqualified" version="2014-08-15">
+  attributeFormDefault="unqualified" version="2022-03-18">
 
   <xsd:element name="extensions">
     <xsd:annotation>
@@ -41,7 +41,7 @@
   <xsd:element name="multicoord" type="MultiCoordType"/>
   <xsd:complexType name="MultiCoordType">
     <xsd:sequence>
-      <xsd:element ref="coord" minOccurs="0"/>
+      <xsd:element ref="coord" minOccurs="1" maxOccurs="unbounded"/>
     </xsd:sequence>
   </xsd:complexType>
 
@@ -103,7 +103,7 @@
   <xsd:element name="multipolyline" type="MultiPolylineType"/>
   <xsd:complexType name="MultiPolylineType">
     <xsd:sequence>
-      <xsd:element ref="polyline" minOccurs="0"/>
+      <xsd:element ref="polyline" minOccurs="1" maxOccurs="unbounded"/>
     </xsd:sequence>
   </xsd:complexType>
 
@@ -118,7 +118,7 @@
     <xsd:complexContent>
       <xsd:extension base="GeometryType">
         <xsd:sequence>
-          <xsd:element name="exterior" type="BoundaryType" minOccurs="1" maxOccurs="unbounded"/>
+          <xsd:element name="exterior" type="BoundaryType" minOccurs="1" maxOccurs="1"/>
           <xsd:element name="interior" type="BoundaryType" minOccurs="0" maxOccurs="unbounded"/>
         </xsd:sequence>
       </xsd:extension>
@@ -128,7 +128,7 @@
   <xsd:element name="multisurface" type="MultiSurfaceType"/>
   <xsd:complexType name="MultiSurfaceType">
     <xsd:sequence>
-      <xsd:element ref="surface" minOccurs="0"/>
+      <xsd:element ref="surface" minOccurs="1" maxOccurs="unbounded"/>
     </xsd:sequence>
   </xsd:complexType>
 
