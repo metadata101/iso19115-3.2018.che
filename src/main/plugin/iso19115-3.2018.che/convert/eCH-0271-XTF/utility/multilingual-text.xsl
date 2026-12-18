@@ -16,6 +16,22 @@
 
 
   <!-- ================================================================
+       f271:has-value($element)
+       True when an eCH-0271 value has content. The XTF schema accepts an
+       empty element (CharacterString has no minimum length), which means no
+       value: an optional ISO element is then left out and a mandatory one
+       gets gco:nilReason="missing". A localised value (Language + Text
+       entries) needs a non-empty Text: its language codes alone are not a
+       value.
+       ================================================================ -->
+  <xsl:function name="f271:has-value" as="xs:boolean">
+    <xsl:param name="element" as="element()?"/>
+    <xsl:sequence select="if ($element//*[local-name() = 'Text'])
+                          then exists($element//*[local-name() = 'Text'][normalize-space() != ''])
+                          else normalize-space($element) != ''"/>
+  </xsl:function>
+
+  <!-- ================================================================
        Multilingual text mode template
        Localised entries are matched by structure (an element holding a
        Language and a Text child) whatever their namespace (Localisation_V2,

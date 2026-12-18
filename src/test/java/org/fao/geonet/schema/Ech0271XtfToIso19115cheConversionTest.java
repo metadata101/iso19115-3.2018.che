@@ -67,6 +67,19 @@ public class Ech0271XtfToIso19115cheConversionTest {
     }
 
     /**
+     * The simple test with empty or blank texts, which the XTF schema accepts: the optional ISO
+     * elements (organisation name and acronym, delivery point, blank postal code, city, email,
+     * extent description) are left out, the mandatory ones (title, abstract, phone number,
+     * reference system code) get gco:nilReason="missing". A localised value with an empty Text is
+     * empty: its language code is not output as its text. An empty translation (fr in the lineage
+     * statement) is dropped, so it needs no locale and adds no PT_FreeText.
+     */
+    @Test
+    public void convertEmptyValuesEch0271Xtf() throws Exception {
+        transformToIsoCompareValidate("eCH0271_empty_values");
+    }
+
+    /**
      * Links resolved with explicit roles: an individual linked to the organisation through
      * individualorganisation; a parent organisation linked through
      * CI_ResponsiblePartyparentinfo, whose cycle back to the child organisation is not

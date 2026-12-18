@@ -23,7 +23,7 @@
   <xsl:template match="eCH0271:EX_Extent" mode="extent">
     <gex:EX_Extent>
       <!-- description -->
-      <xsl:if test="eCH0271:description">
+      <xsl:if test="f271:has-value(eCH0271:description)">
         <gex:description>
           <xsl:apply-templates select="eCH0271:description" mode="multilingual-text"/>
         </gex:description>
@@ -54,16 +54,23 @@
 
   <!-- ================================================================
        EX_TemporalExtent: TM_Primitive (begin, optional end) → gml:TimePeriod.
-       A missing end is an open period (indeterminatePosition="unknown").
+       A missing begin or end is an open period (indeterminatePosition="unknown").
        ================================================================ -->
   <xsl:template match="eCH0271:EX_TemporalExtent" mode="temporal-extent">
     <xsl:variable name="primitive" select="eCH0271:extent/eCH0271:TM_Primitive"/>
     <gex:EX_TemporalExtent>
       <gex:extent>
         <gml:TimePeriod gml:id="{concat('tp-', generate-id())}">
-          <gml:beginPosition>
-            <xsl:value-of select="normalize-space($primitive/eCH0271:begin)"/>
-          </gml:beginPosition>
+          <xsl:choose>
+            <xsl:when test="normalize-space($primitive/eCH0271:begin) != ''">
+              <gml:beginPosition>
+                <xsl:value-of select="normalize-space($primitive/eCH0271:begin)"/>
+              </gml:beginPosition>
+            </xsl:when>
+            <xsl:otherwise>
+              <gml:beginPosition indeterminatePosition="unknown"/>
+            </xsl:otherwise>
+          </xsl:choose>
           <xsl:choose>
             <xsl:when test="normalize-space($primitive/eCH0271:end) != ''">
               <gml:endPosition>

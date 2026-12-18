@@ -7,6 +7,7 @@
   xmlns:eCH0271="http://www.interlis.ch/xtf/2.4/eCH0271"
   xmlns:che="http://geocat.ch/che"
   xmlns:gco="http://standards.iso.org/iso/19115/-3/gco/1.0"
+  xmlns:f271="urn:ech0271-functions"
   exclude-result-prefixes="#all">
 
   <!-- ================================================================
@@ -17,14 +18,19 @@
   <xsl:template match="eCH0271:CHE_MD_Appraisal_AAP" mode="appraisal">
     <che:appraisal>
       <che:CHE_MD_Appraisal_AAP>
-        <xsl:for-each select="eCH0271:durationOfConservation">
-          <che:durationOfConservation>
-            <gco:Integer>
-              <xsl:value-of select="normalize-space()"/>
-            </gco:Integer>
-          </che:durationOfConservation>
-        </xsl:for-each>
-        <xsl:for-each select="eCH0271:commentOnDurationOfConservation">
+        <xsl:choose>
+          <xsl:when test="f271:has-value(eCH0271:durationOfConservation)">
+            <che:durationOfConservation>
+              <gco:Integer>
+                <xsl:value-of select="normalize-space(eCH0271:durationOfConservation)"/>
+              </gco:Integer>
+            </che:durationOfConservation>
+          </xsl:when>
+          <xsl:otherwise>
+            <che:durationOfConservation gco:nilReason="missing"/>
+          </xsl:otherwise>
+        </xsl:choose>
+        <xsl:for-each select="eCH0271:commentOnDurationOfConservation[f271:has-value(.)]">
           <che:commentOnDurationOfConservation>
             <xsl:apply-templates select="." mode="multilingual-text"/>
           </che:commentOnDurationOfConservation>
@@ -35,13 +41,13 @@
                                                   codeListValue="{normalize-space()}"/>
           </che:appraisalOfArchivalValue>
         </xsl:for-each>
-        <xsl:for-each select="eCH0271:reasonForArchivingValue">
+        <xsl:for-each select="eCH0271:reasonForArchivingValue[f271:has-value(.)]">
           <che:reasonForArchivingValue>
             <che:CHE_ReasonForArchivingValueCode codeList="{$CL}CHE_ReasonForArchivingValueCode"
                                                  codeListValue="{normalize-space()}"/>
           </che:reasonForArchivingValue>
         </xsl:for-each>
-        <xsl:for-each select="eCH0271:commentOnArchivalValue">
+        <xsl:for-each select="eCH0271:commentOnArchivalValue[f271:has-value(.)]">
           <che:commentOnArchivalValue>
             <xsl:apply-templates select="." mode="multilingual-text"/>
           </che:commentOnArchivalValue>

@@ -80,7 +80,7 @@
         </xsl:for-each>
 
         <!-- CHE: Basic Geodata flag -->
-        <xsl:if test="eCH0271:basicGeodata">
+        <xsl:if test="f271:has-value(eCH0271:basicGeodata)">
           <che:basicGeodata>
             <gco:Boolean>
               <xsl:value-of select="normalize-space(eCH0271:basicGeodata)"/>
@@ -108,15 +108,20 @@
           </mri:citation>
         </xsl:for-each>
         
-        <!-- Abstract -->
-        <xsl:if test="eCH0271:abstract">
-          <mri:abstract>
-            <xsl:apply-templates select="eCH0271:abstract" mode="multilingual-text"/>
-          </mri:abstract>
-        </xsl:if>
+        <!-- Mandatory Abstract -->
+        <xsl:choose>
+          <xsl:when test="f271:has-value(eCH0271:abstract)">
+            <mri:abstract>
+              <xsl:apply-templates select="eCH0271:abstract" mode="multilingual-text"/>
+            </mri:abstract>
+          </xsl:when>
+          <xsl:otherwise>
+            <mri:abstract gco:nilReason="missing"/>
+          </xsl:otherwise>
+        </xsl:choose>
         
         <!-- Status -->
-        <xsl:if test="eCH0271:status">
+        <xsl:if test="f271:has-value(eCH0271:status)">
           <mri:status>
             <mcc:MD_ProgressCode codeList="{$CL}MD_ProgressCode" codeListValue="{normalize-space(eCH0271:status)}">
               <xsl:value-of select="normalize-space(eCH0271:status)"/>
@@ -237,19 +242,19 @@
        ================================================================ -->
   <xsl:template match="eCH0271:MD_BrowseGraphic" mode="browse-graphic">
     <mcc:MD_BrowseGraphic>
-      <xsl:if test="eCH0271:fileName">
+      <xsl:if test="f271:has-value(eCH0271:fileName)">
         <mcc:fileName>
           <gco:CharacterString>
             <xsl:value-of select="normalize-space(eCH0271:fileName)"/>
           </gco:CharacterString>
         </mcc:fileName>
       </xsl:if>
-      <xsl:for-each select="eCH0271:fileDescription">
+      <xsl:for-each select="eCH0271:fileDescription[f271:has-value(.)]">
         <mcc:fileDescription>
           <xsl:apply-templates select="." mode="multilingual-text"/>
         </mcc:fileDescription>
       </xsl:for-each>
-      <xsl:if test="eCH0271:fileType">
+      <xsl:if test="f271:has-value(eCH0271:fileType)">
         <mcc:fileType>
           <gco:CharacterString>
             <xsl:value-of select="normalize-space(eCH0271:fileType)"/>
@@ -266,7 +271,7 @@
   <xsl:template match="eCH0271:CHE_MD_LegalConstraints" mode="legal-constraints">
     <che:CHE_MD_LegalConstraints gco:isoType="mco:MD_LegalConstraints">
       <!-- useLimitation (multilingual text) -->
-      <xsl:for-each select="eCH0271:useLimitation">
+      <xsl:for-each select="eCH0271:useLimitation[f271:has-value(.)]">
         <mco:useLimitation>
           <xsl:apply-templates select="." mode="multilingual-text"/>
         </mco:useLimitation>
@@ -290,7 +295,7 @@
         </mco:useConstraints>
       </xsl:for-each>
       <!-- otherConstraints (multilingual text): one per eCH-0271 otherConstraints [0..*] -->
-      <xsl:for-each select="eCH0271:otherConstraints">
+      <xsl:for-each select="eCH0271:otherConstraints[f271:has-value(.)]">
         <mco:otherConstraints>
           <xsl:apply-templates select="." mode="multilingual-text"/>
         </mco:otherConstraints>

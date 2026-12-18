@@ -49,7 +49,7 @@
     <xsl:param name="parentPath" as="element()*" tunnel="yes"/>
     <xsl:variable name="org" select="."/>
     <che:CHE_CI_Organisation gco:isoType="cit:CI_Organisation">
-      <xsl:if test="eCH0271:name">
+      <xsl:if test="f271:has-value(eCH0271:name)">
         <cit:name>
           <xsl:apply-templates select="eCH0271:name" mode="multilingual-text"/>
         </cit:name>
@@ -61,7 +61,7 @@
         </cit:individual>
       </xsl:for-each>
       <!-- Swiss extension: organization acronym -->
-      <xsl:if test="eCH0271:organisationAcronym">
+      <xsl:if test="f271:has-value(eCH0271:organisationAcronym)">
         <che:organisationAcronym>
           <xsl:apply-templates select="eCH0271:organisationAcronym" mode="multilingual-text"/>
         </che:organisationAcronym>
@@ -87,13 +87,13 @@
        ================================================================ -->
   <xsl:template match="eCH0271:CI_Individual" mode="party">
     <cit:CI_Individual>
-      <xsl:if test="eCH0271:name">
+      <xsl:if test="f271:has-value(eCH0271:name)">
         <cit:name>
           <xsl:apply-templates select="eCH0271:name" mode="multilingual-text"/>
         </cit:name>
       </xsl:if>
       <xsl:apply-templates select="f271:related(., 'CI_Contact', 'contactInfo', 'CI_ResponsibleParty')" mode="contact-info"/>
-      <xsl:if test="eCH0271:positionName">
+      <xsl:if test="f271:has-value(eCH0271:positionName)">
         <cit:positionName>
           <xsl:apply-templates select="eCH0271:positionName" mode="multilingual-text"/>
         </cit:positionName>
@@ -130,11 +130,19 @@
   <xsl:template match="eCH0271:CI_Telephone" mode="phone">
     <cit:phone>
       <cit:CI_Telephone>
-        <cit:number>
-          <gco:CharacterString>
-            <xsl:value-of select="normalize-space(eCH0271:number)"/>
-          </gco:CharacterString>
-        </cit:number>
+        <!-- cit:number is mandatory -->
+        <xsl:choose>
+          <xsl:when test="f271:has-value(eCH0271:number)">
+            <cit:number>
+              <gco:CharacterString>
+                <xsl:value-of select="normalize-space(eCH0271:number)"/>
+              </gco:CharacterString>
+            </cit:number>
+          </xsl:when>
+          <xsl:otherwise>
+            <cit:number gco:nilReason="missing"/>
+          </xsl:otherwise>
+        </xsl:choose>
         <xsl:if test="normalize-space(eCH0271:numberType) != ''">
           <cit:numberType>
             <cit:CI_TelephoneTypeCode codeList="{$CL}CI_TelephoneTypeCode" codeListValue="{normalize-space(eCH0271:numberType)}">
@@ -159,14 +167,14 @@
        ================================================================ -->
   <xsl:template match="eCH0271:CI_Address" mode="address">
     <cit:CI_Address>
-      <xsl:for-each select="eCH0271:deliveryPoint">
+      <xsl:for-each select="eCH0271:deliveryPoint[f271:has-value(.)]">
         <cit:deliveryPoint>
           <gco:CharacterString>
             <xsl:value-of select="normalize-space(.)"/>
           </gco:CharacterString>
         </cit:deliveryPoint>
       </xsl:for-each>
-      <xsl:if test="eCH0271:city">
+      <xsl:if test="f271:has-value(eCH0271:city)">
         <cit:city>
           <gco:CharacterString>
             <xsl:value-of select="normalize-space(eCH0271:city)"/>
@@ -180,14 +188,14 @@
           </gco:CharacterString>
         </cit:administrativeArea>
       </xsl:if>
-      <xsl:if test="eCH0271:postalCode">
+      <xsl:if test="f271:has-value(eCH0271:postalCode)">
         <cit:postalCode>
           <gco:CharacterString>
             <xsl:value-of select="normalize-space(eCH0271:postalCode)"/>
           </gco:CharacterString>
         </cit:postalCode>
       </xsl:if>
-      <xsl:if test="eCH0271:country">
+      <xsl:if test="f271:has-value(eCH0271:country)">
         <cit:country>
           <gco:CharacterString>
             <xsl:call-template name="country-code">
@@ -196,7 +204,7 @@
           </gco:CharacterString>
         </cit:country>
       </xsl:if>
-      <xsl:for-each select="eCH0271:electronicMailAddress">
+      <xsl:for-each select="eCH0271:electronicMailAddress[f271:has-value(.)]">
         <cit:electronicMailAddress>
           <gco:CharacterString>
             <xsl:value-of select="normalize-space(.)"/>

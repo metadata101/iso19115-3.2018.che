@@ -9,6 +9,7 @@
   xmlns:eCH0271="http://www.interlis.ch/xtf/2.4/eCH0271"
   xmlns:cit="http://standards.iso.org/iso/19115/-3/cit/2.0"
   xmlns:gco="http://standards.iso.org/iso/19115/-3/gco/1.0"
+  xmlns:f271="urn:ech0271-functions"
   exclude-result-prefixes="#all">
 
   <!-- ================================================================
@@ -50,13 +51,19 @@
           </xsl:otherwise>
         </xsl:choose>
       </cit:date>
-      <xsl:if test="$dateObj/eCH0271:dateType">
-        <cit:dateType>
-          <xsl:call-template name="date-type-code">
-            <xsl:with-param name="value" select="normalize-space($dateObj/eCH0271:dateType)"/>
-          </xsl:call-template>
-        </cit:dateType>
-      </xsl:if>
+      <xsl:choose>
+        <xsl:when test="f271:has-value($dateObj/eCH0271:dateType)">
+          <cit:dateType>
+            <xsl:call-template name="date-type-code">
+              <xsl:with-param name="value" select="normalize-space($dateObj/eCH0271:dateType)"/>
+            </xsl:call-template>
+          </cit:dateType>
+        </xsl:when>
+        <xsl:otherwise>
+          <!-- cit:dateType is mandatory -->
+          <cit:dateType gco:nilReason="missing"/>
+        </xsl:otherwise>
+      </xsl:choose>
     </cit:CI_Date>
   </xsl:template>
 

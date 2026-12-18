@@ -92,11 +92,19 @@
           </gco:CharacterString>
         </mdq:explanation>
       </xsl:if>
-      <mdq:pass>
-        <gco:Boolean>
-          <xsl:value-of select="normalize-space(eCH0271:pass)"/>
-        </gco:Boolean>
-      </mdq:pass>
+      <xsl:choose>
+        <xsl:when test="f271:has-value(eCH0271:pass)">
+          <mdq:pass>
+            <gco:Boolean>
+              <xsl:value-of select="normalize-space(eCH0271:pass)"/>
+            </gco:Boolean>
+          </mdq:pass>
+        </xsl:when>
+        <xsl:otherwise>
+          <!-- mdq:pass is mandatory -->
+          <mdq:pass gco:nilReason="missing"/>
+        </xsl:otherwise>
+      </xsl:choose>
     </mdq:DQ_ConformanceResult>
   </xsl:template>
 

@@ -29,7 +29,7 @@
   <xsl:template match="eCH0271:CHE_MD_MaintenanceInformation" mode="maintenance-object">
     <che:CHE_MD_MaintenanceInformation gco:isoType="mmi:MD_MaintenanceInformation">
       <!-- Maintenance and update frequency -->
-      <xsl:if test="eCH0271:maintenanceAndUpdateFrequency">
+      <xsl:if test="f271:has-value(eCH0271:maintenanceAndUpdateFrequency)">
         <mmi:maintenanceAndUpdateFrequency>
           <xsl:call-template name="frequency-code">
             <xsl:with-param name="value" select="normalize-space(eCH0271:maintenanceAndUpdateFrequency)"/>
@@ -37,7 +37,7 @@
         </mmi:maintenanceAndUpdateFrequency>
       </xsl:if>
       <!-- Maintenance note -->
-      <xsl:for-each select="eCH0271:maintenanceNote">
+      <xsl:for-each select="eCH0271:maintenanceNote[f271:has-value(.)]">
         <mmi:maintenanceNote>
           <xsl:apply-templates select="." mode="multilingual-text"/>
         </mmi:maintenanceNote>

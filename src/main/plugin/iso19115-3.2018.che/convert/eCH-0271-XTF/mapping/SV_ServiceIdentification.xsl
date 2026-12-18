@@ -25,15 +25,23 @@
         <xsl:call-template name="md-identification-common"/>
 
         <!-- serviceType: gml_CodeType (code, optional codeSpace) → gco:ScopedName -->
+        <!-- srv:serviceType is mandatory: without a code it is missing -->
         <xsl:variable name="serviceType" select="eCH0271:serviceType/eCH0271:gml_CodeType"/>
-        <srv:serviceType>
-          <gco:ScopedName>
-            <xsl:if test="normalize-space($serviceType/eCH0271:codeSpace) != ''">
-              <xsl:attribute name="codeSpace" select="normalize-space($serviceType/eCH0271:codeSpace)"/>
-            </xsl:if>
-            <xsl:value-of select="normalize-space($serviceType/eCH0271:code)"/>
-          </gco:ScopedName>
-        </srv:serviceType>
+        <xsl:choose>
+          <xsl:when test="f271:has-value($serviceType/eCH0271:code)">
+            <srv:serviceType>
+              <gco:ScopedName>
+                <xsl:if test="normalize-space($serviceType/eCH0271:codeSpace) != ''">
+                  <xsl:attribute name="codeSpace" select="normalize-space($serviceType/eCH0271:codeSpace)"/>
+                </xsl:if>
+                <xsl:value-of select="normalize-space($serviceType/eCH0271:code)"/>
+              </gco:ScopedName>
+            </srv:serviceType>
+          </xsl:when>
+          <xsl:otherwise>
+            <srv:serviceType gco:nilReason="missing"/>
+          </xsl:otherwise>
+        </xsl:choose>
 
         <xsl:for-each select="eCH0271:serviceTypeVersion[normalize-space() != '']">
           <srv:serviceTypeVersion>
@@ -88,7 +96,7 @@
           <srv:DCPList codeList="{$CL}DCPList" codeListValue="{normalize-space()}"/>
         </srv:distributedComputingPlatform>
       </xsl:for-each>
-      <xsl:for-each select="eCH0271:operationDescription">
+      <xsl:for-each select="eCH0271:operationDescription[f271:has-value(.)]">
         <srv:operationDescription>
           <xsl:apply-templates select="." mode="multilingual-text"/>
         </srv:operationDescription>

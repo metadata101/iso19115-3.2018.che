@@ -10,6 +10,7 @@
   xmlns:mdb="http://standards.iso.org/iso/19115/-3/mdb/2.0"
   xmlns:mcc="http://standards.iso.org/iso/19115/-3/mcc/1.0"
   xmlns:gco="http://standards.iso.org/iso/19115/-3/gco/1.0"
+  xmlns:f271="urn:ech0271-functions"
   exclude-result-prefixes="#all">
 
   <!-- ================================================================
@@ -25,7 +26,7 @@
         <mcc:MD_Identifier>
           <mcc:code>
             <xsl:choose>
-              <xsl:when test="$idObj/eCH0271:code">
+              <xsl:when test="f271:has-value($idObj/eCH0271:code)">
                 <xsl:apply-templates select="$idObj/eCH0271:code" mode="multilingual-text"/>
               </xsl:when>
               <xsl:otherwise>
@@ -56,10 +57,10 @@
             <xsl:with-param name="value" select="normalize-space(eCH0271:resourceScope)"/>
           </xsl:call-template>
         </mdb:resourceScope>
-        <xsl:if test="eCH0271:name">
+        <xsl:if test="f271:has-value(eCH0271:name)">
           <mdb:name>
             <gco:CharacterString>
-              <xsl:value-of select="eCH0271:name"/>
+              <xsl:value-of select="normalize-space(eCH0271:name)"/>
             </gco:CharacterString>
           </mdb:name>
         </xsl:if>

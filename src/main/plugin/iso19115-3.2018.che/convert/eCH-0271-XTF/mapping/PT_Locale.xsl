@@ -35,7 +35,7 @@
         </xsl:if>
         <!-- Character encoding: must be present (with nilReason if missing) -->
         <xsl:choose>
-          <xsl:when test="eCH0271:characterEncoding">
+          <xsl:when test="f271:has-value(eCH0271:characterEncoding)">
             <lan:characterEncoding>
               <xsl:call-template name="character-set-code">
                 <xsl:with-param name="value" select="normalize-space(eCH0271:characterEncoding)"/>
@@ -70,7 +70,7 @@
       </xsl:if>
       <!-- Character encoding: must be present (with nilReason if missing) -->
       <xsl:choose>
-        <xsl:when test="eCH0271:characterEncoding">
+        <xsl:when test="f271:has-value(eCH0271:characterEncoding)">
           <lan:characterEncoding>
             <xsl:call-template name="character-set-code">
               <xsl:with-param name="value" select="normalize-space(eCH0271:characterEncoding)"/>
@@ -106,7 +106,7 @@
       </xsl:if>
       <!-- Character encoding: must be present (with nilReason if missing) -->
       <xsl:choose>
-        <xsl:when test="eCH0271:characterEncoding">
+        <xsl:when test="f271:has-value(eCH0271:characterEncoding)">
           <lan:characterEncoding>
             <xsl:call-template name="character-set-code">
               <xsl:with-param name="value" select="normalize-space(eCH0271:characterEncoding)"/>

@@ -16,7 +16,7 @@
   <xsl:template match="eCH0271:LI_Lineage" mode="lineage">
     <mdb:resourceLineage>
       <mrl:LI_Lineage>
-        <xsl:if test="eCH0271:statement">
+        <xsl:if test="f271:has-value(eCH0271:statement)">
           <mrl:statement>
             <xsl:apply-templates select="eCH0271:statement" mode="multilingual-text"/>
           </mrl:statement>
@@ -36,7 +36,7 @@
        ================================================================ -->
   <xsl:template match="eCH0271:LI_Source" mode="lineage-source">
     <mrl:LI_Source>
-      <xsl:if test="eCH0271:description">
+      <xsl:if test="f271:has-value(eCH0271:description)">
         <mrl:description>
           <xsl:apply-templates select="eCH0271:description" mode="multilingual-text"/>
         </mrl:description>

@@ -17,12 +17,18 @@
        ================================================================ -->
   <xsl:template match="eCH0271:CI_Citation" mode="citation">
     <cit:CI_Citation>
-      <xsl:for-each select="eCH0271:title">
-        <cit:title>
-          <xsl:apply-templates select="." mode="multilingual-text"/>
-        </cit:title>
-      </xsl:for-each>
-      <xsl:for-each select="eCH0271:alternateTitle">
+      <xsl:choose>
+        <xsl:when test="f271:has-value(eCH0271:title)">
+          <cit:title>
+            <xsl:apply-templates select="eCH0271:title" mode="multilingual-text"/>
+          </cit:title>
+        </xsl:when>
+        <xsl:otherwise>
+          <!-- cit:title is mandatory -->
+          <cit:title gco:nilReason="missing"/>
+        </xsl:otherwise>
+      </xsl:choose>
+      <xsl:for-each select="eCH0271:alternateTitle[f271:has-value(.)]">
         <cit:alternateTitle>
           <xsl:apply-templates select="." mode="multilingual-text"/>
         </cit:alternateTitle>
