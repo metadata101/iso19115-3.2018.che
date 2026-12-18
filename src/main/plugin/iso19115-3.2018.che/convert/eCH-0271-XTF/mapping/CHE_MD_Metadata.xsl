@@ -230,19 +230,25 @@
   <xsl:template match="eCH0271:CHE_MD_Legislation" mode="legislation">
     <che:legislationInformation>
       <che:CHE_MD_Legislation>
-        <!-- country (ISO 3166) - convert CHE to CH -->
-        <xsl:if test="normalize-space(eCH0271:country) != ''">
-          <che:country>
-            <xsl:variable name="countryCode" select="normalize-space(eCH0271:country)"/>
-            <xsl:variable name="mappedCountry">
-              <xsl:choose>
-                <xsl:when test="$countryCode = 'CHE'">CH</xsl:when>
-                <xsl:otherwise><xsl:value-of select="$countryCode"/></xsl:otherwise>
-              </xsl:choose>
-            </xsl:variable>
-            <lan:CountryCode codeList="{$CL}CountryCode" codeListValue="{$mappedCountry}"/>
-          </che:country>
+        <!-- country: eCH-0271 ISO 3166-1 alpha-3 → lan:CountryCode alpha-2.
+             eCH-0271 allows several countries (V1.1.0, Tableau 10: M, N), the
+             CHE schema exactly one: a legislation with several countries is
+             not converted, rather than silently losing countries. -->
+        <xsl:variable name="countries" select="eCH0271:country[normalize-space() != '']"/>
+        <xsl:if test="count($countries) > 1">
+          <xsl:message terminate="yes"
+            select="concat('eCH-0271 legislation ', (@ili:tid, '(no tid)')[1], ' has ',
+                           count($countries), ' countries (',
+                           string-join($countries/normalize-space(), ', '),
+                           '): the CHE schema allows only one.')"/>
         </xsl:if>
+        <xsl:for-each select="$countries">
+          <che:country>
+            <xsl:call-template name="country-code-element">
+              <xsl:with-param name="value" select="normalize-space(.)"/>
+            </xsl:call-template>
+          </che:country>
+        </xsl:for-each>
 
         <!-- language (ISO 639-1 in eCH-0271, ISO 639-2 in ISO CHE) -->
         <xsl:for-each select="eCH0271:language[normalize-space() != '']">

@@ -147,31 +147,11 @@
   </xsl:template>
 
   <!-- ================================================================
-       Country code converter: ISO 3166-1 alpha-3 → alpha-2
+       Country code converter: eCH-0271 (ISO 3166-1 alpha-3) → alpha-2
        ================================================================ -->
   <xsl:template name="country-code">
     <xsl:param name="value" as="xs:string"/>
-    <xsl:variable name="countryCode">
-      <xsl:choose>
-        <!-- ISO 3166-1 alpha-3 to alpha-2 conversion (common countries) -->
-        <xsl:when test="$value = 'CHE' or $value = 'che'">CH</xsl:when>
-        <xsl:when test="$value = 'FRA' or $value = 'fra'">FR</xsl:when>
-        <xsl:when test="$value = 'ITA' or $value = 'ita'">IT</xsl:when>
-        <xsl:when test="$value = 'AUT' or $value = 'aut'">AT</xsl:when>
-        <xsl:when test="$value = 'DEU' or $value = 'deu'">DE</xsl:when>
-        <xsl:when test="$value = 'ESP' or $value = 'esp'">ES</xsl:when>
-        <xsl:when test="$value = 'GBR' or $value = 'gbr'">GB</xsl:when>
-        <xsl:when test="$value = 'NLD' or $value = 'nld'">NL</xsl:when>
-        <xsl:when test="$value = 'BEL' or $value = 'bel'">BE</xsl:when>
-        <xsl:when test="$value = 'USA' or $value = 'usa'">US</xsl:when>
-        <xsl:when test="$value = 'CAN' or $value = 'can'">CA</xsl:when>
-        <!-- If already 2 letters, pass through -->
-        <xsl:otherwise>
-          <xsl:value-of select="upper-case($value)"/>
-        </xsl:otherwise>
-      </xsl:choose>
-    </xsl:variable>
-    <xsl:value-of select="$countryCode"/>
+    <xsl:value-of select="f271:iso3166-alpha2($value)"/>
   </xsl:template>
 
   <!-- ================================================================

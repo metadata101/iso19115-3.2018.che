@@ -58,8 +58,8 @@ public class Ech0271XtfToIso19115cheConversionTest {
     }
 
     /**
-     * Also covers a locale country (ISO 3166-1 alpha-3, CHE) becoming a lan:CountryCode codelist value
-     * (alpha-2, CH), as lan:country does not accept a gco:CharacterString.
+     * Also covers locale countries (ISO 3166-1 alpha-3, CHE and LIE) becoming lan:CountryCode codelist
+     * values (alpha-2, CH and LI), as lan:country does not accept a gco:CharacterString.
      */
     @Test
     public void convertSimpleTestEch0271Xtf() throws Exception {
@@ -221,6 +221,15 @@ public class Ech0271XtfToIso19115cheConversionTest {
     @Test
     public void failUndeclaredLanguageEch0271Xtf() {
         assertThrows(Exception.class, () -> transform("eCH0271_undeclared_language"));
+    }
+
+    /**
+     * eCH-0271 allows several countries per legislation (V1.1.0, Tableau 10), the CHE schema only one:
+     * the conversion fails rather than dropping countries.
+     */
+    @Test
+    public void failLegislationWithSeveralCountriesEch0271Xtf() {
+        assertThrows(Exception.class, () -> transform("eCH0271_legislation_countries"));
     }
 
     private static Set<String> declaredLocales(String xml) {

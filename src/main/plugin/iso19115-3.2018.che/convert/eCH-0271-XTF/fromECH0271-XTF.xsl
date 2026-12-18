@@ -83,6 +83,7 @@
   <xsl:include href="utility/multilingual-text.xsl"/>
   <xsl:include href="utility/references.xsl"/>
   <xsl:include href="utility/languages.xsl"/>
+  <xsl:include href="utility/countries.xsl"/>
   <xsl:include href="utility/norm-checks.xsl"/>
 
   <!-- Optional UUID override -->
@@ -113,12 +114,7 @@
   <!-- Generate lan:CountryCode with codeList and an ISO 3166-1 alpha-2 codeListValue -->
   <xsl:template name="country-code-element">
     <xsl:param name="value" as="xs:string"/>
-    <xsl:variable name="countryCode">
-      <xsl:call-template name="country-code">
-        <xsl:with-param name="value" select="$value"/>
-      </xsl:call-template>
-    </xsl:variable>
-    <lan:CountryCode codeList="{$CL}CountryCode" codeListValue="{$countryCode}"/>
+    <lan:CountryCode codeList="{$CL}CountryCode" codeListValue="{f271:iso3166-alpha2($value)}"/>
   </xsl:template>
 
   <!-- Generate lan:MD_CharacterSetCode with codeList and codeListValue -->
