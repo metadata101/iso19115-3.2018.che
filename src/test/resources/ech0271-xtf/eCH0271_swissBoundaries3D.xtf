@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<ili:transfer xmlns:Localisation_V2="http://www.interlis.ch/xtf/2.4/Localisation_V2" xmlns:eCH0271="http://www.interlis.ch/xtf/2.4/eCH0271" xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS">
+<ili:transfer xmlns:Localisation_V2="http://www.interlis.ch/xtf/2.4/Localisation_V2" xmlns:eCH0271="http://www.interlis.ch/xtf/2.4/eCH0271" xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS" xmlns:geom="http://www.interlis.ch/geometry/1.0">
   <ili:headersection>
     <ili:models>
       <ili:model>eCH0271</ili:model>
@@ -16,6 +16,12 @@
             <eCH0271:characterEncoding>utf8</eCH0271:characterEncoding>
           </eCH0271:PT_Locale>
         </eCH0271:defaultLocale>
+        <eCH0271:otherLocale>
+          <eCH0271:PT_Locale>
+            <eCH0271:language>fr</eCH0271:language>
+            <eCH0271:characterEncoding>utf8</eCH0271:characterEncoding>
+          </eCH0271:PT_Locale>
+        </eCH0271:otherLocale>
         <eCH0271:dateInfo>
           <eCH0271:CI_Date>
             <eCH0271:date>2011-01-24T00:00:00.0</eCH0271:date>
@@ -136,6 +142,12 @@
             <eCH0271:characterEncoding>utf8</eCH0271:characterEncoding>
           </eCH0271:PT_Locale>
         </eCH0271:defaultLocale>
+        <eCH0271:otherLocale>
+          <eCH0271:PT_Locale>
+            <eCH0271:language>fr</eCH0271:language>
+            <eCH0271:characterEncoding>utf8</eCH0271:characterEncoding>
+          </eCH0271:PT_Locale>
+        </eCH0271:otherLocale>
         <eCH0271:basicGeodata>true</eCH0271:basicGeodata>
         <eCH0271:basicGeodataInformation>
           <eCH0271:CHE_MD_BasicGeodataInformation>
@@ -177,6 +189,12 @@
                 <Localisation_V2:Text>Schweiz und Fürstentum Liechtenstein</Localisation_V2:Text>
               </Localisation_V2:LocalisedMText>
             </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Suisse et Principauté de Liechtenstein</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
           </Localisation_V2:MultilingualMText>
         </eCH0271:description>
         <eCH0271:MD_DataIdentification ili:ref="identification_001"/>
@@ -188,6 +206,73 @@
         <eCH0271:eastBoundLongitude>10.4921</eCH0271:eastBoundLongitude>
         <eCH0271:westBoundLongitude>5.9560</eCH0271:westBoundLongitude>
       </eCH0271:EX_GeographicBoundingBox>
+      <eCH0271:EX_Extent ili:tid="extent_002">
+        <eCH0271:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>de</Localisation_V2:Language>
+                <Localisation_V2:Text>Umriss der Schweiz mit der Enklave Büsingen; Fürstentum Liechtenstein</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>fr</Localisation_V2:Language>
+                <Localisation_V2:Text>Contour de la Suisse avec l'enclave de Büsingen ; Principauté de Liechtenstein</Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271:description>
+        <eCH0271:MD_DataIdentification ili:ref="identification_001"/>
+      </eCH0271:EX_Extent>
+      <eCH0271:EX_BoundingPolygon ili:tid="polygon_001">
+        <eCH0271:extentTypeCode>true</eCH0271:extentTypeCode>
+        <eCH0271:polygon>
+          <geom:surface>
+            <geom:exterior>
+              <geom:polyline>
+                <geom:coord><geom:c1>5.9560</geom:c1><geom:c2>46.1320</geom:c2></geom:coord>
+                <geom:coord><geom:c1>6.4500</geom:c1><geom:c2>46.9000</geom:c2></geom:coord>
+                <geom:coord><geom:c1>7.0000</geom:c1><geom:c2>47.4500</geom:c2></geom:coord>
+                <geom:coord><geom:c1>7.5900</geom:c1><geom:c2>47.5900</geom:c2></geom:coord>
+                <geom:coord><geom:c1>8.5700</geom:c1><geom:c2>47.8085</geom:c2></geom:coord>
+                <geom:coord><geom:c1>9.5600</geom:c1><geom:c2>47.5400</geom:c2></geom:coord>
+                <geom:coord><geom:c1>9.4700</geom:c1><geom:c2>47.2700</geom:c2></geom:coord>
+                <geom:coord><geom:c1>9.4800</geom:c1><geom:c2>47.0500</geom:c2></geom:coord>
+                <geom:coord><geom:c1>10.4921</geom:c1><geom:c2>46.8500</geom:c2></geom:coord>
+                <geom:coord><geom:c1>10.1500</geom:c1><geom:c2>46.2300</geom:c2></geom:coord>
+                <geom:coord><geom:c1>9.0200</geom:c1><geom:c2>45.8179</geom:c2></geom:coord>
+                <geom:coord><geom:c1>8.4400</geom:c1><geom:c2>46.4600</geom:c2></geom:coord>
+                <geom:coord><geom:c1>7.0400</geom:c1><geom:c2>45.9300</geom:c2></geom:coord>
+                <geom:coord><geom:c1>5.9560</geom:c1><geom:c2>46.1320</geom:c2></geom:coord>
+              </geom:polyline>
+            </geom:exterior>
+            <geom:interior>
+              <geom:polyline>
+                <geom:coord><geom:c1>8.6800</geom:c1><geom:c2>47.6900</geom:c2></geom:coord>
+                <geom:coord><geom:c1>8.7100</geom:c1><geom:c2>47.6900</geom:c2></geom:coord>
+                <geom:coord><geom:c1>8.7100</geom:c1><geom:c2>47.7050</geom:c2></geom:coord>
+                <geom:coord><geom:c1>8.6800</geom:c1><geom:c2>47.7050</geom:c2></geom:coord>
+                <geom:coord><geom:c1>8.6800</geom:c1><geom:c2>47.6900</geom:c2></geom:coord>
+              </geom:polyline>
+            </geom:interior>
+          </geom:surface>
+        </eCH0271:polygon>
+        <eCH0271:polygon>
+          <geom:surface>
+            <geom:exterior>
+              <geom:polyline>
+                <geom:coord><geom:c1>9.4800</geom:c1><geom:c2>47.0500</geom:c2></geom:coord>
+                <geom:coord><geom:c1>9.6100</geom:c1><geom:c2>47.0600</geom:c2></geom:coord>
+                <geom:coord><geom:c1>9.6400</geom:c1><geom:c2>47.1900</geom:c2></geom:coord>
+                <geom:coord><geom:c1>9.5500</geom:c1><geom:c2>47.2700</geom:c2></geom:coord>
+                <geom:coord><geom:c1>9.4700</geom:c1><geom:c2>47.2700</geom:c2></geom:coord>
+                <geom:coord><geom:c1>9.4800</geom:c1><geom:c2>47.0500</geom:c2></geom:coord>
+              </geom:polyline>
+            </geom:exterior>
+          </geom:surface>
+        </eCH0271:polygon>
+      </eCH0271:EX_BoundingPolygon>
       <eCH0271:CHE_MD_MaintenanceInformation ili:tid="maintenance_001">
         <eCH0271:maintenanceAndUpdateFrequency>asNeeded</eCH0271:maintenanceAndUpdateFrequency>
         <eCH0271:MD_Identification ili:ref="identification_001"/>
@@ -333,6 +418,10 @@
       <eCH0271:EX_ExtentgeographicElement>
         <eCH0271:EX_Extent ili:ref="extent_001"/>
         <eCH0271:geographicElement ili:ref="bbox_001"/>
+      </eCH0271:EX_ExtentgeographicElement>
+      <eCH0271:EX_ExtentgeographicElement>
+        <eCH0271:EX_Extent ili:ref="extent_002"/>
+        <eCH0271:geographicElement ili:ref="polygon_001"/>
       </eCH0271:EX_ExtentgeographicElement>
       <eCH0271:MD_IdentificationpointOfContact>
         <eCH0271:pointOfContact ili:ref="responsibility_001"/>

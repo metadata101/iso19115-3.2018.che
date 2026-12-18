@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- eCH0271 → ISO 19115-3:2018 CHE extent mapping
-     Transforms: EX_Extent, EX_GeographicBoundingBox -->
+     Transforms: EX_Extent, EX_GeographicBoundingBox, EX_BoundingPolygon,
+     EX_TemporalExtent, EX_VerticalExtent -->
 <xsl:stylesheet version="2.0"
   xmlns:xsl  ="http://www.w3.org/1999/XSL/Transform"
   xmlns:xs   ="http://www.w3.org/2001/XMLSchema"
   xmlns:ili  ="http://www.interlis.ch/xtf/2.4/INTERLIS"
   xmlns:eCH0271="http://www.interlis.ch/xtf/2.4/eCH0271"
   xmlns:Localisation_V2="http://www.interlis.ch/xtf/2.4/Localisation_V2"
+  xmlns:geom ="http://www.interlis.ch/geometry/1.0"
   xmlns:f271 ="urn:ech0271-functions"
   xmlns:gex  ="http://standards.iso.org/iso/19115/-3/gex/1.0"
   xmlns:gco  ="http://standards.iso.org/iso/19115/-3/gco/1.0"
@@ -28,9 +30,9 @@
       </xsl:if>
 
       <!-- geographicElement -->
-      <xsl:for-each select="f271:related(., 'EX_GeographicBoundingBox', 'geographicElement', 'EX_Extent')">
+      <xsl:for-each select="f271:related(., ('EX_GeographicBoundingBox', 'EX_BoundingPolygon'), 'geographicElement', 'EX_Extent')">
         <gex:geographicElement>
-          <xsl:apply-templates select="." mode="geographic-bbox"/>
+          <xsl:apply-templates select="." mode="geographic-element"/>
         </gex:geographicElement>
       </xsl:for-each>
 
@@ -108,7 +110,7 @@
   <!-- ================================================================
        EX_GeographicBoundingBox element processing
        ================================================================ -->
-  <xsl:template match="eCH0271:EX_GeographicBoundingBox" mode="geographic-bbox">
+  <xsl:template match="eCH0271:EX_GeographicBoundingBox" mode="geographic-element">
     <gex:EX_GeographicBoundingBox>
       <!-- extentTypeCode (optional) -->
       <xsl:if test="normalize-space(eCH0271:extentTypeCode) != ''">
@@ -159,6 +161,69 @@
         </gex:northBoundLatitude>
       </xsl:if>
     </gex:EX_GeographicBoundingBox>
+  </xsl:template>
+
+  <!-- ================================================================
+       EX_BoundingPolygon: each GM_Object (one geom:surface) becomes a
+       surfaceMember of a single gml:MultiSurface
+       GM_Point is (longitude, latitude) in degrees.
+       ================================================================ -->
+  <xsl:template match="eCH0271:EX_BoundingPolygon" mode="geographic-element">
+    <gex:EX_BoundingPolygon>
+      <xsl:if test="normalize-space(eCH0271:extentTypeCode) != ''">
+        <gex:extentTypeCode>
+          <gco:Boolean>
+            <xsl:value-of select="normalize-space(eCH0271:extentTypeCode)"/>
+          </gco:Boolean>
+        </gex:extentTypeCode>
+      </xsl:if>
+      <gex:polygon>
+        <gml:MultiSurface gml:id="{concat('ms-', generate-id())}">
+          <xsl:for-each select="eCH0271:polygon/geom:surface">
+            <gml:surfaceMember>
+              <gml:Polygon gml:id="{concat('p-', generate-id())}">
+                <xsl:for-each select="geom:exterior">
+                  <gml:exterior>
+                    <xsl:apply-templates select="." mode="linear-ring"/>
+                  </gml:exterior>
+                </xsl:for-each>
+                <xsl:for-each select="geom:interior">
+                  <gml:interior>
+                    <xsl:apply-templates select="." mode="linear-ring"/>
+                  </gml:interior>
+                </xsl:for-each>
+              </gml:Polygon>
+            </gml:surfaceMember>
+          </xsl:for-each>
+        </gml:MultiSurface>
+      </gex:polygon>
+    </gex:EX_BoundingPolygon>
+  </xsl:template>
+
+  <!-- Boundary (one or more polylines) → gml:LinearRing. Polylines of a
+       boundary follow each other, so the start point of each following
+       polyline repeats the end point of the previous one and is skipped.
+       An arc has no LinearRing equivalent: it is replaced by two straight
+       segments through its intermediate point (a1, a2). -->
+  <xsl:template match="geom:exterior | geom:interior" mode="linear-ring">
+    <xsl:variable name="points" as="xs:string*">
+      <xsl:for-each select="geom:polyline">
+        <xsl:variable name="first" select="position() = 1"/>
+        <xsl:for-each select="*[self::geom:coord or self::geom:arc]">
+          <xsl:if test="self::geom:arc">
+            <xsl:sequence select="concat(normalize-space(geom:a1), ' ', normalize-space(geom:a2))"/>
+          </xsl:if>
+          <xsl:if test="$first or position() > 1">
+            <xsl:sequence select="concat(normalize-space(geom:c1), ' ', normalize-space(geom:c2))"/>
+          </xsl:if>
+        </xsl:for-each>
+      </xsl:for-each>
+    </xsl:variable>
+    <gml:LinearRing>
+      <gml:posList srsDimension="2">
+        <xsl:value-of select="$points" separator=" "/>
+      </gml:posList>
+    </gml:LinearRing>
   </xsl:template>
 
 </xsl:stylesheet>
