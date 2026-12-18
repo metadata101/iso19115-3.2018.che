@@ -189,7 +189,42 @@
         <eCH0271:MD_Identification ili:ref="identification_001"/>
       </eCH0271:CHE_MD_MaintenanceInformation>
       <eCH0271:MD_DigitalTransferOptions ili:tid="transfer_options_001">
+        <eCH0271:MD_Distribution ili:ref="distribution_001"/>
       </eCH0271:MD_DigitalTransferOptions>
+      <eCH0271:CI_OnlineResource ili:tid="online_resource_001">
+        <eCH0271:protocol>WWW:LINK</eCH0271:protocol>
+        <eCH0271:description>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>de</Localisation_V2:Language>
+                <Localisation_V2:Text></Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271:description>
+        <eCH0271:name>
+          <Localisation_V2:MultilingualMText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedMText>
+                <Localisation_V2:Language>de</Localisation_V2:Language>
+                <Localisation_V2:Text></Localisation_V2:Text>
+              </Localisation_V2:LocalisedMText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualMText>
+        </eCH0271:name>
+        <eCH0271:linkage>
+          <Localisation_V2:MultilingualUri>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedUri>
+                <Localisation_V2:Language>de</Localisation_V2:Language>
+                <Localisation_V2:Text></Localisation_V2:Text>
+              </Localisation_V2:LocalisedUri>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualUri>
+        </eCH0271:linkage>
+        <eCH0271:MD_DigitalTransferOptions ili:ref="transfer_options_001"/>
+      </eCH0271:CI_OnlineResource>
       <eCH0271:MD_Distribution ili:tid="distribution_001">
         <eCH0271:MD_Metadata ili:ref="metadata_main_001"/>
       </eCH0271:MD_Distribution>

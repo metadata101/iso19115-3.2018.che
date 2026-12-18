@@ -206,7 +206,20 @@
     </che:CHE_MD_DataIdentification>
   </mdb:identificationInfo>
   <mdb:distributionInfo>
-    <mrd:MD_Distribution />
+    <mrd:MD_Distribution>
+      <mrd:transferOptions>
+        <mrd:MD_DigitalTransferOptions>
+          <mrd:onLine>
+            <cit:CI_OnlineResource>
+              <cit:linkage gco:nilReason="missing" />
+              <cit:protocol>
+                <gco:CharacterString>WWW:LINK</gco:CharacterString>
+              </cit:protocol>
+            </cit:CI_OnlineResource>
+          </mrd:onLine>
+        </mrd:MD_DigitalTransferOptions>
+      </mrd:transferOptions>
+    </mrd:MD_Distribution>
   </mdb:distributionInfo>
   <mdb:resourceLineage>
     <mrl:LI_Lineage>

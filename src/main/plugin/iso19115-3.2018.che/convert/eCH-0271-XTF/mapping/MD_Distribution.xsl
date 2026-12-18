@@ -117,12 +117,17 @@
     <xsl:param name="orRecord" as="element()"/>
 
     <cit:CI_OnlineResource>
-      <!-- linkage: plain text URL or MultilingualUri -->
-      <xsl:if test="normalize-space($orRecord/eCH0271:linkage) != ''">
-        <cit:linkage>
-          <xsl:apply-templates select="$orRecord/eCH0271:linkage" mode="multilingual-text"/>
-        </cit:linkage>
-      </xsl:if>
+      <!-- Mandatory cit:linkage : plain text URL or MultilingualUri. -->
+      <xsl:choose>
+        <xsl:when test="f271:has-value($orRecord/eCH0271:linkage)">
+          <cit:linkage>
+            <xsl:apply-templates select="$orRecord/eCH0271:linkage" mode="multilingual-text"/>
+          </cit:linkage>
+        </xsl:when>
+        <xsl:otherwise>
+          <cit:linkage gco:nilReason="missing"/>
+        </xsl:otherwise>
+      </xsl:choose>
 
       <!-- protocol -->
       <xsl:if test="normalize-space($orRecord/eCH0271:protocol) != ''">
@@ -134,14 +139,14 @@
       </xsl:if>
 
       <!-- name (inline MultilingualMText) -->
-      <xsl:for-each select="$orRecord/eCH0271:name[normalize-space() != '']">
+      <xsl:for-each select="$orRecord/eCH0271:name[f271:has-value(.)]">
         <cit:name>
           <xsl:apply-templates select="." mode="multilingual-text"/>
         </cit:name>
       </xsl:for-each>
 
       <!-- description (inline MultilingualMText) -->
-      <xsl:for-each select="$orRecord/eCH0271:description[normalize-space() != '']">
+      <xsl:for-each select="$orRecord/eCH0271:description[f271:has-value(.)]">
         <cit:description>
           <xsl:apply-templates select="." mode="multilingual-text"/>
         </cit:description>
