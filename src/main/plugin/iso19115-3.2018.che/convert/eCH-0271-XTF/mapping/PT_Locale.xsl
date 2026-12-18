@@ -26,11 +26,11 @@
             <xsl:with-param name="value" select="$langCode"/>
           </xsl:call-template>
         </lan:language>
-        <xsl:if test="eCH0271:country">
+        <xsl:if test="normalize-space(eCH0271:country) != ''">
           <lan:country>
-            <gco:CharacterString>
-              <xsl:value-of select="eCH0271:country"/>
-            </gco:CharacterString>
+            <xsl:call-template name="country-code-element">
+              <xsl:with-param name="value" select="normalize-space(eCH0271:country)"/>
+            </xsl:call-template>
           </lan:country>
         </xsl:if>
         <!-- Character encoding: must be present (with nilReason if missing) -->
@@ -61,11 +61,11 @@
           <xsl:with-param name="value" select="normalize-space(eCH0271:language)"/>
         </xsl:call-template>
       </lan:language>
-      <xsl:if test="eCH0271:country">
+      <xsl:if test="normalize-space(eCH0271:country) != ''">
         <lan:country>
-          <gco:CharacterString>
-            <xsl:value-of select="eCH0271:country"/>
-          </gco:CharacterString>
+          <xsl:call-template name="country-code-element">
+            <xsl:with-param name="value" select="normalize-space(eCH0271:country)"/>
+          </xsl:call-template>
         </lan:country>
       </xsl:if>
       <!-- Character encoding: must be present (with nilReason if missing) -->
@@ -97,11 +97,11 @@
           <xsl:with-param name="value" select="$langCode"/>
         </xsl:call-template>
       </lan:language>
-      <xsl:if test="eCH0271:country">
+      <xsl:if test="normalize-space(eCH0271:country) != ''">
         <lan:country>
-          <gco:CharacterString>
-            <xsl:value-of select="normalize-space(eCH0271:country)"/>
-          </gco:CharacterString>
+          <xsl:call-template name="country-code-element">
+            <xsl:with-param name="value" select="normalize-space(eCH0271:country)"/>
+          </xsl:call-template>
         </lan:country>
       </xsl:if>
       <!-- Character encoding: must be present (with nilReason if missing) -->

@@ -31,7 +31,7 @@ import org.junit.Test;
  */
 public class Ech0271XtfToIso19115cheConversionTest {
 
-    private static final boolean GENERATE_EXPECTED_FILE = true;
+    private static final boolean GENERATE_EXPECTED_FILE = false;
 
     @BeforeClass
     public static void initSaxon() {
@@ -57,6 +57,10 @@ public class Ech0271XtfToIso19115cheConversionTest {
         transformToIsoCompareValidate("conventionDesAlpesTousLesChamps-eCH0271");
     }
 
+    /**
+     * Also covers a locale country (ISO 3166-1 alpha-3, CHE) becoming a lan:CountryCode codelist value
+     * (alpha-2, CH), as lan:country does not accept a gco:CharacterString.
+     */
     @Test
     public void convertSimpleTestEch0271Xtf() throws Exception {
         transformToIsoCompareValidate("eCH0271_simple_test");

@@ -110,6 +110,17 @@
     </lan:LanguageCode>
   </xsl:template>
 
+  <!-- Generate lan:CountryCode with codeList and an ISO 3166-1 alpha-2 codeListValue -->
+  <xsl:template name="country-code-element">
+    <xsl:param name="value" as="xs:string"/>
+    <xsl:variable name="countryCode">
+      <xsl:call-template name="country-code">
+        <xsl:with-param name="value" select="$value"/>
+      </xsl:call-template>
+    </xsl:variable>
+    <lan:CountryCode codeList="{$CL}CountryCode" codeListValue="{$countryCode}"/>
+  </xsl:template>
+
   <!-- Generate lan:MD_CharacterSetCode with codeList and codeListValue -->
   <xsl:template name="character-set-code">
     <xsl:param name="value" as="xs:string"/>
