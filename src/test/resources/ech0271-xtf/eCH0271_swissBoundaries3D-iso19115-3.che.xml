@@ -275,7 +275,7 @@
                 <gco:Boolean>true</gco:Boolean>
               </gex:extentTypeCode>
               <gex:polygon>
-                <gml:MultiSurface gml:id="ms-d23e151">
+                <gml:MultiSurface gml:id="ms-d23e151" srsName="CRS:84">
                   <gml:surfaceMember>
                     <gml:Polygon gml:id="p-d23e154">
                       <gml:exterior>

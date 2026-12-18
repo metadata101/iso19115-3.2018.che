@@ -173,7 +173,9 @@
   <!-- ================================================================
        EX_BoundingPolygon: each GM_Object (one geom:surface) becomes a
        surfaceMember of a single gml:MultiSurface
-       GM_Point is (longitude, latitude) in degrees.
+       GM_Point is (longitude, latitude) in degrees: the MultiSurface
+       declares CRS:84 (WGS 84 in longitude/latitude order), the value
+       update-fixed-info.xsl uses for an empty srsName.
        ================================================================ -->
   <xsl:template match="eCH0271:EX_BoundingPolygon" mode="geographic-element">
     <gex:EX_BoundingPolygon>
@@ -185,7 +187,7 @@
         </gex:extentTypeCode>
       </xsl:if>
       <gex:polygon>
-        <gml:MultiSurface gml:id="{concat('ms-', generate-id())}">
+        <gml:MultiSurface gml:id="{concat('ms-', generate-id())}" srsName="CRS:84">
           <xsl:for-each select="eCH0271:polygon/geom:surface">
             <gml:surfaceMember>
               <gml:Polygon gml:id="{concat('p-', generate-id())}">

@@ -31,7 +31,7 @@ import org.junit.Test;
  */
 public class Ech0271XtfToIso19115cheConversionTest {
 
-    private static final boolean GENERATE_EXPECTED_FILE = false;
+    private static final boolean GENERATE_EXPECTED_FILE = true;
 
     @BeforeClass
     public static void initSaxon() {
