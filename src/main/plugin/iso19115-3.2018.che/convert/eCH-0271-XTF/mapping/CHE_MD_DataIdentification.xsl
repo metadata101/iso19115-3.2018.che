@@ -58,16 +58,20 @@
         <xsl:call-template name="md-identification-common"/>
 
         <!-- Default Locale -->
-        <xsl:if test="eCH0271:defaultLocale">
+        <xsl:for-each select="eCH0271:defaultLocale/eCH0271:PT_Locale">
           <mri:defaultLocale>
-            <xsl:apply-templates select="eCH0271:defaultLocale" mode="data-locale"/>
+            <xsl:apply-templates select="." mode="locale">
+              <xsl:with-param name="withId" select="false()"/>
+            </xsl:apply-templates>
           </mri:defaultLocale>
-        </xsl:if>
+        </xsl:for-each>
 
         <!-- Other Locales: one mri:otherLocale per PT_Locale -->
         <xsl:for-each select="eCH0271:otherLocale/eCH0271:PT_Locale">
           <mri:otherLocale>
-            <xsl:apply-templates select="." mode="data-locale"/>
+            <xsl:apply-templates select="." mode="locale">
+              <xsl:with-param name="withId" select="false()"/>
+            </xsl:apply-templates>
           </mri:otherLocale>
         </xsl:for-each>
         

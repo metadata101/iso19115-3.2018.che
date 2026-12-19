@@ -56,9 +56,11 @@
       <xsl:apply-templates select="eCH0271:metadataIdentifier[@ili:ref]" mode="identifier"/>
 
       <!-- default locale (inline PT_Locale child) -->
-      <xsl:if test="eCH0271:defaultLocale">
-        <xsl:apply-templates select="eCH0271:defaultLocale/eCH0271:PT_Locale" mode="locale"/>
-      </xsl:if>
+      <xsl:for-each select="eCH0271:defaultLocale/eCH0271:PT_Locale">
+        <mdb:defaultLocale>
+          <xsl:apply-templates select="." mode="locale"/>
+        </mdb:defaultLocale>
+      </xsl:for-each>
 
       <!-- Metadata scope: MD_MetadatametadataScope association object
            pointing to this metadata -->
@@ -87,7 +89,7 @@
       <!-- other locales (multilingual support) -->
       <xsl:for-each select="eCH0271:otherLocale/eCH0271:PT_Locale">
         <mdb:otherLocale>
-          <xsl:apply-templates select="." mode="other-locale"/>
+          <xsl:apply-templates select="." mode="locale"/>
         </mdb:otherLocale>
       </xsl:for-each>
 

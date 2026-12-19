@@ -13,69 +13,21 @@
   exclude-result-prefixes="#all">
 
   <!-- ================================================================
-       defaultLocale processor (metadata level)
-       Converts eCH0271:PT_Locale to lan:PT_Locale within mdb:defaultLocale
+       eCH0271:PT_Locale → lan:PT_Locale, for every locale of a record:
+       metadata default and other locales (mdb:defaultLocale,
+       mdb:otherLocale) and resource locales (mri:defaultLocale,
+       mri:otherLocale). The caller writes the property element.
+       withId: the metadata locales carry the id ('DE') that
+       lan:LocalisedCharacterString/@locale ('#DE') refers to; the
+       resource locales have none.
        ================================================================ -->
   <xsl:template match="eCH0271:PT_Locale" mode="locale">
+    <xsl:param name="withId" as="xs:boolean" select="true()"/>
     <xsl:variable name="langCode" select="normalize-space(eCH0271:language)"/>
-    <xsl:variable name="langId" select="f271:locale-id($langCode)"/>
-    <mdb:defaultLocale xmlns:mdb="http://standards.iso.org/iso/19115/-3/mdb/2.0">
-      <lan:PT_Locale id="{$langId}">
-        <lan:language>
-          <xsl:call-template name="language-code">
-            <xsl:with-param name="value" select="$langCode"/>
-          </xsl:call-template>
-        </lan:language>
-        <xsl:if test="normalize-space(eCH0271:country) != ''">
-          <lan:country>
-            <xsl:call-template name="country-code-element">
-              <xsl:with-param name="value" select="normalize-space(eCH0271:country)"/>
-            </xsl:call-template>
-          </lan:country>
-        </xsl:if>
-        <lan:characterEncoding>
-          <xsl:call-template name="character-set-code">
-            <xsl:with-param name="value" select="normalize-space(eCH0271:characterEncoding)"/>
-          </xsl:call-template>
-        </lan:characterEncoding>
-      </lan:PT_Locale>
-    </mdb:defaultLocale>
-  </xsl:template>
-
-  <!-- ================================================================
-       dataDefaultLocale processor (dataset level - without mdb:defaultLocale wrapper)
-       Used within mri:defaultLocale context
-       ================================================================ -->
-  <xsl:template match="eCH0271:PT_Locale" mode="data-locale">
     <lan:PT_Locale>
-      <lan:language>
-        <xsl:call-template name="language-code">
-          <xsl:with-param name="value" select="normalize-space(eCH0271:language)"/>
-        </xsl:call-template>
-      </lan:language>
-      <xsl:if test="normalize-space(eCH0271:country) != ''">
-        <lan:country>
-          <xsl:call-template name="country-code-element">
-            <xsl:with-param name="value" select="normalize-space(eCH0271:country)"/>
-          </xsl:call-template>
-        </lan:country>
+      <xsl:if test="$withId">
+        <xsl:attribute name="id" select="f271:locale-id($langCode)"/>
       </xsl:if>
-      <lan:characterEncoding>
-        <xsl:call-template name="character-set-code">
-          <xsl:with-param name="value" select="normalize-space(eCH0271:characterEncoding)"/>
-        </xsl:call-template>
-      </lan:characterEncoding>
-    </lan:PT_Locale>
-  </xsl:template>
-
-  <!-- ================================================================
-       otherLocale processor (metadata level - without wrapper)
-       Used within mdb:otherLocale context - generates lan:PT_Locale with id
-       ================================================================ -->
-  <xsl:template match="eCH0271:PT_Locale" mode="other-locale">
-    <xsl:variable name="langCode" select="normalize-space(eCH0271:language)"/>
-    <xsl:variable name="langId" select="f271:locale-id($langCode)"/>
-    <lan:PT_Locale id="{$langId}">
       <lan:language>
         <xsl:call-template name="language-code">
           <xsl:with-param name="value" select="$langCode"/>
