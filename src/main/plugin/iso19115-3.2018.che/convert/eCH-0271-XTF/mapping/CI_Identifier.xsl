@@ -14,29 +14,23 @@
   exclude-result-prefixes="#all">
 
   <!-- ================================================================
-       metadataIdentifier processor
-       Resolves eCH0271:metadataIdentifier[@ili:ref] to MD_Identifier
+       metadataIdentifier processor: the MD_Identifier of a record
        ================================================================ -->
-  <xsl:template match="eCH0271:metadataIdentifier[@ili:ref]" mode="identifier">
-    <xsl:variable name="id" select="@ili:ref"/>
-    <xsl:variable name="idObj" select="key('byTID', $id)"/>
-
-    <xsl:if test="$idObj/self::eCH0271:MD_Identifier">
-      <mdb:metadataIdentifier>
-        <mcc:MD_Identifier>
-          <mcc:code>
-            <xsl:apply-templates select="$idObj/eCH0271:code" mode="multilingual-text"/>
-          </mcc:code>
-          <xsl:if test="normalize-space($idObj/eCH0271:codeSpace) != ''">
-            <mcc:codeSpace>
-              <gco:CharacterString>
-                <xsl:value-of select="normalize-space($idObj/eCH0271:codeSpace)"/>
-              </gco:CharacterString>
-            </mcc:codeSpace>
-          </xsl:if>
-        </mcc:MD_Identifier>
-      </mdb:metadataIdentifier>
-    </xsl:if>
+  <xsl:template match="eCH0271:MD_Identifier" mode="identifier">
+    <mdb:metadataIdentifier>
+      <mcc:MD_Identifier>
+        <mcc:code>
+          <xsl:apply-templates select="eCH0271:code" mode="multilingual-text"/>
+        </mcc:code>
+        <xsl:if test="normalize-space(eCH0271:codeSpace) != ''">
+          <mcc:codeSpace>
+            <gco:CharacterString>
+              <xsl:value-of select="normalize-space(eCH0271:codeSpace)"/>
+            </gco:CharacterString>
+          </mcc:codeSpace>
+        </xsl:if>
+      </mcc:MD_Identifier>
+    </mdb:metadataIdentifier>
   </xsl:template>
 
   <!-- MD_MetadataScope object (resolved from a MD_MetadatametadataScope association) -->

@@ -49,11 +49,10 @@
        ================================================================ -->
   <xsl:import href="../../ISO19139/utility/create19115-3Namespaces.xsl"/>
   <xsl:template match="eCH0271:CHE_MD_Metadata" mode="md-metadata">
-    <xsl:variable name="mdTID" select="@ili:tid"/>
     <che:CHE_MD_Metadata gco:isoType="mdb:MD_Metadata">
       <xsl:call-template name="add-iso19115-3.2018-namespaces"/>
-      <!-- metadata identifier (ili:ref reference) -->
-      <xsl:apply-templates select="eCH0271:metadataIdentifier[@ili:ref]" mode="identifier"/>
+      <!-- metadata identifier -->
+      <xsl:apply-templates select="f271:related(., 'MD_Identifier', 'metadataIdentifier')[1]" mode="identifier"/>
 
       <!-- default locale (inline PT_Locale child) -->
       <xsl:for-each select="eCH0271:defaultLocale/eCH0271:PT_Locale">
@@ -62,14 +61,8 @@
         </mdb:defaultLocale>
       </xsl:for-each>
 
-      <!-- Metadata scope: MD_MetadatametadataScope association object
-           pointing to this metadata -->
-      <xsl:variable name="scopeAssoc"
-        select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:MD_MetadatametadataScope
-                [eCH0271:MD_Metadata/@ili:ref = $mdTID]"/>
-      <xsl:apply-templates
-        select="key('byTID', $scopeAssoc/eCH0271:metadataScope/@ili:ref)/self::eCH0271:MD_MetadataScope"
-        mode="metadata-scope"/>
+      <!-- Metadata scope -->
+      <xsl:apply-templates select="f271:related(., 'MD_MetadataScope', 'metadataScope')" mode="metadata-scope"/>
 
       <!-- Metadata contact -->
       <xsl:for-each select="f271:related(., 'CI_Responsibility', 'contact')">
@@ -115,20 +108,13 @@
         </mdb:metadataLinkage>
       </xsl:if>
 
-      <!-- Reference system info: referenceSystemInfoMD_Metadata association
-           object pointing to this metadata -->
-      <xsl:variable name="refSysAssoc"
-        select="/ili:transfer/ili:datasection/eCH0271:eCH0271/eCH0271:referenceSystemInfoMD_Metadata
-                [eCH0271:MD_Metadata/@ili:ref = $mdTID]"/>
-      <xsl:apply-templates
-        select="key('byTID', $refSysAssoc/eCH0271:referenceSystemInfo/@ili:ref)/self::eCH0271:MD_ReferenceSystem"
-        mode="reference-system"/>
+      <!-- Reference system info -->
+      <xsl:apply-templates select="f271:related(., 'MD_ReferenceSystem', 'referenceSystemInfo')" mode="reference-system"/>
 
       <!-- Data identification: CHE_MD_DataIdentification or SV_ServiceIdentification
-           references this metadata (embedded association) -->
+           (the identification references its MD_Metadata) -->
       <xsl:apply-templates
-        select="/ili:transfer/ili:datasection/eCH0271:eCH0271/(eCH0271:CHE_MD_DataIdentification | eCH0271:SV_ServiceIdentification)
-                [eCH0271:MD_Metadata/@ili:ref = $mdTID]"
+        select="f271:related(., ('CHE_MD_DataIdentification', 'SV_ServiceIdentification'), 'identificationInfo', 'MD_Metadata')"
         mode="data-id"/>
 
       <!-- Content info: feature catalogue descriptions -->
@@ -202,26 +188,22 @@
   <xsl:template match="eCH0271:MD_ReferenceSystem" mode="reference-system">
     <mdb:referenceSystemInfo>
       <mrs:MD_ReferenceSystem>
-        <xsl:if test="eCH0271:referenceSystemIdentifier[@ili:ref]">
-          <xsl:variable name="rsIdentId" select="eCH0271:referenceSystemIdentifier/@ili:ref"/>
-          <xsl:variable name="rsIdentObj" select="key('byTID', $rsIdentId)"/>
-          <xsl:if test="$rsIdentObj">
-            <mrs:referenceSystemIdentifier>
-              <mcc:MD_Identifier>
-                <mcc:code>
-                  <xsl:apply-templates select="$rsIdentObj/eCH0271:code" mode="multilingual-text"/>
-                </mcc:code>
-                <xsl:if test="normalize-space($rsIdentObj/eCH0271:codeSpace) != ''">
-                  <mcc:codeSpace>
-                    <gco:CharacterString>
-                      <xsl:value-of select="normalize-space($rsIdentObj/eCH0271:codeSpace)"/>
-                    </gco:CharacterString>
-                  </mcc:codeSpace>
-                </xsl:if>
-              </mcc:MD_Identifier>
-            </mrs:referenceSystemIdentifier>
-          </xsl:if>
-        </xsl:if>
+        <xsl:for-each select="f271:related(., 'MD_Identifier', 'referenceSystemIdentifier')[1]">
+          <mrs:referenceSystemIdentifier>
+            <mcc:MD_Identifier>
+              <mcc:code>
+                <xsl:apply-templates select="eCH0271:code" mode="multilingual-text"/>
+              </mcc:code>
+              <xsl:if test="normalize-space(eCH0271:codeSpace) != ''">
+                <mcc:codeSpace>
+                  <gco:CharacterString>
+                    <xsl:value-of select="normalize-space(eCH0271:codeSpace)"/>
+                  </gco:CharacterString>
+                </mcc:codeSpace>
+              </xsl:if>
+            </mcc:MD_Identifier>
+          </mrs:referenceSystemIdentifier>
+        </xsl:for-each>
       </mrs:MD_ReferenceSystem>
     </mdb:referenceSystemInfo>
   </xsl:template>
