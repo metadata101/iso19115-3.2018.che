@@ -48,4 +48,21 @@
     </lan:PT_Locale>
   </xsl:template>
 
+  <!-- Generate lan:LanguageCode with codeList and codeListValue -->
+  <xsl:template name="language-code">
+    <xsl:param name="value" as="xs:string"/>
+    <xsl:variable name="langCode" select="f271:iso639-2($value)"/>
+    <lan:LanguageCode codeList="{$CL}LanguageCode" codeListValue="{$langCode}">
+      <xsl:value-of select="$langCode"/>
+    </lan:LanguageCode>
+  </xsl:template>
+
+  <!-- Generate lan:MD_CharacterSetCode with codeList and codeListValue -->
+  <xsl:template name="character-set-code">
+    <xsl:param name="value" as="xs:string"/>
+    <lan:MD_CharacterSetCode codeList="{$CL}MD_CharacterSetCode" codeListValue="{$value}">
+      <xsl:value-of select="$value"/>
+    </lan:MD_CharacterSetCode>
+  </xsl:template>
+
 </xsl:stylesheet>

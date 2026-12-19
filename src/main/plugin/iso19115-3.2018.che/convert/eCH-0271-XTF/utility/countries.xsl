@@ -7,6 +7,7 @@
   xmlns:xs="http://www.w3.org/2001/XMLSchema"
   xmlns:Locale="java:java.util.Locale"
   xmlns:f271="urn:ech0271-functions"
+  xmlns:lan="http://standards.iso.org/iso/19115/-3/lan/1.0"
   exclude-result-prefixes="#all">
 
   <!-- ISO 3166-1 alpha-2 codes known to the JDK, and their alpha-3 equivalent
@@ -34,5 +35,19 @@
                            $f271:iso3166-alpha2[index-of($f271:iso3166-alpha3, $code)],
                            $code)[1]"/>
   </xsl:function>
+
+  <!-- Generate lan:CountryCode with codeList and an ISO 3166-1 alpha-2 codeListValue -->
+  <xsl:template name="country-code-element">
+    <xsl:param name="value" as="xs:string"/>
+    <lan:CountryCode codeList="{$CL}CountryCode" codeListValue="{f271:iso3166-alpha2($value)}"/>
+  </xsl:template>
+
+  <!-- ================================================================
+       Country code converter: eCH-0271 (ISO 3166-1 alpha-3) → alpha-2
+       ================================================================ -->
+  <xsl:template name="country-code">
+    <xsl:param name="value" as="xs:string"/>
+    <xsl:value-of select="f271:iso3166-alpha2($value)"/>
+  </xsl:template>
 
 </xsl:stylesheet>

@@ -49,4 +49,12 @@
     </che:CHE_MD_MaintenanceInformation>
   </xsl:template>
 
+  <!-- Generate mdb:MD_MaintenanceFrequencyCode with codeList and codeListValue -->
+  <xsl:template name="frequency-code">
+    <xsl:param name="value" as="xs:string"/>
+    <mmi:MD_MaintenanceFrequencyCode codeList="{$CL}MD_MaintenanceFrequencyCode" codeListValue="{$value}">
+      <xsl:value-of select="$value"/>
+    </mmi:MD_MaintenanceFrequencyCode>
+  </xsl:template>
+
 </xsl:stylesheet>

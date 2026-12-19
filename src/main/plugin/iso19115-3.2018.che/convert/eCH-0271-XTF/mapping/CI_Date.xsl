@@ -10,6 +10,7 @@
   xmlns:cit="http://standards.iso.org/iso/19115/-3/cit/2.0"
   xmlns:gco="http://standards.iso.org/iso/19115/-3/gco/1.0"
   xmlns:f271="urn:ech0271-functions"
+  xmlns:mdb="http://standards.iso.org/iso/19115/-3/mdb/2.0"
   exclude-result-prefixes="#all">
 
   <!-- ================================================================
@@ -53,6 +54,21 @@
         </xsl:call-template>
       </cit:dateType>
     </cit:CI_Date>
+  </xsl:template>
+
+  <!-- Generate cit:CI_DateTypeCode with codeList and codeListValue -->
+  <xsl:template name="date-type-code">
+    <xsl:param name="value" as="xs:string"/>
+    <cit:CI_DateTypeCode codeList="{$CL}CI_DateTypeCode" codeListValue="{$value}">
+      <xsl:value-of select="$value"/>
+    </cit:CI_DateTypeCode>
+  </xsl:template>
+
+  <!-- dateInfo processor -->
+  <xsl:template match="eCH0271:CI_Date" mode="date-info">
+    <mdb:dateInfo>
+      <xsl:apply-templates select="." mode="date"/>
+    </mdb:dateInfo>
   </xsl:template>
 
 </xsl:stylesheet>

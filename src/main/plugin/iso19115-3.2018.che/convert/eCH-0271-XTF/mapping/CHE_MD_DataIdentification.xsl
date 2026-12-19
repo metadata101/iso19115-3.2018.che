@@ -309,4 +309,41 @@
     </che:CHE_MD_LegalConstraints>
   </xsl:template>
 
+  <!-- ================================================================
+       basic-geodata-info: CHE_MD_BasicGeodataInformation
+       ================================================================ -->
+  <xsl:template match="eCH0271:basicGeodataInformation" mode="basic-geodata-info">
+    <che:basicGeodataInformation>
+      <xsl:if test="eCH0271:CHE_MD_BasicGeodataInformation">
+        <che:CHE_MD_BasicGeodataInformation>
+          <che:basicGeodataID>
+            <gco:CharacterString>
+              <xsl:value-of select="normalize-space(eCH0271:CHE_MD_BasicGeodataInformation/eCH0271:basicGeodataID)"/>
+            </gco:CharacterString>
+          </che:basicGeodataID>
+          <xsl:if test="f271:has-value(eCH0271:CHE_MD_BasicGeodataInformation/eCH0271:basicGeodataLegalLevel)">
+            <che:basicGeodataLegalLevel>
+              <che:CHE_MD_LevelCode codeList="{$CL}CHE_MD_LevelCode" codeListValue="{normalize-space(eCH0271:CHE_MD_BasicGeodataInformation/eCH0271:basicGeodataLegalLevel)}"/>
+            </che:basicGeodataLegalLevel>
+          </xsl:if>
+          <xsl:if test="f271:has-value(eCH0271:CHE_MD_BasicGeodataInformation/eCH0271:basicGeodataResponsibilityLevel)">
+            <che:basicGeodataResponsibilityLevel>
+              <che:CHE_MD_LevelCode codeList="{$CL}CHE_MD_LevelCode" codeListValue="{normalize-space(eCH0271:CHE_MD_BasicGeodataInformation/eCH0271:basicGeodataResponsibilityLevel)}"/>
+            </che:basicGeodataResponsibilityLevel>
+          </xsl:if>
+          <xsl:if test="f271:has-value(eCH0271:CHE_MD_BasicGeodataInformation/eCH0271:basicGeodataAccessLevel)">
+            <che:basicGeodataAccessLevel>
+              <che:CHE_MD_BasicGeodataAccessLevelCode codeList="{$CL}CHE_MD_BasicGeodataAccessLevelCode" codeListValue="{normalize-space(eCH0271:CHE_MD_BasicGeodataInformation/eCH0271:basicGeodataAccessLevel)}"/>
+            </che:basicGeodataAccessLevel>
+          </xsl:if>
+          <xsl:for-each select="eCH0271:CHE_MD_BasicGeodataInformation/eCH0271:basicGeodataType[f271:has-value(.)]">
+            <che:basicGeodataType>
+              <che:CHE_MD_BasicGeodataTypeCode codeList="{$CL}CHE_MD_BasicGeodataTypeCode" codeListValue="{normalize-space(.)}"/>
+            </che:basicGeodataType>
+          </xsl:for-each>
+        </che:CHE_MD_BasicGeodataInformation>
+      </xsl:if>
+    </che:basicGeodataInformation>
+  </xsl:template>
+
 </xsl:stylesheet>

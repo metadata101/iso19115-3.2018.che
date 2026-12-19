@@ -53,4 +53,12 @@
     </mdb:metadataScope>
   </xsl:template>
 
+  <!-- Generate mcc:MD_ScopeCode with codeList and codeListValue -->
+  <xsl:template name="scope-code">
+    <xsl:param name="value" as="xs:string"/>
+    <mcc:MD_ScopeCode codeList="{$CL}MD_ScopeCode" codeListValue="{$value}">
+      <xsl:value-of select="$value"/>
+    </mcc:MD_ScopeCode>
+  </xsl:template>
+
 </xsl:stylesheet>

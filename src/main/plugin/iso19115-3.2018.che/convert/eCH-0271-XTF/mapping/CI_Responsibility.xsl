@@ -146,13 +146,6 @@
     </cit:phone>
   </xsl:template>
 
-  <!-- ================================================================
-       Country code converter: eCH-0271 (ISO 3166-1 alpha-3) → alpha-2
-       ================================================================ -->
-  <xsl:template name="country-code">
-    <xsl:param name="value" as="xs:string"/>
-    <xsl:value-of select="f271:iso3166-alpha2($value)"/>
-  </xsl:template>
 
   <!-- ================================================================
        CI_Address: delivery point, city, postal code, country, email
@@ -204,6 +197,14 @@
         </cit:electronicMailAddress>
       </xsl:for-each>
     </cit:CI_Address>
+  </xsl:template>
+
+  <!-- Generate cit:CI_RoleCode with codeList and codeListValue -->
+  <xsl:template name="role-code">
+    <xsl:param name="value" as="xs:string"/>
+    <cit:CI_RoleCode codeList="{$CL}CI_RoleCode" codeListValue="{$value}">
+      <xsl:value-of select="$value"/>
+    </cit:CI_RoleCode>
   </xsl:template>
 
 </xsl:stylesheet>
