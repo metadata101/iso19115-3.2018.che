@@ -16,10 +16,11 @@
   exclude-result-prefixes="#all">
 
   <!-- ================================================================
-       MD_RestrictionCode values of the plugin codelist
+       MD_RestrictionCode values of the plugin codelist ($codelistsUri,
+       declared in fromECH0271-XTF.xsl, which also fails when this is empty)
        ================================================================ -->
   <xsl:variable name="restrictionCodes" as="xs:string*"
-    select="document('../../../loc/eng/codelists.xml')
+    select="document($codelistsUri)
             /codelists/codelist[@name = 'mco:MD_RestrictionCode']/entry/code/string()"/>
 
   <!-- Code of a restriction value: the value itself when it is in the codelist

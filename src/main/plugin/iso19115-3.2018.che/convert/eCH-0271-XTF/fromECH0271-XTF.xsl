@@ -88,6 +88,11 @@
   <!-- Optional UUID override -->
   <xsl:param name="uuid" as="xs:string?"/>
 
+  <!-- Plugin codelists (MD_RestrictionCode values), by default
+       loc/eng/codelists.xml of this plugin, resolved against this stylesheet -->
+  <xsl:param name="codelistsUri" as="xs:string"
+    select="resolve-uri('../../loc/eng/codelists.xml', static-base-uri())"/>
+
   <!-- Keys for reference resolution -->
   <xsl:key name="byTID"
     match="/ili:transfer/ili:datasection/eCH0271:eCH0271//*[@ili:tid]"
@@ -124,6 +129,14 @@
         <xsl:if test="not($mdRecords)">
           <xsl:message terminate="yes">
             ERROR: No eCH0271:CHE_MD_Metadata records found in the eCH0271 basket.
+          </xsl:message>
+        </xsl:if>
+
+        <!-- Without the restriction codes, a code would be written as a
+             free text constraint: fail instead -->
+        <xsl:if test="empty($restrictionCodes)">
+          <xsl:message terminate="yes">
+            ERROR: No mco:MD_RestrictionCode entries in <xsl:value-of select="$codelistsUri"/>.
           </xsl:message>
         </xsl:if>
 
