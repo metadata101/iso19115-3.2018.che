@@ -7,8 +7,6 @@
   xmlns:xs   ="http://www.w3.org/2001/XMLSchema"
   xmlns:ili  ="http://www.interlis.ch/xtf/2.4/INTERLIS"
   xmlns:eCH0271="http://www.interlis.ch/xtf/2.4/eCH0271"
-  xmlns:Localisation_V2="http://www.interlis.ch/xtf/2.4/Localisation_V2"
-  xmlns:LocalisationCH_V2="http://www.interlis.ch/xtf/2.4/LocalisationCH_V2"
   xmlns:f271 ="urn:ech0271-functions"
   xmlns:che  ="http://geocat.ch/che"
   xmlns:cat  ="http://standards.iso.org/iso/19115/-3/cat/1.0"
@@ -39,7 +37,6 @@
   xmlns:mrs  ="http://standards.iso.org/iso/19115/-3/mrs/1.0"
   xmlns:msr  ="http://standards.iso.org/iso/19115/-3/msr/2.0"
   xmlns:srv  ="http://standards.iso.org/iso/19115/-3/srv/2.0"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
   xmlns:xsi  ="http://www.w3.org/2001/XMLSchema-instance"
   exclude-result-prefixes="#all">
 

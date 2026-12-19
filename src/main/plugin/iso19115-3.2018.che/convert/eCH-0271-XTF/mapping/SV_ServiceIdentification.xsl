@@ -5,13 +5,10 @@
      XSLT 2.0, Saxon HE 9.1+ compatible -->
 <xsl:stylesheet version="2.0"
   xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-  xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS"
   xmlns:eCH0271="http://www.interlis.ch/xtf/2.4/eCH0271"
   xmlns:f271="urn:ech0271-functions"
   xmlns:gco="http://standards.iso.org/iso/19115/-3/gco/1.0"
   xmlns:mdb="http://standards.iso.org/iso/19115/-3/mdb/2.0"
-  xmlns:mrd="http://standards.iso.org/iso/19115/-3/mrd/1.0"
   xmlns:srv="http://standards.iso.org/iso/19115/-3/srv/2.0"
   exclude-result-prefixes="#all">
 
@@ -65,7 +62,7 @@
         </xsl:for-each>
 
         <!-- operatesOn: SV_ServiceIdentificationoperatesOn association -->
-        <xsl:for-each select="f271:related(., ('CHE_MD_DataIdentification', 'MD_DataIdentification'), 'operatesOn', 'SV_ServiceIdentification')">
+        <xsl:for-each select="f271:related(., 'CHE_MD_DataIdentification', 'operatesOn', 'SV_ServiceIdentification')">
           <xsl:call-template name="operates-on"/>
         </xsl:for-each>
       </srv:SV_ServiceIdentification>
