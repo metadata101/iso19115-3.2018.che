@@ -105,24 +105,19 @@
     <xsl:variable name="basket"
       select="/ili:transfer/ili:datasection/eCH0271:eCH0271[1]"/>
 
-    <!-- 
+    <!--
       IMPORTANT: This XSLT may be applied to:
       1. eCH0271 XTF files (source format) → transformation needed
       2. CHE_MD_Metadata XML files (MEF v2 import) → pass through
-      
-      When GeoNetwork imports MEF v2 ZIP, it may auto-detect schema and 
+
+      When GeoNetwork imports MEF v2 ZIP, it may auto-detect schema and
       apply this XSLT to metadata.xml files. Those contain CHE XML, not XTF,
       so $basket will be empty. In that case, pass through the input unchanged.
     -->
-    
     <xsl:choose>
       <xsl:when test="not($basket)">
-        <!-- Input is NOT XTF INTERLIS format (e.g., already CHE XML from MEF import) -->
-        <!-- Pass through unchanged (return the root element as-is) -->
-        <xsl:copy>
-          <xsl:copy-of select="@*"/>
-          <xsl:apply-templates mode="pass-through"/>
-        </xsl:copy>
+        <!-- Not an XTF (e.g. CHE XML from a MEF import): copy it unchanged -->
+        <xsl:copy-of select="node()"/>
       </xsl:when>
       <xsl:otherwise>
         <!-- Input IS XTF INTERLIS format → perform eCH0271 → CHE transformation -->
@@ -179,12 +174,5 @@
       </xsl:variable>
       <xsl:apply-templates select="$record/*" mode="check-norm"/>
     </xsl:for-each>
-  </xsl:template>
-
-  <!-- Pass-through mode: copy input unchanged -->
-  <xsl:template match="node() | @*" mode="pass-through">
-    <xsl:copy>
-      <xsl:apply-templates select="node() | @*" mode="pass-through"/>
-    </xsl:copy>
   </xsl:template>
 </xsl:stylesheet>
