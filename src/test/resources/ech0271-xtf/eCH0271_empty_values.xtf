@@ -164,6 +164,22 @@
           </Localisation_V2:MultilingualMText>
         </eCH0271:title>
       </eCH0271:CI_Citation>
+      <eCH0271:MD_Identifier ili:tid="citation_identifier_001">
+        <eCH0271:code>
+          <Localisation_V2:MultilingualText>
+            <Localisation_V2:LocalisedText>
+              <Localisation_V2:LocalisedText>
+                <Localisation_V2:Language>de</Localisation_V2:Language>
+                <Localisation_V2:Text></Localisation_V2:Text>
+              </Localisation_V2:LocalisedText>
+            </Localisation_V2:LocalisedText>
+          </Localisation_V2:MultilingualText>
+        </eCH0271:code>
+      </eCH0271:MD_Identifier>
+      <eCH0271:CI_Citationidentifier>
+        <eCH0271:identifier ili:ref="citation_identifier_001"/>
+        <eCH0271:CI_Citation ili:ref="dataset_citation_001"/>
+      </eCH0271:CI_Citationidentifier>
       <eCH0271:EX_Extent ili:tid="extent_001">
         <eCH0271:description>
           <Localisation_V2:MultilingualMText>

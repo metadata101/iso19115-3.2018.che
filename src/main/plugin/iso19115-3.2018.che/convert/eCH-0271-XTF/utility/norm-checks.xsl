@@ -13,7 +13,42 @@
   xmlns:lan="http://standards.iso.org/iso/19115/-3/lan/1.0"
   xmlns:mcc="http://standards.iso.org/iso/19115/-3/mcc/1.0"
   xmlns:mdb="http://standards.iso.org/iso/19115/-3/mdb/2.0"
+  xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS"
   exclude-result-prefixes="#all">
+
+  <!-- ================================================================
+       check-empty-values: stops the conversion when the XTF holds an empty
+       value (an element without child, reference or text, e.g.
+       <city></city> or a localised Text with no text). The XTF schema
+       accepts it, but ISO has no empty value: leaving it out or writing a
+       nilReason loses the difference between an empty and an absent value,
+       so the record could not be converted back to the same XTF. Each
+       empty value is reported as: object TID (or association), path.
+       ================================================================ -->
+  <xsl:template name="check-empty-values">
+    <xsl:param name="basket" as="element()"/>
+    <xsl:variable name="empty"
+      select="$basket//*[not(*)][not(@ili:ref)][not(@ili:tid)][normalize-space() = '']"/>
+    <xsl:if test="exists($empty)">
+      <xsl:message terminate="yes"
+        select="string-join((
+                  concat('eCH-0271 XTF with ', count($empty), ' empty value(s): ISO has no empty value,',
+                         ' so the record could not be converted back to the same XTF.',
+                         ' Remove these elements or give them a value:'),
+                  for $e in $empty return
+                    concat('  - ',
+                           (($e/ancestor::*[@ili:tid])[last()]/@ili:tid,
+                            local-name($e/ancestor::*[parent::* is $basket]))[1],
+                           ': ',
+                           string-join(($e/ancestor-or-self::*[ancestor::*[parent::* is $basket]])
+                                         [not(local-name() = ('MultilingualText', 'MultilingualMText',
+                                                              'LocalisedText', 'LocalisedMText',
+                                                              'MultilingualUri', 'LocalisedUri'))]
+                                         /local-name(), '/'),
+                           for $l in $e/../*[local-name() = 'Language'] return concat(' (', $l, ')'))),
+                  '&#10;')"/>
+    </xsl:if>
+  </xsl:template>
 
   <!-- ================================================================
        check-norm: returns the converted record unchanged, or stops the

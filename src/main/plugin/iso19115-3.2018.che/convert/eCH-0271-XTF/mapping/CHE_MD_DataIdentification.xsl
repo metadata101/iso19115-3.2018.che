@@ -109,16 +109,9 @@
         </xsl:for-each>
         
         <!-- Mandatory Abstract -->
-        <xsl:choose>
-          <xsl:when test="f271:has-value(eCH0271:abstract)">
-            <mri:abstract>
-              <xsl:apply-templates select="eCH0271:abstract" mode="multilingual-text"/>
-            </mri:abstract>
-          </xsl:when>
-          <xsl:otherwise>
-            <mri:abstract gco:nilReason="missing"/>
-          </xsl:otherwise>
-        </xsl:choose>
+        <mri:abstract>
+          <xsl:apply-templates select="eCH0271:abstract" mode="multilingual-text"/>
+        </mri:abstract>
         
         <!-- Status -->
         <xsl:if test="f271:has-value(eCH0271:status)">

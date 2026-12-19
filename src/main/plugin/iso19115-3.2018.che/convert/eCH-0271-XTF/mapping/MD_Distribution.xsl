@@ -118,16 +118,9 @@
 
     <cit:CI_OnlineResource>
       <!-- Mandatory cit:linkage : plain text URL or MultilingualUri. -->
-      <xsl:choose>
-        <xsl:when test="f271:has-value($orRecord/eCH0271:linkage)">
-          <cit:linkage>
-            <xsl:apply-templates select="$orRecord/eCH0271:linkage" mode="multilingual-text"/>
-          </cit:linkage>
-        </xsl:when>
-        <xsl:otherwise>
-          <cit:linkage gco:nilReason="missing"/>
-        </xsl:otherwise>
-      </xsl:choose>
+      <cit:linkage>
+        <xsl:apply-templates select="$orRecord/eCH0271:linkage" mode="multilingual-text"/>
+      </cit:linkage>
 
       <!-- protocol -->
       <xsl:if test="normalize-space($orRecord/eCH0271:protocol) != ''">

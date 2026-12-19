@@ -130,19 +130,11 @@
   <xsl:template match="eCH0271:CI_Telephone" mode="phone">
     <cit:phone>
       <cit:CI_Telephone>
-        <!-- cit:number is mandatory -->
-        <xsl:choose>
-          <xsl:when test="f271:has-value(eCH0271:number)">
-            <cit:number>
-              <gco:CharacterString>
-                <xsl:value-of select="normalize-space(eCH0271:number)"/>
-              </gco:CharacterString>
-            </cit:number>
-          </xsl:when>
-          <xsl:otherwise>
-            <cit:number gco:nilReason="missing"/>
-          </xsl:otherwise>
-        </xsl:choose>
+        <cit:number>
+          <gco:CharacterString>
+            <xsl:value-of select="normalize-space(eCH0271:number)"/>
+          </gco:CharacterString>
+        </cit:number>
         <xsl:if test="normalize-space(eCH0271:numberType) != ''">
           <cit:numberType>
             <cit:CI_TelephoneTypeCode codeList="{$CL}CI_TelephoneTypeCode" codeListValue="{normalize-space(eCH0271:numberType)}">

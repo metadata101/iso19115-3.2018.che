@@ -31,7 +31,7 @@ import org.junit.Test;
  */
 public class Ech0271XtfToIso19115cheConversionTest {
 
-    private static final boolean GENERATE_EXPECTED_FILE = true;
+    private static final boolean GENERATE_EXPECTED_FILE = false;
 
     @BeforeClass
     public static void initSaxon() {
@@ -67,18 +67,15 @@ public class Ech0271XtfToIso19115cheConversionTest {
     }
 
     /**
-     * The simple test with empty or blank texts, which the XTF schema accepts: the optional ISO
-     * elements (organisation name and acronym, delivery point, blank postal code, city, email,
-     * extent description, online resource name and description) are left out, the mandatory ones
-     * (metadata identifier code, title, abstract, phone number, reference system code, online
-     * resource linkage) get gco:nilReason="missing". Without an
-     * identifier code there is no metadata link: GeoNetwork assigns the uuid on import. A localised value with an empty Text is
-     * empty: its language code is not output as its text. An empty translation (fr in the lineage
-     * statement) is dropped, so it needs no locale and adds no PT_FreeText.
+     * The simple test with empty or blank texts (metadata identifier code, organisation name and
+     * acronym, delivery point, blank postal code, city, email, phone number, title, abstract,
+     * reference system code, extent description, an empty fr translation, an empty citation
+     * identifier code, ...), which the XTF schema accepts. ISO has no empty value: leaving it out
+     * or writing a nilReason could not be converted back to the same XTF, so the conversion fails.
      */
     @Test
-    public void convertEmptyValuesEch0271Xtf() throws Exception {
-        transformToIsoCompareValidate("eCH0271_empty_values");
+    public void failEmptyValuesEch0271Xtf() {
+        assertThrows(Exception.class, () -> transform("eCH0271_empty_values"));
     }
 
     /**

@@ -18,18 +18,11 @@
   <xsl:template match="eCH0271:CHE_MD_Appraisal_AAP" mode="appraisal">
     <che:appraisal>
       <che:CHE_MD_Appraisal_AAP>
-        <xsl:choose>
-          <xsl:when test="f271:has-value(eCH0271:durationOfConservation)">
-            <che:durationOfConservation>
-              <gco:Integer>
-                <xsl:value-of select="normalize-space(eCH0271:durationOfConservation)"/>
-              </gco:Integer>
-            </che:durationOfConservation>
-          </xsl:when>
-          <xsl:otherwise>
-            <che:durationOfConservation gco:nilReason="missing"/>
-          </xsl:otherwise>
-        </xsl:choose>
+        <che:durationOfConservation>
+          <gco:Integer>
+            <xsl:value-of select="normalize-space(eCH0271:durationOfConservation)"/>
+          </gco:Integer>
+        </che:durationOfConservation>
         <xsl:if test="f271:has-value(eCH0271:commentOnDurationOfConservation)">
           <che:commentOnDurationOfConservation>
             <xsl:apply-templates select="eCH0271:commentOnDurationOfConservation" mode="multilingual-text"/>

@@ -25,23 +25,15 @@
         <xsl:call-template name="md-identification-common"/>
 
         <!-- serviceType: gml_CodeType (code, optional codeSpace) → gco:ScopedName -->
-        <!-- srv:serviceType is mandatory: without a code it is missing -->
         <xsl:variable name="serviceType" select="eCH0271:serviceType/eCH0271:gml_CodeType"/>
-        <xsl:choose>
-          <xsl:when test="f271:has-value($serviceType/eCH0271:code)">
-            <srv:serviceType>
-              <gco:ScopedName>
-                <xsl:if test="normalize-space($serviceType/eCH0271:codeSpace) != ''">
-                  <xsl:attribute name="codeSpace" select="normalize-space($serviceType/eCH0271:codeSpace)"/>
-                </xsl:if>
-                <xsl:value-of select="normalize-space($serviceType/eCH0271:code)"/>
-              </gco:ScopedName>
-            </srv:serviceType>
-          </xsl:when>
-          <xsl:otherwise>
-            <srv:serviceType gco:nilReason="missing"/>
-          </xsl:otherwise>
-        </xsl:choose>
+        <srv:serviceType>
+          <gco:ScopedName>
+            <xsl:if test="normalize-space($serviceType/eCH0271:codeSpace) != ''">
+              <xsl:attribute name="codeSpace" select="normalize-space($serviceType/eCH0271:codeSpace)"/>
+            </xsl:if>
+            <xsl:value-of select="normalize-space($serviceType/eCH0271:code)"/>
+          </gco:ScopedName>
+        </srv:serviceType>
 
         <xsl:for-each select="eCH0271:serviceTypeVersion[normalize-space() != '']">
           <srv:serviceTypeVersion>

@@ -31,13 +31,9 @@
       <!-- INTERLIS XMLDateTime: a time at midnight (T00:00:00, T00:00:00.0)
            only pads a date, so output a gco:Date; keep a real time as
            gco:DateTime, keeping its milliseconds (an all-zero fraction such
-           as .0 is dropped). cit:date is mandatory: an empty source date is
-           marked as missing. -->
+           as .0 is dropped). -->
       <cit:date>
         <xsl:choose>
-          <xsl:when test="$dateValue = ''">
-            <xsl:attribute name="gco:nilReason" select="'missing'"/>
-          </xsl:when>
           <xsl:when test="contains($dateValue, 'T')
                           and not(matches(substring-after($dateValue, 'T'), '^00:00:00(\.0+)?$'))">
             <gco:DateTime>
@@ -51,19 +47,11 @@
           </xsl:otherwise>
         </xsl:choose>
       </cit:date>
-      <xsl:choose>
-        <xsl:when test="f271:has-value($dateObj/eCH0271:dateType)">
-          <cit:dateType>
-            <xsl:call-template name="date-type-code">
-              <xsl:with-param name="value" select="normalize-space($dateObj/eCH0271:dateType)"/>
-            </xsl:call-template>
-          </cit:dateType>
-        </xsl:when>
-        <xsl:otherwise>
-          <!-- cit:dateType is mandatory -->
-          <cit:dateType gco:nilReason="missing"/>
-        </xsl:otherwise>
-      </xsl:choose>
+      <cit:dateType>
+        <xsl:call-template name="date-type-code">
+          <xsl:with-param name="value" select="normalize-space($dateObj/eCH0271:dateType)"/>
+        </xsl:call-template>
+      </cit:dateType>
     </cit:CI_Date>
   </xsl:template>
 

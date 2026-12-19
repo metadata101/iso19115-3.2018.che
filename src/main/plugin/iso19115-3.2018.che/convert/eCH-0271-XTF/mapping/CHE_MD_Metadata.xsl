@@ -206,17 +206,9 @@
           <xsl:if test="$rsIdentObj">
             <mrs:referenceSystemIdentifier>
               <mcc:MD_Identifier>
-                <!-- mcc:code is mandatory -->
-                <xsl:choose>
-                  <xsl:when test="f271:has-value($rsIdentObj/eCH0271:code)">
-                    <mcc:code>
-                      <xsl:apply-templates select="$rsIdentObj/eCH0271:code" mode="multilingual-text"/>
-                    </mcc:code>
-                  </xsl:when>
-                  <xsl:otherwise>
-                    <mcc:code gco:nilReason="missing"/>
-                  </xsl:otherwise>
-                </xsl:choose>
+                <mcc:code>
+                  <xsl:apply-templates select="$rsIdentObj/eCH0271:code" mode="multilingual-text"/>
+                </mcc:code>
                 <xsl:if test="normalize-space($rsIdentObj/eCH0271:codeSpace) != ''">
                   <mcc:codeSpace>
                     <gco:CharacterString>

@@ -24,19 +24,9 @@
     <xsl:if test="$idObj/self::eCH0271:MD_Identifier">
       <mdb:metadataIdentifier>
         <mcc:MD_Identifier>
-          <!-- mcc:code is mandatory. Without a code it is missing: the XTF
-               object id (ili:tid) is only a link within the transfer, not an
-               identifier, and GeoNetwork assigns a uuid on import. -->
-          <xsl:choose>
-            <xsl:when test="f271:has-value($idObj/eCH0271:code)">
-              <mcc:code>
-                <xsl:apply-templates select="$idObj/eCH0271:code" mode="multilingual-text"/>
-              </mcc:code>
-            </xsl:when>
-            <xsl:otherwise>
-              <mcc:code gco:nilReason="missing"/>
-            </xsl:otherwise>
-          </xsl:choose>
+          <mcc:code>
+            <xsl:apply-templates select="$idObj/eCH0271:code" mode="multilingual-text"/>
+          </mcc:code>
           <xsl:if test="normalize-space($idObj/eCH0271:codeSpace) != ''">
             <mcc:codeSpace>
               <gco:CharacterString>

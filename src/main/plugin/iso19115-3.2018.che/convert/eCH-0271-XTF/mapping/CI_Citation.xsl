@@ -17,17 +17,9 @@
        ================================================================ -->
   <xsl:template match="eCH0271:CI_Citation" mode="citation">
     <cit:CI_Citation>
-      <xsl:choose>
-        <xsl:when test="f271:has-value(eCH0271:title)">
-          <cit:title>
-            <xsl:apply-templates select="eCH0271:title" mode="multilingual-text"/>
-          </cit:title>
-        </xsl:when>
-        <xsl:otherwise>
-          <!-- cit:title is mandatory -->
-          <cit:title gco:nilReason="missing"/>
-        </xsl:otherwise>
-      </xsl:choose>
+      <cit:title>
+        <xsl:apply-templates select="eCH0271:title" mode="multilingual-text"/>
+      </cit:title>
       <xsl:if test="f271:has-value(eCH0271:alternateTitle)">
         <cit:alternateTitle>
           <xsl:apply-templates select="eCH0271:alternateTitle" mode="multilingual-text"/>
@@ -45,7 +37,7 @@
           </gco:CharacterString>
         </cit:edition>
       </xsl:if>
-      <xsl:for-each select="f271:related(., 'MD_Identifier', 'identifier')[eCH0271:code]">
+      <xsl:for-each select="f271:related(., 'MD_Identifier', 'identifier')[f271:has-value(eCH0271:code)]">
         <cit:identifier>
           <mcc:MD_Identifier>
             <mcc:code>

@@ -194,6 +194,11 @@
           </xsl:message>
         </xsl:if>
 
+        <!-- An empty value cannot round-trip: fail before converting -->
+        <xsl:call-template name="check-empty-values">
+          <xsl:with-param name="basket" select="$basket"/>
+        </xsl:call-template>
+
         <!-- Handle single vs multiple metadata records
              
              WORKFLOW A - Single record: returns CHE_MD_Metadata (can be imported via XSLT transform)
@@ -256,19 +261,11 @@
     <che:basicGeodataInformation>
       <xsl:if test="eCH0271:CHE_MD_BasicGeodataInformation">
         <che:CHE_MD_BasicGeodataInformation>
-          <xsl:choose>
-            <xsl:when test="f271:has-value(eCH0271:CHE_MD_BasicGeodataInformation/eCH0271:basicGeodataID)">
-              <che:basicGeodataID>
-                <gco:CharacterString>
-                  <xsl:value-of select="normalize-space(eCH0271:CHE_MD_BasicGeodataInformation/eCH0271:basicGeodataID)"/>
-                </gco:CharacterString>
-              </che:basicGeodataID>
-            </xsl:when>
-            <xsl:otherwise>
-              <!-- che:basicGeodataID is mandatory -->
-              <che:basicGeodataID gco:nilReason="missing"/>
-            </xsl:otherwise>
-          </xsl:choose>
+          <che:basicGeodataID>
+            <gco:CharacterString>
+              <xsl:value-of select="normalize-space(eCH0271:CHE_MD_BasicGeodataInformation/eCH0271:basicGeodataID)"/>
+            </gco:CharacterString>
+          </che:basicGeodataID>
           <xsl:if test="f271:has-value(eCH0271:CHE_MD_BasicGeodataInformation/eCH0271:basicGeodataLegalLevel)">
             <che:basicGeodataLegalLevel>
               <che:CHE_MD_LevelCode codeList="{$CL}CHE_MD_LevelCode" codeListValue="{normalize-space(eCH0271:CHE_MD_BasicGeodataInformation/eCH0271:basicGeodataLegalLevel)}"/>

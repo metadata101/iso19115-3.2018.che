@@ -33,19 +33,11 @@
             </xsl:call-template>
           </lan:country>
         </xsl:if>
-        <!-- Character encoding: must be present (with nilReason if missing) -->
-        <xsl:choose>
-          <xsl:when test="f271:has-value(eCH0271:characterEncoding)">
-            <lan:characterEncoding>
-              <xsl:call-template name="character-set-code">
-                <xsl:with-param name="value" select="normalize-space(eCH0271:characterEncoding)"/>
-              </xsl:call-template>
-            </lan:characterEncoding>
-          </xsl:when>
-          <xsl:otherwise>
-            <lan:characterEncoding gco:nilReason="unknown" />
-          </xsl:otherwise>
-        </xsl:choose>
+        <lan:characterEncoding>
+          <xsl:call-template name="character-set-code">
+            <xsl:with-param name="value" select="normalize-space(eCH0271:characterEncoding)"/>
+          </xsl:call-template>
+        </lan:characterEncoding>
       </lan:PT_Locale>
     </mdb:defaultLocale>
   </xsl:template>
@@ -68,19 +60,11 @@
           </xsl:call-template>
         </lan:country>
       </xsl:if>
-      <!-- Character encoding: must be present (with nilReason if missing) -->
-      <xsl:choose>
-        <xsl:when test="f271:has-value(eCH0271:characterEncoding)">
-          <lan:characterEncoding>
-            <xsl:call-template name="character-set-code">
-              <xsl:with-param name="value" select="normalize-space(eCH0271:characterEncoding)"/>
-            </xsl:call-template>
-          </lan:characterEncoding>
-        </xsl:when>
-        <xsl:otherwise>
-          <lan:characterEncoding gco:nilReason="unknown" />
-        </xsl:otherwise>
-      </xsl:choose>
+      <lan:characterEncoding>
+        <xsl:call-template name="character-set-code">
+          <xsl:with-param name="value" select="normalize-space(eCH0271:characterEncoding)"/>
+        </xsl:call-template>
+      </lan:characterEncoding>
     </lan:PT_Locale>
   </xsl:template>
 
@@ -104,19 +88,11 @@
           </xsl:call-template>
         </lan:country>
       </xsl:if>
-      <!-- Character encoding: must be present (with nilReason if missing) -->
-      <xsl:choose>
-        <xsl:when test="f271:has-value(eCH0271:characterEncoding)">
-          <lan:characterEncoding>
-            <xsl:call-template name="character-set-code">
-              <xsl:with-param name="value" select="normalize-space(eCH0271:characterEncoding)"/>
-            </xsl:call-template>
-          </lan:characterEncoding>
-        </xsl:when>
-        <xsl:otherwise>
-          <lan:characterEncoding gco:nilReason="unknown" />
-        </xsl:otherwise>
-      </xsl:choose>
+      <lan:characterEncoding>
+        <xsl:call-template name="character-set-code">
+          <xsl:with-param name="value" select="normalize-space(eCH0271:characterEncoding)"/>
+        </xsl:call-template>
+      </lan:characterEncoding>
     </lan:PT_Locale>
   </xsl:template>
 

@@ -18,11 +18,11 @@
   <!-- ================================================================
        f271:has-value($element)
        True when an eCH-0271 value has content. The XTF schema accepts an
-       empty element (CharacterString has no minimum length), which means no
-       value: an optional ISO element is then left out and a mandatory one
-       gets gco:nilReason="missing". A localised value (Language + Text
-       entries) needs a non-empty Text: its language codes alone are not a
-       value.
+       empty element (CharacterString has no minimum length), but the
+       conversion stops on it (check-empty-values in norm-checks.xsl), so
+       here it only tells whether an optional element is present. A localised
+       value (Language + Text entries) needs a non-empty Text: its language
+       codes alone are not a value.
        ================================================================ -->
   <xsl:function name="f271:has-value" as="xs:boolean">
     <xsl:param name="element" as="element()?"/>
