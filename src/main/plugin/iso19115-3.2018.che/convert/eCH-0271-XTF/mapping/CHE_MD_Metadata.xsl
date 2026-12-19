@@ -47,7 +47,6 @@
        - distributionInfo: ili:ref reference
        - legislationInformation: ili:ref reference
        ================================================================ -->
-  <xsl:import href="../../ISO19139/utility/create19115-3Namespaces.xsl"/>
   <xsl:template match="eCH0271:CHE_MD_Metadata" mode="md-metadata">
     <che:CHE_MD_Metadata gco:isoType="mdb:MD_Metadata">
       <xsl:call-template name="add-iso19115-3.2018-namespaces"/>

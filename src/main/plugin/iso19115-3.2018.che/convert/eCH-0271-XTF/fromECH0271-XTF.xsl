@@ -43,6 +43,8 @@
   xmlns:xsi  ="http://www.w3.org/2001/XMLSchema-instance"
   exclude-result-prefixes="#all">
 
+  <xsl:import href="../ISO19139/utility/create19115-3Namespaces.xsl"/>
+
   <xsl:output method="xml" version="1.0" encoding="UTF-8" indent="yes"/>
   <xsl:strip-space elements="*"/>
 
